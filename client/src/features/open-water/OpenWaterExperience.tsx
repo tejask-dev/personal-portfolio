@@ -11,7 +11,6 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { useLocation } from "wouter";
 import { destinations, raceCourses, HOME } from "./data/world";
 import {
   encounters,
@@ -104,12 +103,13 @@ export function Sailmark() {
   );
 }
 const nativeHref = (href: string) =>
-  href.startsWith("/") ? `${import.meta.env.BASE_URL}${href.slice(1)}` : href;
+  href.startsWith("/")
+    ? `${import.meta.env.BASE_URL}${href.slice(1)}`
+    : href.startsWith("#") ? `${import.meta.env.BASE_URL}${href}` : href;
 
 export default function OpenWaterExperience({ presentationPaused = false, boarding = false, onBoardingReady }: {
   presentationPaused?: boolean; boarding?: boolean; onBoardingReady?: (fallback: boolean) => void;
 }) {
-  const [, navigate] = useLocation();
   const boat = useRef(voyage.boat),
     race = useRef(voyage.race),
     reef = useRef(voyage.reef);
@@ -496,17 +496,8 @@ export default function OpenWaterExperience({ presentationPaused = false, boardi
       state.mode === "reef" ? "yacht-controls" : "open-work-index";
     voyage.returnPending = true;
     voyage.returnScroll = window.scrollY;
-    if (href.startsWith("#")) {
-      voyage.returnPending = false;
-      requestAnimationFrame(() => {
-        document
-          .getElementById(href.slice(1))
-          ?.scrollIntoView({ behavior: "instant" });
-        document
-          .getElementById(`${href.slice(1)}-title`)
-          ?.focus({ preventScroll: true });
-      });
-    } else navigate(href);
+    // Reading pages are separate documents; an in-memory router cannot render them.
+    window.location.assign(nativeHref(href));
   };
   const travel = (id: string) => {
     if (racing || isChallengeActivity(state.activity)) {
@@ -1190,7 +1181,7 @@ export default function OpenWaterExperience({ presentationPaused = false, boardi
           className="exp-brand"
           href="#top"
           onClick={(e) => {
-            if (active) {
+            if (active && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
               e.preventDefault();
               returnBoat();
             }
@@ -1218,7 +1209,7 @@ export default function OpenWaterExperience({ presentationPaused = false, boardi
           {active ? <>
             <button onClick={() => read("/case-studies/elda")}>Elda</button>
             <button onClick={() => read("#about")}>About</button>
-          </> : <a href="#about" onClick={() => pauseTravel()}>About</a>}
+          </> : <a href={nativeHref("#about")} onClick={() => pauseTravel()}>About</a>}
           <button
             className="exp-nav-contact"
             onClick={() => openPanel("radio")}
@@ -1333,7 +1324,7 @@ export default function OpenWaterExperience({ presentationPaused = false, boardi
             <p className="exp-context">Four underwater regions, a lighthouse, and a dolphin with very firm opinions about being a shark.</p>
             <div className="exp-opening-actions">
               <button className="exp-primary" onClick={() => openPanel("map")}>Explore the map <Arrow /></button>
-              <a className="exp-text-link" href="#work" onClick={() => pauseTravel()}>Back to selected work <span>↑</span></a>
+              <a className="exp-text-link" href={nativeHref("#work")} onClick={() => pauseTravel()}>Back to selected work <span>↑</span></a>
             </div>
             <p className="exp-opening-proof">Play is optional. Every project opens directly from the guide.</p>
             <button

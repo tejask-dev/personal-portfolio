@@ -16,7 +16,7 @@ export const eldaWebsite = "https://tryelda.com/";
 export const elda = {
   title: "Help within reach.",
   intro: "A screenless bracelet we’re developing to help older adults with everyday tasks and keep their families connected.",
-  part: "I lead customer discovery and test our software. That includes visiting care homes and talking with older adults and caregivers about the help they need.",
+  part: "I develop software for the hardware–software integration, lead customer discovery and test the product. That includes visiting care homes and talking with older adults and caregivers about the help they need.",
   status: "In development",
   image: "portfolio/elda-bracelet-concept.jpg",
   imageAlt: "Gold Elda bracelet concept shown on the public Elda website.",
@@ -108,7 +108,7 @@ export const contributions: Contribution[] = [
 ];
 
 export const careerJourney = [
-  { period: "Current", title: "Anticipation Labs", role: "COO", body: "Customer discovery, software testing and recruiting for Elda. Previously, connected apps and prototype testing for Anticipy.", slug: "elda" },
+  { period: "Current", title: "Anticipation Labs", role: "COO", body: "Software for hardware–software integration, customer discovery, testing and recruiting for Elda. Previously, connected apps and prototype testing for Anticipy.", slug: "elda" },
   { period: "Earlier product", title: "Anticipy", role: "Anticipation Labs", body: "Connected-app repairs, private AI workflows and hands-on prototype testing. Development is paused.", slug: "anticipy" },
   { period: "Aug 2025–Jul 2026", title: "Stellar Learning", role: "CTO", body: "IB question generation and practice, plus improvements to AP questions and lessons.", slug: "stellar-learning" },
   { period: "Summer 2025", title: "DocuBridge", role: "Software engineering intern", body: "Built a prototype for exploring spreadsheets through charts, summaries and natural-language questions.", slug: "docubridge" },

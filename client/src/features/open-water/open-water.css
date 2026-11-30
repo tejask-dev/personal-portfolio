@@ -1,5 +1,8 @@
 /* OPEN WATER: an editorial layer over a fictional architectural seascape. */
-:root {
+.open-water-page,
+.ow-experience,
+.exp-dialog,
+.vn-archive-world {
   --ink: #183d46;
   --black: #123441;
   --paper: #f1f0e8;
@@ -1675,7 +1678,10 @@
     font-size: 8px;
   }
 }
-:root {
+.open-water-page,
+.ow-experience,
+.exp-dialog,
+.vn-archive-world {
   --sans: "Helvetica Neue", Arial, sans-serif;
 }
 .open-water-page,

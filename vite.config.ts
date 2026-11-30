@@ -7,20 +7,52 @@ const outputDirectory = path.resolve(import.meta.dirname, "docs");
 
 function staticRoutePreview(): Plugin {
   let resolvedOutput = outputDirectory;
+  let basePath = "";
+  const localPath = (pathname: string) => !basePath ? pathname : pathname === basePath ? "/" : pathname.startsWith(basePath + "/") ? pathname.slice(basePath.length) : null;
   return {
     name: "static-route-preview",
     configResolved(config) {
       resolvedOutput = path.resolve(config.root, config.build.outDir);
+      basePath = new URL(config.base, "http://local.test").pathname.replace(/\/$/, "");
     },
-    // Match the static host: real prerendered routes, then a real HTTP 404.
-    // Development keeps Vite's SPA fallback; production preview must not hide
-    // missing routes behind the homepage.
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        if (!req.url || !["GET", "HEAD"].includes(req.method ?? "GET")) return next();
+        let route: string;
+        try { route = decodeURIComponent(new URL(req.url, "http://dev.local").pathname); }
+        catch { res.statusCode = 400; res.end("Invalid URL"); return; }
+        const local = localPath(route);
+        if (local === null) return next();
+        route = local;
+        if (["/resume", "/resume/", "/resume.html"].includes(route)) {
+          res.setHeader("Content-Type", "text/html; charset=utf-8");
+          res.end(req.method === "HEAD" ? undefined : readFileSync(path.resolve(import.meta.dirname, "client/public/resume.html")));
+          return;
+        }
+        if (route === "/index.html") route = "/";
+        else if (route.endsWith(".html")) route = route.slice(0, -5);
+        if (/\.[^/]+$/.test(route) || route.startsWith("/src/") || route.startsWith("/@") || route.startsWith("/node_modules/")) return next();
+        route = route.replace(/\/$/, "") || "/";
+        try {
+          const { renderDocument, readingRoutes } = await server.ssrLoadModule("/src/vn/templates.ts");
+          const template = readFileSync(path.resolve(import.meta.dirname, "client/index.html"), "utf8");
+          const html = await server.transformIndexHtml(req.url, renderDocument(template, route, server.config.base));
+          res.statusCode = readingRoutes.includes(route) ? 200 : 404;
+          res.setHeader("Content-Type", "text/html; charset=utf-8");
+          res.end(req.method === "HEAD" ? undefined : html);
+        } catch (error) { next(error); }
+      });
+    },
+    // Preview uses the same canonical documents as the static host.
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => {
         if (!req.url || !["GET", "HEAD"].includes(req.method ?? "GET")) return next();
         let pathname: string;
         try { pathname = decodeURIComponent(new URL(req.url, "http://preview.local").pathname); }
         catch { res.statusCode = 400; res.end("Invalid URL"); return; }
+        const local = localPath(pathname);
+        if (local === null) return next();
+        pathname = local;
         const target = path.resolve(resolvedOutput, `.${pathname}`);
         const inside = target === resolvedOutput || target.startsWith(resolvedOutput + path.sep);
         const candidates = [target, `${target}.html`, path.join(target, "index.html")];

@@ -1,20 +1,27 @@
-# Open Water
+# Personal portfolio / V-next
 
-Read this and `tokens.css` before changing UI. The portfolio is an editorial
-document with an optional ocean experience. Preserve its content and routes.
+The reading website follows the approved November 2026 brief in
+`v-next/IMPLEMENTATION-BRIEF.md`, with latest owner corrections and implementation
+ownership in `v-next/IMPLEMENTATION-TEAM.md`.
 
-- Warm ivory, deep teal, Spectral display type and Aspekta text are the identity.
-- Readability precedes spectacle: regular-weight body text, bounded measure,
-  visible focus and ordinary links. Keep the strongest action visually distinct.
-- Use the existing grid. Space separates ideas; borders group evidence.
-- The illustrated boat-to-helm transition is the focal animation. Reading stays
-  still. The underwater film is optional, pausable, muted and contained.
-- Keep failure, no-JavaScript, reduced-motion and data-saving reading paths.
-- New and revised shared UI values come from `tokens.css`. Do not tokenize
-  unrelated scene geometry or rewrite the existing site solely to eliminate literals.
-- No new copy, sections, dependencies, hover-lift cards, decorative shadows or
-  repeated scroll reveals in a polish pass. Preserve the commissioned ocean art.
+- White paper, near-black ink, self-hosted Aspekta 400/600. Blue marks personal
+  contribution, never success, a link or sole authorship of team implementation.
+- Name and current role first. Elda leads Work; Anticipy is an earlier paused
+  product. Tejass developed software for Elda hardware–software integration;
+  discovery and testing are additional contributions.
+- Canonical static HTML owns professional content. Optional small controllers
+  enhance examples and motion. Reading never waits for a loader or a scene.
+- Ordinary links, visible focus, readable captions, truthful status and team/AI
+  credit. No fabricated stories, metrics or implied device readiness.
+- Opening and decision marks are brief and cancelable. Sound only follows an
+  explicit sound button. Reduced motion, failed assets and no JavaScript retain
+  useful reading. No custom cursor, gradients or scroll hijacking.
+- Shared reading values live in `client/src/vn/site.css`. The previous ivory/teal
+  values in `design/tokens.css` belong to the retained optional ocean/archive.
+  Keep its graphics, styles and heavy assets behind explicit Launch Open Water.
+- Review actual desktop, tablet and phone captures; inspect keyboard, 320px,
+  short landscape, no-JS, failures and normal browser history. Subjective design
+  scores are not usability, accessibility or physical-device proof.
 
-References and decisions live in `references/README.md`. Screenshot evidence and
-subjective design scores live in `REVIEW.md`; a score is not accessibility proof.
-Use `.claude/skills/design-loop/SKILL.md` for future focused passes.
+The prior research/reference record remains in `references/README.md`. New local
+implementation evidence belongs in `v-next/` and its ignored `implementation-qa/`.

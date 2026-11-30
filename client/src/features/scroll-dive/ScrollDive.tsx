@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { Link } from "wouter";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { diveChapters } from "./content";
 import "./scroll-dive.css";
@@ -87,9 +86,8 @@ export default function ScrollDive({ onSceneActive }: { onSceneActive: (active: 
     const timeout = window.setTimeout(() => setFailed(true), 12000);
     return () => window.clearTimeout(timeout);
   }, [entered, compact, ready, still, tabVisible]);
-  const chapterLink = (href: string, label: string, id: string) => href.startsWith("/")
-    ? <Link id={id} className="sd-story-link" href={href}>{label}<span aria-hidden="true">↗</span></Link>
-    : <a id={id} className="sd-story-link" href={href}>{label}<span aria-hidden="true">↗</span></a>;
+  const chapterLink = (href: string, label: string, id: string) =>
+    <a id={id} className="sd-story-link" href={href.startsWith("/") ? `${import.meta.env.BASE_URL}${href.slice(1)}` : href}>{label}<span aria-hidden="true">↗</span></a>;
   return <section id="descent" ref={section} className={`sd-descent${compact ? " sd-reduced" : ""}${still ? " sd-still" : ""}`} aria-label="Beneath the surface: a field expedition" data-scene-active={active} data-scene-ready={ready} data-scene-failed={failed}>
     <div className="sd-sticky">
       <div className="sd-art" aria-hidden="true">
@@ -99,9 +97,9 @@ export default function ScrollDive({ onSceneActive }: { onSceneActive: (active: 
       </div>
     </div>
     <div className="sd-interface">
-      <div className="sd-masthead"><a href="#voyage" className="sd-expedition-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><path d="m18 6 5 12-5 12-5-12 5-12Zm-9 12h18"/></svg><span>Open Water <small>A field expedition</small></span></a><nav aria-label="Descent navigation"><a href="#current-work">Elda ↗</a><a href="#work">Work</a><a href="#contact">Contact ↗</a></nav></div>
+      <div className="sd-masthead"><a href="#voyage" className="sd-expedition-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><path d="m18 6 5 12-5 12-5-12 5-12Zm-9 12h18"/></svg><span>Open Water <small>A field expedition</small></span></a><nav aria-label="Descent navigation"><a href={`${import.meta.env.BASE_URL}#current-work`}>Elda ↗</a><a href={`${import.meta.env.BASE_URL}#work`}>Work</a><a href={`${import.meta.env.BASE_URL}#contact`}>Contact ↗</a></nav></div>
       <div className="sd-depth" aria-hidden="true"><span>Descent</span><strong><span ref={depth}>00</span><small> / 24</small></strong><div className="sd-depth-track"><i/></div></div>
-      <div className="sd-bottom"><span className="sd-scroll-cue">Keep scrolling <span aria-hidden="true">↓</span></span>{compact ? <span>Still expedition</span> : <button type="button" onClick={() => setStill(value => !value)} aria-pressed={still}>{still ? "Play scenery" : "Pause scenery"}<span aria-hidden="true">{still ? "▷" : "Ⅱ"}</span></button>}<a href="#current-work">Back to the work ↑</a></div>
+      <div className="sd-bottom"><span className="sd-scroll-cue">Keep scrolling <span aria-hidden="true">↓</span></span>{compact ? <span>Still expedition</span> : <button type="button" onClick={() => setStill(value => !value)} aria-pressed={still}>{still ? "Play scenery" : "Pause scenery"}<span aria-hidden="true">{still ? "▷" : "Ⅱ"}</span></button>}<a href={`${import.meta.env.BASE_URL}#current-work`}>Back to the work ↑</a></div>
     </div>
     {failed && <p className="sd-fallback-notice" role="status">A still expedition. The full story and all project links are here.</p>}
     <ol className="sd-stories">{diveChapters.map(chapter => <li className="sd-chapter" id={`dive-${chapter.id}`} key={chapter.id}><div className="sd-copy"><p className="sd-eyebrow"><span>{chapter.depth} m</span>{chapter.eyebrow}</p><RevealHeading lines={chapter.title}/><p className="sd-description">{chapter.body}</p>{chapterLink(chapter.href, chapter.link, `dive-link-${chapter.id}`)}<p className="sd-field-note">{chapter.note}</p></div></li>)}</ol>

@@ -1,0 +1,87 @@
+{
+  "at": "2026-11-30T22:36:32.544Z",
+  "note": "Separately measured isolated base build, before the final navigation minimum-width CSS change. Not a rerun of the final production CSS build.",
+  "url": "http://127.0.0.1:4191/personal-portfolio",
+  "pages": [
+    {
+      "route": "/",
+      "status": 200,
+      "expectedStatus": 200,
+      "escapedBaseReferences": [],
+      "pass": true
+    },
+    {
+      "route": "/case-studies/elda",
+      "status": 200,
+      "expectedStatus": 200,
+      "escapedBaseReferences": [],
+      "pass": true
+    },
+    {
+      "route": "/case-studies/anticipy",
+      "status": 200,
+      "expectedStatus": 200,
+      "escapedBaseReferences": [],
+      "pass": true
+    },
+    {
+      "route": "/case-studies/stellar-learning",
+      "status": 200,
+      "expectedStatus": 200,
+      "escapedBaseReferences": [],
+      "pass": true
+    },
+    {
+      "route": "/case-studies/global-health-research",
+      "status": 200,
+      "expectedStatus": 200,
+      "escapedBaseReferences": [],
+      "pass": true
+    },
+    {
+      "route": "/case-studies/docubridge",
+      "status": 200,
+      "expectedStatus": 200,
+      "escapedBaseReferences": [],
+      "pass": true
+    },
+    {
+      "route": "/case-studies/soma-ai",
+      "status": 200,
+      "expectedStatus": 200,
+      "escapedBaseReferences": [],
+      "pass": true
+    },
+    {
+      "route": "/open-water",
+      "status": 200,
+      "expectedStatus": 200,
+      "escapedBaseReferences": [],
+      "pass": true
+    },
+    {
+      "route": "/resume",
+      "status": 200,
+      "expectedStatus": 200,
+      "escapedBaseReferences": [],
+      "pass": true
+    },
+    {
+      "route": "/resume.html",
+      "status": 200,
+      "expectedStatus": 200,
+      "escapedBaseReferences": [],
+      "pass": true
+    },
+    {
+      "route": "/missing-vn-performance-route",
+      "status": 404,
+      "expectedStatus": 404,
+      "escapedBaseReferences": [],
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "fontsLoaded": true,
+  "pass": true
+}

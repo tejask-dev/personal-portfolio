@@ -6,6 +6,7 @@
 - Website and brand: Anticipation Labs.
 - Captured: 1 October 2026, from the public homepage in a separate Chrome session.
 - `anticipy-desktop-2026-10-01.jpg`: 1440 × 960 viewport.
+- `anticipy-desktop.webp`: same screenshot, converted with cwebp quality 86 on 30 November 2026 for the reading page. Original JPEG retained; no content edits.
 - `anticipy-mobile-2026-10-01.jpg`: 390 × 844 viewport.
 - Method: direct browser screenshots with reduced motion; JPEG quality 86. No account, purchase, or private surface was opened.
 - Portfolio context: the main website provides public product context. Tejass's engineering contributions, collaborators, and verification boundaries are described separately; the screenshots do not imply sole authorship of the product or website.

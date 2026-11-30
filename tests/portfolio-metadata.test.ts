@@ -6,11 +6,12 @@ import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_URL } from "../client/src/lib/
 import { socialCards, socialMetadata } from "../client/src/lib/socialMetadata.ts";
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const html = read("client/index.html");
+import { renderDocument } from "../client/src/vn/templates.ts";
+const html = renderDocument(read("client/index.html"), "/");
 
 test("home metadata and structured identity match the current role without an inferred graduation or city", () => {
   assert.ok(html.includes(`<title>${DEFAULT_TITLE}</title>`));
-  assert.equal((html.match(new RegExp(DEFAULT_DESCRIPTION.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) ?? []).length, 3);
+  assert.equal((html.match(new RegExp(DEFAULT_DESCRIPTION.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) ?? []).length, 4);
   assert.equal((html.match(new RegExp(socialMetadata("/").alt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) ?? []).length, 2);
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])["@graph"];
   const person = graph.find((entry: Record<string, unknown>) => entry["@type"] === "Person");
@@ -22,7 +23,7 @@ test("home metadata and structured identity match the current role without an in
   assert.equal(person.address.addressLocality, undefined);
   assert.equal(person.alumniOf, undefined);
   assert.equal(person.affiliation.name, "Western University");
-  for (const font of ["Spectral-Light.woff2", "PortfolioSans-400.woff2"]) {
+  for (const font of ["PortfolioSans-600.woff2", "PortfolioSans-400.woff2"]) {
     assert.ok(html.includes(`href="%BASE_URL%fonts/${font}" as="font"`));
     assert.ok(readFileSync(new URL(`../client/public/fonts/${font}`, import.meta.url)).length > 0);
   }
@@ -45,7 +46,7 @@ test("all seven social images have the expected dimensions and alternate text de
 
 test("pageview redaction excludes query, hash, unknown paths, credentials and noncanonical hosts", () => {
   for (const type of ["pageview", "event"] as const) {
-    for (const path of ["/", "/resume", "/case-studies/elda", "/case-studies/anticipy"]) {
+    for (const path of ["/", "/resume", "/open-water", "/case-studies/elda", "/case-studies/anticipy"]) {
       assert.deepEqual(redactAnalyticsEvent({ type, url: `${SITE_URL}${path}?email=private@example.org#secret` }), { type, url: `${SITE_URL}${path}` });
     }
   }
@@ -68,7 +69,7 @@ test("link events contain fixed categories and project slugs, never emails, dest
 });
 
 test("analytics is production-only and gated for paid custom events; redirects cannot loop on the canonical host", () => {
-  assert.match(read("client/src/main.tsx"), /import\.meta\.env\.PROD && location\.hostname === "tejasskaushik\.com"/);
+  assert.match(read("client/src/vn/main.ts"), /import\.meta\.env\.PROD && location\.hostname === ['"]tejasskaushik\.com['"]/);
   assert.match(read("client/src/lib/analytics.ts"), /VITE_ANALYTICS_CUSTOM_EVENTS !== "true"\) return/);
   const config = JSON.parse(read("vercel.json"));
   assert.equal(config.cleanUrls, true);

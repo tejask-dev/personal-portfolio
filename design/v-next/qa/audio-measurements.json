@@ -1,0 +1,189 @@
+{
+  "checkedAt": "2026-11-30T22:34:31.915Z",
+  "base": "http://127.0.0.1:4187",
+  "browser": "158.0.8127.88",
+  "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "sourceHash": "7083beea7f82043e2eefc15e5512f9c939c4bc8c8a40a34cc0d8de6a24c9f528",
+  "method": "Actual website motion runtime (mode recorded per cue); its real oscillator graph rendered through a zero-time stereo (matching the default browser destination) OfflineAudioContext facade. ffmpeg loudnorm input measurements; output normalization not used. Separate native AudioContext lifecycle instrumented in muted headless Chrome.",
+  "targets": {
+    "integratedLUFS": [
+      -26,
+      -22
+    ],
+    "truePeakDbTP": -6
+  },
+  "results": [
+    {
+      "cue": "opening",
+      "filename": "audio-opening.wav",
+      "sourceHash": "7083beea7f82043e2eefc15e5512f9c939c4bc8c8a40a34cc0d8de6a24c9f528",
+      "bundleHash": "2da4d1d0c489bbe423c9758f37f01abc2d30750965e55d1c6537e3cd975f2b55",
+      "runtimeMode": "production bundle",
+      "runtimeHash": "2da4d1d0c489bbe423c9758f37f01abc2d30750965e55d1c6537e3cd975f2b55",
+      "starts": [
+        {
+          "action": "start",
+          "time": 0,
+          "type": "sine",
+          "frequency": 440
+        },
+        {
+          "action": "start",
+          "time": 0.56,
+          "type": "sine",
+          "frequency": 880
+        }
+      ],
+      "sampleRate": 48000,
+      "channels": 2,
+      "frames": 43200,
+      "samplePeakDbFS": -12.408281349465707,
+      "integratedLUFS": -23.77,
+      "truePeakDbTP": -12.41,
+      "withinTarget": true
+    },
+    {
+      "cue": "decisions-quiet",
+      "filename": "audio-decisions-quiet.wav",
+      "sourceHash": "7083beea7f82043e2eefc15e5512f9c939c4bc8c8a40a34cc0d8de6a24c9f528",
+      "bundleHash": "2da4d1d0c489bbe423c9758f37f01abc2d30750965e55d1c6537e3cd975f2b55",
+      "runtimeMode": "production bundle",
+      "runtimeHash": "2da4d1d0c489bbe423c9758f37f01abc2d30750965e55d1c6537e3cd975f2b55",
+      "starts": [
+        {
+          "action": "start",
+          "time": 0,
+          "type": "triangle",
+          "frequency": 293.6600036621094
+        },
+        {
+          "action": "start",
+          "time": 0.36,
+          "type": "triangle",
+          "frequency": 293.6600036621094
+        },
+        {
+          "action": "start",
+          "time": 0.72,
+          "type": "triangle",
+          "frequency": 293.6600036621094
+        }
+      ],
+      "sampleRate": 48000,
+      "channels": 2,
+      "frames": 64321,
+      "samplePeakDbFS": -12.537028212887938,
+      "integratedLUFS": -25.23,
+      "truePeakDbTP": -12.54,
+      "withinTarget": true
+    },
+    {
+      "cue": "decisions-expressive",
+      "filename": "audio-decisions-expressive.wav",
+      "sourceHash": "7083beea7f82043e2eefc15e5512f9c939c4bc8c8a40a34cc0d8de6a24c9f528",
+      "bundleHash": "2da4d1d0c489bbe423c9758f37f01abc2d30750965e55d1c6537e3cd975f2b55",
+      "runtimeMode": "production bundle",
+      "runtimeHash": "2da4d1d0c489bbe423c9758f37f01abc2d30750965e55d1c6537e3cd975f2b55",
+      "starts": [
+        {
+          "action": "start",
+          "time": 0.48,
+          "type": "triangle",
+          "frequency": 293.6600036621094
+        },
+        {
+          "action": "start",
+          "time": 0.84,
+          "type": "triangle",
+          "frequency": 293.6600036621094
+        },
+        {
+          "action": "start",
+          "time": 1.8,
+          "type": "triangle",
+          "frequency": 293.6600036621094
+        }
+      ],
+      "sampleRate": 48000,
+      "channels": 2,
+      "frames": 120000,
+      "samplePeakDbFS": -12.537028212887938,
+      "integratedLUFS": -25.78,
+      "truePeakDbTP": -12.54,
+      "withinTarget": true
+    }
+  ],
+  "nativeLifecycle": {
+    "passed": true,
+    "contexts": 2,
+    "resumes": 2,
+    "closes": 2,
+    "destinations": [
+      {
+        "channels": 2,
+        "sampleRate": 48000
+      },
+      {
+        "channels": 2,
+        "sampleRate": 48000
+      }
+    ],
+    "starts": [
+      {
+        "time": 0,
+        "at": 0
+      },
+      {
+        "time": 0.56,
+        "at": 0
+      },
+      {
+        "time": 0,
+        "at": 0
+      },
+      {
+        "time": 0.56,
+        "at": 0
+      }
+    ],
+    "stops": [
+      {
+        "time": 0.11,
+        "at": 0
+      },
+      {
+        "time": 0.67,
+        "at": 0
+      },
+      {
+        "time": 0.025333333333333333,
+        "at": 0.005333333333333333
+      },
+      {
+        "time": 0.025333333333333333,
+        "at": 0.005333333333333333
+      },
+      {
+        "time": 0.11,
+        "at": 0
+      },
+      {
+        "time": 0.67,
+        "at": 0
+      },
+      {
+        "time": 0.025333333333333333,
+        "at": 0.005333333333333333
+      },
+      {
+        "time": 0.025333333333333333,
+        "at": 0.005333333333333333
+      }
+    ]
+  },
+  "limits": [
+    "No physical speaker/headphone audition",
+    "No device output latency measurement",
+    "Short sparse cues are sensitive to loudness gating; measurements are digital rather than perceived quality"
+  ]
+}

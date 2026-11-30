@@ -27,7 +27,11 @@
     "test:v4:assets": "node scripts/check-open-water-v4-assets.mjs design/open-water-v4/implementation-qa/art",
     "test:scroll": "node tests/open-water-scroll-dive.mjs",
     "test:swimming": "node tests/open-water-fish-swimming.mjs && node tests/open-water-fish-shader.mjs",
-    "test:swimming:browser": "node tests/open-water-v4-swimming-browser.mjs"
+    "test:swimming:browser": "node tests/open-water-v4-swimming-browser.mjs",
+    "test:reading": "node --experimental-strip-types tests/vn-content.mjs && node --experimental-strip-types --test tests/portfolio-metadata.test.ts && node --test tests/portfolio-resume.mjs",
+    "test:reading:browser": "node tests/vn-browser.mjs && node --experimental-strip-types tests/vn-demos.mjs && node --experimental-strip-types tests/vn-motion.mjs && node tests/vn-archive.mjs",
+    "test:reading:performance": "node tests/vn-performance.mjs",
+    "test:reading:audio": "node tests/vn-audio.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^8.18.0",

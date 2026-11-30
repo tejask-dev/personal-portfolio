@@ -13,9 +13,10 @@ const slugs = ["elda", "anticipy", "stellar-learning", "global-health-research",
 const mailtoAddresses = html => [...html.matchAll(/href="mailto:([^"?#]+)(?:[^"<>]*)"/g)].map(match => decodeURIComponent(match[1]));
 const allMailsAreCanonical = (html, surface) => {
   const addresses = mailtoAddresses(html);
-  assert.ok(addresses.length >= 2, `${surface} needs a direct contact route and visible email`);
+  assert.ok(addresses.length >= 1, `${surface} needs a direct contact link`);
   assert.deepEqual([...new Set(addresses)], [email], `${surface} sends visitors to the canonical owner address`);
-  assert.match(html, new RegExp(`class="pv-email" href="mailto:${email.replaceAll(".", "\\.")}">${email.replaceAll(".", "\\.")}</a>`));
+  const visibleAddress = [...html.matchAll(/<a\b[^>]*href="mailto:[^"?]+"[^>]*>([\s\S]*?)<\/a>/g)].some(match => match[1].replace(/<[^>]*>/g, " ").includes(email));
+  assert.ok(visibleAddress, `${surface} must display the address rather than only an unlabeled mail link`);
 };
 
 test("homepage and its contact section use the exact canonical address", async () => {

@@ -361,7 +361,7 @@ export default function ExpeditionPanels(p: PanelProps) {
       {panel === "work" && (
         <>
           <p className="exp-lead">
-            Five projects. What they do, what I built, and how they turned out.
+            The projects. What they do, what I built, and how they turned out.
           </p>
           <div className="exp-work-list">
             {selectedWork.map((w, i) => (
@@ -371,7 +371,7 @@ export default function ExpeditionPanels(p: PanelProps) {
                   <a
                     href={nativeHref(`/case-studies/${w.slug}`)}
                     onClick={(e) => {
-                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                      if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                         e.preventDefault();
                         read(w.slug);
                       }

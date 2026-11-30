@@ -1,0 +1,2291 @@
+{
+  "at": "2026-11-30T22:40:09.699Z",
+  "base": "http://127.0.0.1:4187",
+  "machine": {
+    "os": "Darwin",
+    "release": "27.2.0",
+    "architecture": "arm64",
+    "cpu": "Apple M5 Pro"
+  },
+  "browser": "158.0.8127.88",
+  "method": "Playwright + Chrome DevTools Protocol; not a Lighthouse run. Chromium cold contexts, no cache, mobile viewport 390x844, scale 3, touch, 4x CPU slowdown, 150ms applied latency and 1.6Mbps applied download. 5 lab navigation observations; no physical-device or field evidence.",
+  "compression": "Observed response bodies measured over the local preview. Potential compressed payload = gzip level9 for HTML/CSS/JS/SVG, existing bytes for WOFF2/JPEG/WebP. Actual browser-reported encoded/decoded bodies and transfer sizes are separate; transfer sizes include browser-estimated header overhead. These estimates do not establish Vercel compression.",
+  "budgets": {
+    "js": 30000,
+    "css": 20000,
+    "fonts": 70000,
+    "images": 60000,
+    "html": 12000,
+    "total": 200000
+  },
+  "limits": {
+    "lcpMs": 2000,
+    "cls": 0.02,
+    "blockingMs": 100
+  },
+  "throttle": {
+    "cpuRate": 4,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750
+  },
+  "pages": [
+    {
+      "route": "/",
+      "viewport": "1440x900",
+      "totals": {
+        "js": 7042,
+        "css": 4115,
+        "fonts": 35972,
+        "images": 53951,
+        "html": 4868,
+        "other": 0,
+        "total": 106189,
+        "allLoadedImages": 54192
+      },
+      "checks": {
+        "js": {
+          "bytes": 7042,
+          "budget": 30000,
+          "pass": true
+        },
+        "css": {
+          "bytes": 4115,
+          "budget": 20000,
+          "pass": true
+        },
+        "fonts": {
+          "bytes": 35972,
+          "budget": 70000,
+          "pass": true
+        },
+        "images": {
+          "bytes": 53951,
+          "budget": 60000,
+          "pass": true
+        },
+        "html": {
+          "bytes": 4868,
+          "budget": 12000,
+          "pass": true
+        },
+        "total": {
+          "bytes": 106189,
+          "budget": 200000,
+          "pass": true
+        }
+      },
+      "unexpectedWorldAssets": [],
+      "assets": [
+        {
+          "path": "/",
+          "category": "html",
+          "aboveFoldImage": false,
+          "raw": 16582,
+          "compressedEstimate": 4868,
+          "contentEncoding": "gzip",
+          "sha256": "bc2c4f6c9f6a8264dd772793da431c219292ba60d2dbd868fce0f684e931fd25"
+        },
+        {
+          "path": "/fonts/PortfolioSans-400.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 17800,
+          "compressedEstimate": 17800,
+          "contentEncoding": "none",
+          "sha256": "7727ddcb0ad0aff9449ba33e46d2daf2c2ade4c9470ba80ca306b445c14ef809"
+        },
+        {
+          "path": "/fonts/PortfolioSans-600.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 18172,
+          "compressedEstimate": 18172,
+          "contentEncoding": "none",
+          "sha256": "75cc797789642bb96ff38abb283046af594252f66839f3ccba373ca389a1b545"
+        },
+        {
+          "path": "/assets/index-CSOB9xGr.css",
+          "category": "css",
+          "aboveFoldImage": false,
+          "raw": 17038,
+          "compressedEstimate": 4115,
+          "contentEncoding": "gzip",
+          "sha256": "df734afcf642cb0a688e055cb31274b7e13e43f5c49a8817ba0ce33bfb93840e"
+        },
+        {
+          "path": "/vn-early.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 1028,
+          "compressedEstimate": 562,
+          "contentEncoding": "gzip",
+          "sha256": "b0e8f7f9726f838127da6a6712b847aad5365f9e6d12262586dd97019e332e35"
+        },
+        {
+          "path": "/portfolio/elda-bracelet-concept.jpg",
+          "category": "images",
+          "aboveFoldImage": true,
+          "raw": 53951,
+          "compressedEstimate": 53951,
+          "contentEncoding": "none",
+          "sha256": "cd5c8bf3e1da5d77872af52a8f30546956bb32548c2e70f2ba4d82f3112db868"
+        },
+        {
+          "path": "/assets/index-CbBYRmHa.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 16011,
+          "compressedEstimate": 6480,
+          "contentEncoding": "gzip",
+          "sha256": "2c391ed7304a2fbbc462183a4727e76c7a4f1f8a1dba0447c92624181a941a75"
+        },
+        {
+          "path": "/favicon.svg",
+          "category": "images",
+          "aboveFoldImage": false,
+          "raw": 318,
+          "compressedEstimate": 241,
+          "contentEncoding": "none",
+          "sha256": "59b08bd1bc3e6661270386b3c73abc60805112e0cabf415323f624f796b75e99"
+        }
+      ],
+      "transport": {
+        "navigation": [
+          {
+            "transferSize": 5172,
+            "encodedBodySize": 4872,
+            "decodedBodySize": 16582
+          }
+        ],
+        "resources": [
+          {
+            "path": "/fonts/PortfolioSans-400.woff2",
+            "transferSize": 18100,
+            "encodedBodySize": 17800,
+            "decodedBodySize": 17800
+          },
+          {
+            "path": "/fonts/PortfolioSans-600.woff2",
+            "transferSize": 18472,
+            "encodedBodySize": 18172,
+            "decodedBodySize": 18172
+          },
+          {
+            "path": "/vn-early.js",
+            "transferSize": 862,
+            "encodedBodySize": 562,
+            "decodedBodySize": 1028
+          },
+          {
+            "path": "/assets/index-CSOB9xGr.css",
+            "transferSize": 4425,
+            "encodedBodySize": 4125,
+            "decodedBodySize": 17038
+          },
+          {
+            "path": "/assets/index-CbBYRmHa.js",
+            "transferSize": 6788,
+            "encodedBodySize": 6488,
+            "decodedBodySize": 16011
+          },
+          {
+            "path": "/portfolio/elda-bracelet-concept.jpg",
+            "transferSize": 54251,
+            "encodedBodySize": 53951,
+            "decodedBodySize": 53951
+          },
+          {
+            "path": "/favicon.svg",
+            "transferSize": 618,
+            "encodedBodySize": 318,
+            "decodedBodySize": 318
+          }
+        ],
+        "totals": {
+          "transferSize": 108688,
+          "encodedBodySize": 106288,
+          "decodedBodySize": 140900
+        }
+      }
+    },
+    {
+      "route": "/case-studies/elda",
+      "viewport": "1440x900",
+      "totals": {
+        "js": 7042,
+        "css": 4115,
+        "fonts": 35972,
+        "images": 53951,
+        "html": 3071,
+        "other": 0,
+        "total": 104392,
+        "allLoadedImages": 54192
+      },
+      "checks": {
+        "js": {
+          "bytes": 7042,
+          "budget": 30000,
+          "pass": true
+        },
+        "css": {
+          "bytes": 4115,
+          "budget": 20000,
+          "pass": true
+        },
+        "fonts": {
+          "bytes": 35972,
+          "budget": 70000,
+          "pass": true
+        },
+        "images": {
+          "bytes": 53951,
+          "budget": 60000,
+          "pass": true
+        },
+        "html": {
+          "bytes": 3071,
+          "budget": 12000,
+          "pass": true
+        },
+        "total": {
+          "bytes": 104392,
+          "budget": 200000,
+          "pass": true
+        }
+      },
+      "unexpectedWorldAssets": [],
+      "assets": [
+        {
+          "path": "/case-studies/elda",
+          "category": "html",
+          "aboveFoldImage": false,
+          "raw": 9541,
+          "compressedEstimate": 3071,
+          "contentEncoding": "gzip",
+          "sha256": "98d807ae6819ee66fda872645c6c8596392155e9e2a3fa94f47c807e6af6f3d7"
+        },
+        {
+          "path": "/assets/index-CSOB9xGr.css",
+          "category": "css",
+          "aboveFoldImage": false,
+          "raw": 17038,
+          "compressedEstimate": 4115,
+          "contentEncoding": "gzip",
+          "sha256": "df734afcf642cb0a688e055cb31274b7e13e43f5c49a8817ba0ce33bfb93840e"
+        },
+        {
+          "path": "/fonts/PortfolioSans-600.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 18172,
+          "compressedEstimate": 18172,
+          "contentEncoding": "none",
+          "sha256": "75cc797789642bb96ff38abb283046af594252f66839f3ccba373ca389a1b545"
+        },
+        {
+          "path": "/fonts/PortfolioSans-400.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 17800,
+          "compressedEstimate": 17800,
+          "contentEncoding": "none",
+          "sha256": "7727ddcb0ad0aff9449ba33e46d2daf2c2ade4c9470ba80ca306b445c14ef809"
+        },
+        {
+          "path": "/vn-early.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 1028,
+          "compressedEstimate": 562,
+          "contentEncoding": "gzip",
+          "sha256": "b0e8f7f9726f838127da6a6712b847aad5365f9e6d12262586dd97019e332e35"
+        },
+        {
+          "path": "/assets/index-CbBYRmHa.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 16011,
+          "compressedEstimate": 6480,
+          "contentEncoding": "gzip",
+          "sha256": "2c391ed7304a2fbbc462183a4727e76c7a4f1f8a1dba0447c92624181a941a75"
+        },
+        {
+          "path": "/portfolio/elda-bracelet-concept.jpg",
+          "category": "images",
+          "aboveFoldImage": true,
+          "raw": 53951,
+          "compressedEstimate": 53951,
+          "contentEncoding": "none",
+          "sha256": "cd5c8bf3e1da5d77872af52a8f30546956bb32548c2e70f2ba4d82f3112db868"
+        },
+        {
+          "path": "/favicon.svg",
+          "category": "images",
+          "aboveFoldImage": false,
+          "raw": 318,
+          "compressedEstimate": 241,
+          "contentEncoding": "none",
+          "sha256": "59b08bd1bc3e6661270386b3c73abc60805112e0cabf415323f624f796b75e99"
+        }
+      ],
+      "transport": {
+        "navigation": [
+          {
+            "transferSize": 3371,
+            "encodedBodySize": 3071,
+            "decodedBodySize": 9541
+          }
+        ],
+        "resources": [
+          {
+            "path": "/fonts/PortfolioSans-400.woff2",
+            "transferSize": 18100,
+            "encodedBodySize": 17800,
+            "decodedBodySize": 17800
+          },
+          {
+            "path": "/fonts/PortfolioSans-600.woff2",
+            "transferSize": 18472,
+            "encodedBodySize": 18172,
+            "decodedBodySize": 18172
+          },
+          {
+            "path": "/assets/index-CSOB9xGr.css",
+            "transferSize": 4425,
+            "encodedBodySize": 4125,
+            "decodedBodySize": 17038
+          },
+          {
+            "path": "/vn-early.js",
+            "transferSize": 862,
+            "encodedBodySize": 562,
+            "decodedBodySize": 1028
+          },
+          {
+            "path": "/assets/index-CbBYRmHa.js",
+            "transferSize": 6788,
+            "encodedBodySize": 6488,
+            "decodedBodySize": 16011
+          },
+          {
+            "path": "/portfolio/elda-bracelet-concept.jpg",
+            "transferSize": 54251,
+            "encodedBodySize": 53951,
+            "decodedBodySize": 53951
+          },
+          {
+            "path": "/favicon.svg",
+            "transferSize": 618,
+            "encodedBodySize": 318,
+            "decodedBodySize": 318
+          }
+        ],
+        "totals": {
+          "transferSize": 106887,
+          "encodedBodySize": 104487,
+          "decodedBodySize": 133859
+        }
+      }
+    },
+    {
+      "route": "/case-studies/anticipy",
+      "viewport": "1440x900",
+      "totals": {
+        "js": 7042,
+        "css": 4115,
+        "fonts": 35972,
+        "images": 33372,
+        "html": 6545,
+        "other": 0,
+        "total": 87287,
+        "allLoadedImages": 33613
+      },
+      "checks": {
+        "js": {
+          "bytes": 7042,
+          "budget": 30000,
+          "pass": true
+        },
+        "css": {
+          "bytes": 4115,
+          "budget": 20000,
+          "pass": true
+        },
+        "fonts": {
+          "bytes": 35972,
+          "budget": 70000,
+          "pass": true
+        },
+        "images": {
+          "bytes": 33372,
+          "budget": 60000,
+          "pass": true
+        },
+        "html": {
+          "bytes": 6545,
+          "budget": 12000,
+          "pass": true
+        },
+        "total": {
+          "bytes": 87287,
+          "budget": 200000,
+          "pass": true
+        }
+      },
+      "unexpectedWorldAssets": [],
+      "assets": [
+        {
+          "path": "/case-studies/anticipy",
+          "category": "html",
+          "aboveFoldImage": false,
+          "raw": 22556,
+          "compressedEstimate": 6545,
+          "contentEncoding": "gzip",
+          "sha256": "3cf4bc4e10cad278080f62bf5553e16884e1617eb58e7979ff354680540cfaa3"
+        },
+        {
+          "path": "/assets/index-CSOB9xGr.css",
+          "category": "css",
+          "aboveFoldImage": false,
+          "raw": 17038,
+          "compressedEstimate": 4115,
+          "contentEncoding": "gzip",
+          "sha256": "df734afcf642cb0a688e055cb31274b7e13e43f5c49a8817ba0ce33bfb93840e"
+        },
+        {
+          "path": "/fonts/PortfolioSans-400.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 17800,
+          "compressedEstimate": 17800,
+          "contentEncoding": "none",
+          "sha256": "7727ddcb0ad0aff9449ba33e46d2daf2c2ade4c9470ba80ca306b445c14ef809"
+        },
+        {
+          "path": "/fonts/PortfolioSans-600.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 18172,
+          "compressedEstimate": 18172,
+          "contentEncoding": "none",
+          "sha256": "75cc797789642bb96ff38abb283046af594252f66839f3ccba373ca389a1b545"
+        },
+        {
+          "path": "/vn-early.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 1028,
+          "compressedEstimate": 562,
+          "contentEncoding": "gzip",
+          "sha256": "b0e8f7f9726f838127da6a6712b847aad5365f9e6d12262586dd97019e332e35"
+        },
+        {
+          "path": "/assets/index-CbBYRmHa.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 16011,
+          "compressedEstimate": 6480,
+          "contentEncoding": "gzip",
+          "sha256": "2c391ed7304a2fbbc462183a4727e76c7a4f1f8a1dba0447c92624181a941a75"
+        },
+        {
+          "path": "/portfolio/anticipy-desktop.webp",
+          "category": "images",
+          "aboveFoldImage": true,
+          "raw": 33372,
+          "compressedEstimate": 33372,
+          "contentEncoding": "none",
+          "sha256": "8ca0edaef3d709f5aa8a276ce6931cf668ee3f84d8c926c69087aeed3170c952"
+        },
+        {
+          "path": "/favicon.svg",
+          "category": "images",
+          "aboveFoldImage": false,
+          "raw": 318,
+          "compressedEstimate": 241,
+          "contentEncoding": "none",
+          "sha256": "59b08bd1bc3e6661270386b3c73abc60805112e0cabf415323f624f796b75e99"
+        }
+      ],
+      "transport": {
+        "navigation": [
+          {
+            "transferSize": 6847,
+            "encodedBodySize": 6547,
+            "decodedBodySize": 22556
+          }
+        ],
+        "resources": [
+          {
+            "path": "/fonts/PortfolioSans-400.woff2",
+            "transferSize": 18100,
+            "encodedBodySize": 17800,
+            "decodedBodySize": 17800
+          },
+          {
+            "path": "/fonts/PortfolioSans-600.woff2",
+            "transferSize": 18472,
+            "encodedBodySize": 18172,
+            "decodedBodySize": 18172
+          },
+          {
+            "path": "/assets/index-CSOB9xGr.css",
+            "transferSize": 4425,
+            "encodedBodySize": 4125,
+            "decodedBodySize": 17038
+          },
+          {
+            "path": "/vn-early.js",
+            "transferSize": 862,
+            "encodedBodySize": 562,
+            "decodedBodySize": 1028
+          },
+          {
+            "path": "/assets/index-CbBYRmHa.js",
+            "transferSize": 6788,
+            "encodedBodySize": 6488,
+            "decodedBodySize": 16011
+          },
+          {
+            "path": "/portfolio/anticipy-desktop.webp",
+            "transferSize": 33672,
+            "encodedBodySize": 33372,
+            "decodedBodySize": 33372
+          },
+          {
+            "path": "/favicon.svg",
+            "transferSize": 618,
+            "encodedBodySize": 318,
+            "decodedBodySize": 318
+          }
+        ],
+        "totals": {
+          "transferSize": 89784,
+          "encodedBodySize": 87384,
+          "decodedBodySize": 126295
+        }
+      }
+    },
+    {
+      "route": "/case-studies/stellar-learning",
+      "viewport": "1440x900",
+      "totals": {
+        "js": 7042,
+        "css": 4115,
+        "fonts": 35972,
+        "images": 41714,
+        "html": 3063,
+        "other": 0,
+        "total": 92147,
+        "allLoadedImages": 41955
+      },
+      "checks": {
+        "js": {
+          "bytes": 7042,
+          "budget": 30000,
+          "pass": true
+        },
+        "css": {
+          "bytes": 4115,
+          "budget": 20000,
+          "pass": true
+        },
+        "fonts": {
+          "bytes": 35972,
+          "budget": 70000,
+          "pass": true
+        },
+        "images": {
+          "bytes": 41714,
+          "budget": 60000,
+          "pass": true
+        },
+        "html": {
+          "bytes": 3063,
+          "budget": 12000,
+          "pass": true
+        },
+        "total": {
+          "bytes": 92147,
+          "budget": 200000,
+          "pass": true
+        }
+      },
+      "unexpectedWorldAssets": [],
+      "assets": [
+        {
+          "path": "/case-studies/stellar-learning",
+          "category": "html",
+          "aboveFoldImage": false,
+          "raw": 8905,
+          "compressedEstimate": 3063,
+          "contentEncoding": "gzip",
+          "sha256": "c6b0d3c8e5266f7127f59ed9887f3bf61a828ce7cef673adc536505d90b9ba9b"
+        },
+        {
+          "path": "/vn-early.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 1028,
+          "compressedEstimate": 562,
+          "contentEncoding": "gzip",
+          "sha256": "b0e8f7f9726f838127da6a6712b847aad5365f9e6d12262586dd97019e332e35"
+        },
+        {
+          "path": "/assets/index-CSOB9xGr.css",
+          "category": "css",
+          "aboveFoldImage": false,
+          "raw": 17038,
+          "compressedEstimate": 4115,
+          "contentEncoding": "gzip",
+          "sha256": "df734afcf642cb0a688e055cb31274b7e13e43f5c49a8817ba0ce33bfb93840e"
+        },
+        {
+          "path": "/fonts/PortfolioSans-400.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 17800,
+          "compressedEstimate": 17800,
+          "contentEncoding": "none",
+          "sha256": "7727ddcb0ad0aff9449ba33e46d2daf2c2ade4c9470ba80ca306b445c14ef809"
+        },
+        {
+          "path": "/fonts/PortfolioSans-600.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 18172,
+          "compressedEstimate": 18172,
+          "contentEncoding": "none",
+          "sha256": "75cc797789642bb96ff38abb283046af594252f66839f3ccba373ca389a1b545"
+        },
+        {
+          "path": "/assets/index-CbBYRmHa.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 16011,
+          "compressedEstimate": 6480,
+          "contentEncoding": "gzip",
+          "sha256": "2c391ed7304a2fbbc462183a4727e76c7a4f1f8a1dba0447c92624181a941a75"
+        },
+        {
+          "path": "/favicon.svg",
+          "category": "images",
+          "aboveFoldImage": false,
+          "raw": 318,
+          "compressedEstimate": 241,
+          "contentEncoding": "none",
+          "sha256": "59b08bd1bc3e6661270386b3c73abc60805112e0cabf415323f624f796b75e99"
+        },
+        {
+          "path": "/portfolio/stellar-current.webp",
+          "category": "images",
+          "aboveFoldImage": true,
+          "raw": 41714,
+          "compressedEstimate": 41714,
+          "contentEncoding": "none",
+          "sha256": "dca1b3e8bc68f5aed29e44a62a80236984d40f09cc78fa39b75b88eff825fc7f"
+        }
+      ],
+      "transport": {
+        "navigation": [
+          {
+            "transferSize": 3364,
+            "encodedBodySize": 3064,
+            "decodedBodySize": 8905
+          }
+        ],
+        "resources": [
+          {
+            "path": "/fonts/PortfolioSans-400.woff2",
+            "transferSize": 18100,
+            "encodedBodySize": 17800,
+            "decodedBodySize": 17800
+          },
+          {
+            "path": "/vn-early.js",
+            "transferSize": 862,
+            "encodedBodySize": 562,
+            "decodedBodySize": 1028
+          },
+          {
+            "path": "/assets/index-CSOB9xGr.css",
+            "transferSize": 4425,
+            "encodedBodySize": 4125,
+            "decodedBodySize": 17038
+          },
+          {
+            "path": "/fonts/PortfolioSans-600.woff2",
+            "transferSize": 18472,
+            "encodedBodySize": 18172,
+            "decodedBodySize": 18172
+          },
+          {
+            "path": "/assets/index-CbBYRmHa.js",
+            "transferSize": 6788,
+            "encodedBodySize": 6488,
+            "decodedBodySize": 16011
+          },
+          {
+            "path": "/portfolio/stellar-current.webp",
+            "transferSize": 42014,
+            "encodedBodySize": 41714,
+            "decodedBodySize": 41714
+          },
+          {
+            "path": "/favicon.svg",
+            "transferSize": 618,
+            "encodedBodySize": 318,
+            "decodedBodySize": 318
+          }
+        ],
+        "totals": {
+          "transferSize": 94643,
+          "encodedBodySize": 92243,
+          "decodedBodySize": 120986
+        }
+      }
+    },
+    {
+      "route": "/case-studies/global-health-research",
+      "viewport": "1440x900",
+      "totals": {
+        "js": 7042,
+        "css": 4115,
+        "fonts": 35972,
+        "images": 808,
+        "html": 3270,
+        "other": 0,
+        "total": 51448,
+        "allLoadedImages": 1049
+      },
+      "checks": {
+        "js": {
+          "bytes": 7042,
+          "budget": 30000,
+          "pass": true
+        },
+        "css": {
+          "bytes": 4115,
+          "budget": 20000,
+          "pass": true
+        },
+        "fonts": {
+          "bytes": 35972,
+          "budget": 70000,
+          "pass": true
+        },
+        "images": {
+          "bytes": 808,
+          "budget": 60000,
+          "pass": true
+        },
+        "html": {
+          "bytes": 3270,
+          "budget": 12000,
+          "pass": true
+        },
+        "total": {
+          "bytes": 51448,
+          "budget": 200000,
+          "pass": true
+        }
+      },
+      "unexpectedWorldAssets": [],
+      "assets": [
+        {
+          "path": "/case-studies/global-health-research",
+          "category": "html",
+          "aboveFoldImage": false,
+          "raw": 9557,
+          "compressedEstimate": 3270,
+          "contentEncoding": "gzip",
+          "sha256": "a28b0c75117eec45a8843b2c3c6ac8a98bb8daab1873f50c751991b835bae1d0"
+        },
+        {
+          "path": "/vn-early.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 1028,
+          "compressedEstimate": 562,
+          "contentEncoding": "gzip",
+          "sha256": "b0e8f7f9726f838127da6a6712b847aad5365f9e6d12262586dd97019e332e35"
+        },
+        {
+          "path": "/assets/index-CSOB9xGr.css",
+          "category": "css",
+          "aboveFoldImage": false,
+          "raw": 17038,
+          "compressedEstimate": 4115,
+          "contentEncoding": "gzip",
+          "sha256": "df734afcf642cb0a688e055cb31274b7e13e43f5c49a8817ba0ce33bfb93840e"
+        },
+        {
+          "path": "/fonts/PortfolioSans-400.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 17800,
+          "compressedEstimate": 17800,
+          "contentEncoding": "none",
+          "sha256": "7727ddcb0ad0aff9449ba33e46d2daf2c2ade4c9470ba80ca306b445c14ef809"
+        },
+        {
+          "path": "/fonts/PortfolioSans-600.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 18172,
+          "compressedEstimate": 18172,
+          "contentEncoding": "none",
+          "sha256": "75cc797789642bb96ff38abb283046af594252f66839f3ccba373ca389a1b545"
+        },
+        {
+          "path": "/assets/index-CbBYRmHa.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 16011,
+          "compressedEstimate": 6480,
+          "contentEncoding": "gzip",
+          "sha256": "2c391ed7304a2fbbc462183a4727e76c7a4f1f8a1dba0447c92624181a941a75"
+        },
+        {
+          "path": "/favicon.svg",
+          "category": "images",
+          "aboveFoldImage": false,
+          "raw": 318,
+          "compressedEstimate": 241,
+          "contentEncoding": "none",
+          "sha256": "59b08bd1bc3e6661270386b3c73abc60805112e0cabf415323f624f796b75e99"
+        },
+        {
+          "path": "/portfolio/research-evidence.svg",
+          "category": "images",
+          "aboveFoldImage": true,
+          "raw": 1988,
+          "compressedEstimate": 808,
+          "contentEncoding": "gzip",
+          "sha256": "d8d9bd7ba6660bc3d077b04dc4132ad690f865681a1e87d876da44982ee8d68f"
+        }
+      ],
+      "transport": {
+        "navigation": [
+          {
+            "transferSize": 3572,
+            "encodedBodySize": 3272,
+            "decodedBodySize": 9557
+          }
+        ],
+        "resources": [
+          {
+            "path": "/fonts/PortfolioSans-400.woff2",
+            "transferSize": 18100,
+            "encodedBodySize": 17800,
+            "decodedBodySize": 17800
+          },
+          {
+            "path": "/vn-early.js",
+            "transferSize": 862,
+            "encodedBodySize": 562,
+            "decodedBodySize": 1028
+          },
+          {
+            "path": "/assets/index-CSOB9xGr.css",
+            "transferSize": 4425,
+            "encodedBodySize": 4125,
+            "decodedBodySize": 17038
+          },
+          {
+            "path": "/fonts/PortfolioSans-600.woff2",
+            "transferSize": 18472,
+            "encodedBodySize": 18172,
+            "decodedBodySize": 18172
+          },
+          {
+            "path": "/assets/index-CbBYRmHa.js",
+            "transferSize": 6788,
+            "encodedBodySize": 6488,
+            "decodedBodySize": 16011
+          },
+          {
+            "path": "/portfolio/research-evidence.svg",
+            "transferSize": 1111,
+            "encodedBodySize": 811,
+            "decodedBodySize": 1988
+          },
+          {
+            "path": "/favicon.svg",
+            "transferSize": 618,
+            "encodedBodySize": 318,
+            "decodedBodySize": 318
+          }
+        ],
+        "totals": {
+          "transferSize": 53948,
+          "encodedBodySize": 51548,
+          "decodedBodySize": 81912
+        }
+      }
+    },
+    {
+      "route": "/case-studies/docubridge",
+      "viewport": "1440x900",
+      "totals": {
+        "js": 7042,
+        "css": 4115,
+        "fonts": 35972,
+        "images": 29242,
+        "html": 4261,
+        "other": 0,
+        "total": 80873,
+        "allLoadedImages": 29483
+      },
+      "checks": {
+        "js": {
+          "bytes": 7042,
+          "budget": 30000,
+          "pass": true
+        },
+        "css": {
+          "bytes": 4115,
+          "budget": 20000,
+          "pass": true
+        },
+        "fonts": {
+          "bytes": 35972,
+          "budget": 70000,
+          "pass": true
+        },
+        "images": {
+          "bytes": 29242,
+          "budget": 60000,
+          "pass": true
+        },
+        "html": {
+          "bytes": 4261,
+          "budget": 12000,
+          "pass": true
+        },
+        "total": {
+          "bytes": 80873,
+          "budget": 200000,
+          "pass": true
+        }
+      },
+      "unexpectedWorldAssets": [],
+      "assets": [
+        {
+          "path": "/case-studies/docubridge",
+          "category": "html",
+          "aboveFoldImage": false,
+          "raw": 13970,
+          "compressedEstimate": 4261,
+          "contentEncoding": "gzip",
+          "sha256": "1ba00ca4e9bb88b05e83aee8f22dfafff86f587d22264c0582f88089334a9e27"
+        },
+        {
+          "path": "/fonts/PortfolioSans-400.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 17800,
+          "compressedEstimate": 17800,
+          "contentEncoding": "none",
+          "sha256": "7727ddcb0ad0aff9449ba33e46d2daf2c2ade4c9470ba80ca306b445c14ef809"
+        },
+        {
+          "path": "/assets/index-CSOB9xGr.css",
+          "category": "css",
+          "aboveFoldImage": false,
+          "raw": 17038,
+          "compressedEstimate": 4115,
+          "contentEncoding": "gzip",
+          "sha256": "df734afcf642cb0a688e055cb31274b7e13e43f5c49a8817ba0ce33bfb93840e"
+        },
+        {
+          "path": "/vn-early.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 1028,
+          "compressedEstimate": 562,
+          "contentEncoding": "gzip",
+          "sha256": "b0e8f7f9726f838127da6a6712b847aad5365f9e6d12262586dd97019e332e35"
+        },
+        {
+          "path": "/fonts/PortfolioSans-600.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 18172,
+          "compressedEstimate": 18172,
+          "contentEncoding": "none",
+          "sha256": "75cc797789642bb96ff38abb283046af594252f66839f3ccba373ca389a1b545"
+        },
+        {
+          "path": "/assets/index-CbBYRmHa.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 16011,
+          "compressedEstimate": 6480,
+          "contentEncoding": "gzip",
+          "sha256": "2c391ed7304a2fbbc462183a4727e76c7a4f1f8a1dba0447c92624181a941a75"
+        },
+        {
+          "path": "/portfolio/docubridge.webp",
+          "category": "images",
+          "aboveFoldImage": true,
+          "raw": 29242,
+          "compressedEstimate": 29242,
+          "contentEncoding": "none",
+          "sha256": "35faf086d87514bb0a74ba7bcefe2d211d549c73ca830ca65e4f7b0d49431ad6"
+        },
+        {
+          "path": "/favicon.svg",
+          "category": "images",
+          "aboveFoldImage": false,
+          "raw": 318,
+          "compressedEstimate": 241,
+          "contentEncoding": "none",
+          "sha256": "59b08bd1bc3e6661270386b3c73abc60805112e0cabf415323f624f796b75e99"
+        }
+      ],
+      "transport": {
+        "navigation": [
+          {
+            "transferSize": 4562,
+            "encodedBodySize": 4262,
+            "decodedBodySize": 13970
+          }
+        ],
+        "resources": [
+          {
+            "path": "/fonts/PortfolioSans-400.woff2",
+            "transferSize": 18100,
+            "encodedBodySize": 17800,
+            "decodedBodySize": 17800
+          },
+          {
+            "path": "/vn-early.js",
+            "transferSize": 862,
+            "encodedBodySize": 562,
+            "decodedBodySize": 1028
+          },
+          {
+            "path": "/fonts/PortfolioSans-600.woff2",
+            "transferSize": 18472,
+            "encodedBodySize": 18172,
+            "decodedBodySize": 18172
+          },
+          {
+            "path": "/assets/index-CSOB9xGr.css",
+            "transferSize": 4425,
+            "encodedBodySize": 4125,
+            "decodedBodySize": 17038
+          },
+          {
+            "path": "/assets/index-CbBYRmHa.js",
+            "transferSize": 6788,
+            "encodedBodySize": 6488,
+            "decodedBodySize": 16011
+          },
+          {
+            "path": "/portfolio/docubridge.webp",
+            "transferSize": 29542,
+            "encodedBodySize": 29242,
+            "decodedBodySize": 29242
+          },
+          {
+            "path": "/favicon.svg",
+            "transferSize": 618,
+            "encodedBodySize": 318,
+            "decodedBodySize": 318
+          }
+        ],
+        "totals": {
+          "transferSize": 83369,
+          "encodedBodySize": 80969,
+          "decodedBodySize": 113579
+        }
+      }
+    },
+    {
+      "route": "/case-studies/soma-ai",
+      "viewport": "1440x900",
+      "totals": {
+        "js": 7042,
+        "css": 4115,
+        "fonts": 35972,
+        "images": 19668,
+        "html": 2856,
+        "other": 0,
+        "total": 69894,
+        "allLoadedImages": 19909
+      },
+      "checks": {
+        "js": {
+          "bytes": 7042,
+          "budget": 30000,
+          "pass": true
+        },
+        "css": {
+          "bytes": 4115,
+          "budget": 20000,
+          "pass": true
+        },
+        "fonts": {
+          "bytes": 35972,
+          "budget": 70000,
+          "pass": true
+        },
+        "images": {
+          "bytes": 19668,
+          "budget": 60000,
+          "pass": true
+        },
+        "html": {
+          "bytes": 2856,
+          "budget": 12000,
+          "pass": true
+        },
+        "total": {
+          "bytes": 69894,
+          "budget": 200000,
+          "pass": true
+        }
+      },
+      "unexpectedWorldAssets": [],
+      "assets": [
+        {
+          "path": "/case-studies/soma-ai",
+          "category": "html",
+          "aboveFoldImage": false,
+          "raw": 8440,
+          "compressedEstimate": 2856,
+          "contentEncoding": "gzip",
+          "sha256": "30c3efd5338939dfb71b5308020bb54db7759273e7b013438c4f785d3fce0910"
+        },
+        {
+          "path": "/fonts/PortfolioSans-400.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 17800,
+          "compressedEstimate": 17800,
+          "contentEncoding": "none",
+          "sha256": "7727ddcb0ad0aff9449ba33e46d2daf2c2ade4c9470ba80ca306b445c14ef809"
+        },
+        {
+          "path": "/assets/index-CSOB9xGr.css",
+          "category": "css",
+          "aboveFoldImage": false,
+          "raw": 17038,
+          "compressedEstimate": 4115,
+          "contentEncoding": "gzip",
+          "sha256": "df734afcf642cb0a688e055cb31274b7e13e43f5c49a8817ba0ce33bfb93840e"
+        },
+        {
+          "path": "/vn-early.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 1028,
+          "compressedEstimate": 562,
+          "contentEncoding": "gzip",
+          "sha256": "b0e8f7f9726f838127da6a6712b847aad5365f9e6d12262586dd97019e332e35"
+        },
+        {
+          "path": "/fonts/PortfolioSans-600.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 18172,
+          "compressedEstimate": 18172,
+          "contentEncoding": "none",
+          "sha256": "75cc797789642bb96ff38abb283046af594252f66839f3ccba373ca389a1b545"
+        },
+        {
+          "path": "/assets/index-CbBYRmHa.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 16011,
+          "compressedEstimate": 6480,
+          "contentEncoding": "gzip",
+          "sha256": "2c391ed7304a2fbbc462183a4727e76c7a4f1f8a1dba0447c92624181a941a75"
+        },
+        {
+          "path": "/portfolio/soma.webp",
+          "category": "images",
+          "aboveFoldImage": true,
+          "raw": 19668,
+          "compressedEstimate": 19668,
+          "contentEncoding": "none",
+          "sha256": "fd15f2baaf15ed5beaa65d10d83e21a5f660da8f478f80fe029d041c71f504e9"
+        },
+        {
+          "path": "/favicon.svg",
+          "category": "images",
+          "aboveFoldImage": false,
+          "raw": 318,
+          "compressedEstimate": 241,
+          "contentEncoding": "none",
+          "sha256": "59b08bd1bc3e6661270386b3c73abc60805112e0cabf415323f624f796b75e99"
+        }
+      ],
+      "transport": {
+        "navigation": [
+          {
+            "transferSize": 3155,
+            "encodedBodySize": 2855,
+            "decodedBodySize": 8440
+          }
+        ],
+        "resources": [
+          {
+            "path": "/fonts/PortfolioSans-400.woff2",
+            "transferSize": 18100,
+            "encodedBodySize": 17800,
+            "decodedBodySize": 17800
+          },
+          {
+            "path": "/fonts/PortfolioSans-600.woff2",
+            "transferSize": 18472,
+            "encodedBodySize": 18172,
+            "decodedBodySize": 18172
+          },
+          {
+            "path": "/assets/index-CSOB9xGr.css",
+            "transferSize": 4425,
+            "encodedBodySize": 4125,
+            "decodedBodySize": 17038
+          },
+          {
+            "path": "/vn-early.js",
+            "transferSize": 862,
+            "encodedBodySize": 562,
+            "decodedBodySize": 1028
+          },
+          {
+            "path": "/assets/index-CbBYRmHa.js",
+            "transferSize": 6788,
+            "encodedBodySize": 6488,
+            "decodedBodySize": 16011
+          },
+          {
+            "path": "/portfolio/soma.webp",
+            "transferSize": 19968,
+            "encodedBodySize": 19668,
+            "decodedBodySize": 19668
+          },
+          {
+            "path": "/favicon.svg",
+            "transferSize": 618,
+            "encodedBodySize": 318,
+            "decodedBodySize": 318
+          }
+        ],
+        "totals": {
+          "transferSize": 72388,
+          "encodedBodySize": 69988,
+          "decodedBodySize": 98475
+        }
+      }
+    },
+    {
+      "route": "/open-water",
+      "viewport": "1440x900",
+      "totals": {
+        "js": 7042,
+        "css": 4115,
+        "fonts": 35972,
+        "images": 40056,
+        "html": 2685,
+        "other": 0,
+        "total": 90111,
+        "allLoadedImages": 40297
+      },
+      "checks": {
+        "js": {
+          "bytes": 7042,
+          "budget": 30000,
+          "pass": true
+        },
+        "css": {
+          "bytes": 4115,
+          "budget": 20000,
+          "pass": true
+        },
+        "fonts": {
+          "bytes": 35972,
+          "budget": 70000,
+          "pass": true
+        },
+        "images": {
+          "bytes": 40056,
+          "budget": 60000,
+          "pass": true
+        },
+        "html": {
+          "bytes": 2685,
+          "budget": 12000,
+          "pass": true
+        },
+        "total": {
+          "bytes": 90111,
+          "budget": 200000,
+          "pass": true
+        }
+      },
+      "unexpectedWorldAssets": [],
+      "assets": [
+        {
+          "path": "/open-water",
+          "category": "html",
+          "aboveFoldImage": false,
+          "raw": 7001,
+          "compressedEstimate": 2685,
+          "contentEncoding": "gzip",
+          "sha256": "2ada4f68d7e57b11f17bfb40e7e86880bba41b0ae641ecd4561f60fd6f4f3d4c"
+        },
+        {
+          "path": "/assets/index-CSOB9xGr.css",
+          "category": "css",
+          "aboveFoldImage": false,
+          "raw": 17038,
+          "compressedEstimate": 4115,
+          "contentEncoding": "gzip",
+          "sha256": "df734afcf642cb0a688e055cb31274b7e13e43f5c49a8817ba0ce33bfb93840e"
+        },
+        {
+          "path": "/vn-early.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 1028,
+          "compressedEstimate": 562,
+          "contentEncoding": "gzip",
+          "sha256": "b0e8f7f9726f838127da6a6712b847aad5365f9e6d12262586dd97019e332e35"
+        },
+        {
+          "path": "/fonts/PortfolioSans-600.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 18172,
+          "compressedEstimate": 18172,
+          "contentEncoding": "none",
+          "sha256": "75cc797789642bb96ff38abb283046af594252f66839f3ccba373ca389a1b545"
+        },
+        {
+          "path": "/fonts/PortfolioSans-400.woff2",
+          "category": "fonts",
+          "aboveFoldImage": false,
+          "raw": 17800,
+          "compressedEstimate": 17800,
+          "contentEncoding": "none",
+          "sha256": "7727ddcb0ad0aff9449ba33e46d2daf2c2ade4c9470ba80ca306b445c14ef809"
+        },
+        {
+          "path": "/assets/index-CbBYRmHa.js",
+          "category": "js",
+          "aboveFoldImage": false,
+          "raw": 16011,
+          "compressedEstimate": 6480,
+          "contentEncoding": "gzip",
+          "sha256": "2c391ed7304a2fbbc462183a4727e76c7a4f1f8a1dba0447c92624181a941a75"
+        },
+        {
+          "path": "/favicon.svg",
+          "category": "images",
+          "aboveFoldImage": false,
+          "raw": 318,
+          "compressedEstimate": 241,
+          "contentEncoding": "none",
+          "sha256": "59b08bd1bc3e6661270386b3c73abc60805112e0cabf415323f624f796b75e99"
+        },
+        {
+          "path": "/portfolio/open-water-poster.webp",
+          "category": "images",
+          "aboveFoldImage": true,
+          "raw": 40056,
+          "compressedEstimate": 40056,
+          "contentEncoding": "none",
+          "sha256": "66161accce87939ace2a4e804fb4a34fad8d97b61447093c97b7f79b1cfac783"
+        }
+      ],
+      "transport": {
+        "navigation": [
+          {
+            "transferSize": 2986,
+            "encodedBodySize": 2686,
+            "decodedBodySize": 7001
+          }
+        ],
+        "resources": [
+          {
+            "path": "/fonts/PortfolioSans-400.woff2",
+            "transferSize": 18100,
+            "encodedBodySize": 17800,
+            "decodedBodySize": 17800
+          },
+          {
+            "path": "/vn-early.js",
+            "transferSize": 862,
+            "encodedBodySize": 562,
+            "decodedBodySize": 1028
+          },
+          {
+            "path": "/fonts/PortfolioSans-600.woff2",
+            "transferSize": 18472,
+            "encodedBodySize": 18172,
+            "decodedBodySize": 18172
+          },
+          {
+            "path": "/assets/index-CSOB9xGr.css",
+            "transferSize": 4425,
+            "encodedBodySize": 4125,
+            "decodedBodySize": 17038
+          },
+          {
+            "path": "/assets/index-CbBYRmHa.js",
+            "transferSize": 6788,
+            "encodedBodySize": 6488,
+            "decodedBodySize": 16011
+          },
+          {
+            "path": "/portfolio/open-water-poster.webp",
+            "transferSize": 40356,
+            "encodedBodySize": 40056,
+            "decodedBodySize": 40056
+          },
+          {
+            "path": "/favicon.svg",
+            "transferSize": 618,
+            "encodedBodySize": 318,
+            "decodedBodySize": 318
+          }
+        ],
+        "totals": {
+          "transferSize": 92607,
+          "encodedBodySize": 90207,
+          "decodedBodySize": 117424
+        }
+      }
+    },
+    {
+      "route": "/resume",
+      "viewport": "1440x900",
+      "totals": {
+        "js": 0,
+        "css": 0,
+        "fonts": 0,
+        "images": 0,
+        "html": 3693,
+        "other": 0,
+        "total": 3693,
+        "allLoadedImages": 0
+      },
+      "checks": {
+        "js": {
+          "bytes": 0,
+          "budget": 30000,
+          "pass": true
+        },
+        "css": {
+          "bytes": 0,
+          "budget": 20000,
+          "pass": true
+        },
+        "fonts": {
+          "bytes": 0,
+          "budget": 70000,
+          "pass": true
+        },
+        "images": {
+          "bytes": 0,
+          "budget": 60000,
+          "pass": true
+        },
+        "html": {
+          "bytes": 3693,
+          "budget": 12000,
+          "pass": true
+        },
+        "total": {
+          "bytes": 3693,
+          "budget": 200000,
+          "pass": true
+        }
+      },
+      "unexpectedWorldAssets": [],
+      "assets": [
+        {
+          "path": "/resume",
+          "category": "html",
+          "aboveFoldImage": false,
+          "raw": 11438,
+          "compressedEstimate": 3693,
+          "contentEncoding": "gzip",
+          "sha256": "f8aec7b8ed9673c2a8ae79651d52535b50783f9e9452088e484b587dfec6fdbd"
+        }
+      ],
+      "transport": {
+        "navigation": [
+          {
+            "transferSize": 3991,
+            "encodedBodySize": 3691,
+            "decodedBodySize": 11438
+          }
+        ],
+        "resources": [
+          {
+            "path": "/favicon.ico",
+            "transferSize": 4666,
+            "encodedBodySize": 4366,
+            "decodedBodySize": 4366
+          }
+        ],
+        "totals": {
+          "transferSize": 8657,
+          "encodedBodySize": 8057,
+          "decodedBodySize": 15804
+        }
+      }
+    }
+  ],
+  "mobileRuns": [
+    {
+      "run": 1,
+      "metrics": {
+        "lcpMs": 740,
+        "cls": 0,
+        "blockingMs": 0,
+        "fcpMs": 740,
+        "domContentLoadedMs": 522.7999999970198,
+        "loadMs": 874.5,
+        "longTaskCount": 0
+      },
+      "details": {
+        "lcp": [
+          {
+            "startTime": 740,
+            "duration": 0,
+            "name": "",
+            "element": "H1",
+            "text": "Tejass Kaushik."
+          }
+        ],
+        "shifts": [
+          {
+            "startTime": 733.5,
+            "duration": 0,
+            "value": 0.008793646213627796,
+            "hadRecentInput": true,
+            "name": ""
+          }
+        ],
+        "tasks": [],
+        "paints": [
+          {
+            "startTime": 740,
+            "duration": 0,
+            "name": "first-paint"
+          },
+          {
+            "startTime": 740,
+            "duration": 0,
+            "name": "first-contentful-paint"
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:4187/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 874.5,
+          "navigationId": 6279,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.19999999925494194,
+          "domainLookupStart": 0.19999999925494194,
+          "domainLookupEnd": 0.19999999925494194,
+          "connectStart": 0.19999999925494194,
+          "secureConnectionStart": 0,
+          "connectEnd": 0.19999999925494194,
+          "requestStart": 0.8999999985098839,
+          "responseStart": 150.89999999850988,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 150.89999999850988,
+          "responseEnd": 183.59999999776483,
+          "transferSize": 5172,
+          "encodedBodySize": 4872,
+          "decodedBodySize": 16582,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 365.5,
+          "domContentLoadedEventStart": 522,
+          "domContentLoadedEventEnd": 522.7999999970198,
+          "domComplete": 874.5,
+          "loadEventStart": 874.5,
+          "loadEventEnd": 874.5,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "low"
+          }
+        },
+        "resources": [
+          {
+            "path": "/fonts/PortfolioSans-400.woff2",
+            "transferSize": 18100,
+            "encodedBodySize": 17800
+          },
+          {
+            "path": "/fonts/PortfolioSans-600.woff2",
+            "transferSize": 18472,
+            "encodedBodySize": 18172
+          },
+          {
+            "path": "/vn-early.js",
+            "transferSize": 862,
+            "encodedBodySize": 562
+          },
+          {
+            "path": "/assets/index-CSOB9xGr.css",
+            "transferSize": 4425,
+            "encodedBodySize": 4125
+          },
+          {
+            "path": "/assets/index-CbBYRmHa.js",
+            "transferSize": 6788,
+            "encodedBodySize": 6488
+          },
+          {
+            "path": "/portfolio/elda-bracelet-concept.jpg",
+            "transferSize": 54251,
+            "encodedBodySize": 53951
+          },
+          {
+            "path": "/favicon.svg",
+            "transferSize": 618,
+            "encodedBodySize": 318
+          }
+        ]
+      }
+    },
+    {
+      "run": 2,
+      "metrics": {
+        "lcpMs": 656,
+        "cls": 0,
+        "blockingMs": 0,
+        "fcpMs": 656,
+        "domContentLoadedMs": 510,
+        "loadMs": 873.0999999977648,
+        "longTaskCount": 0
+      },
+      "details": {
+        "lcp": [
+          {
+            "startTime": 656,
+            "duration": 0,
+            "name": "",
+            "element": "H1",
+            "text": "Tejass Kaushik."
+          }
+        ],
+        "shifts": [
+          {
+            "startTime": 710.6999999992549,
+            "duration": 0,
+            "value": 0.008793646213627796,
+            "hadRecentInput": true,
+            "name": ""
+          }
+        ],
+        "tasks": [],
+        "paints": [
+          {
+            "startTime": 656,
+            "duration": 0,
+            "name": "first-paint"
+          },
+          {
+            "startTime": 656,
+            "duration": 0,
+            "name": "first-contentful-paint"
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:4187/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 873.0999999977648,
+          "navigationId": 2003,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.8999999985098839,
+          "domainLookupStart": 0.8999999985098839,
+          "domainLookupEnd": 0.8999999985098839,
+          "connectStart": 0.8999999985098839,
+          "secureConnectionStart": 0,
+          "connectEnd": 0.8999999985098839,
+          "requestStart": 1.5,
+          "responseStart": 151.5,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 151.5,
+          "responseEnd": 181.19999999925494,
+          "transferSize": 5172,
+          "encodedBodySize": 4872,
+          "decodedBodySize": 16582,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 360.8999999985099,
+          "domContentLoadedEventStart": 509.69999999925494,
+          "domContentLoadedEventEnd": 510,
+          "domComplete": 873.0999999977648,
+          "loadEventStart": 873.0999999977648,
+          "loadEventEnd": 873.0999999977648,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        },
+        "resources": [
+          {
+            "path": "/fonts/PortfolioSans-400.woff2",
+            "transferSize": 18100,
+            "encodedBodySize": 17800
+          },
+          {
+            "path": "/fonts/PortfolioSans-600.woff2",
+            "transferSize": 18472,
+            "encodedBodySize": 18172
+          },
+          {
+            "path": "/vn-early.js",
+            "transferSize": 862,
+            "encodedBodySize": 562
+          },
+          {
+            "path": "/assets/index-CSOB9xGr.css",
+            "transferSize": 4425,
+            "encodedBodySize": 4125
+          },
+          {
+            "path": "/assets/index-CbBYRmHa.js",
+            "transferSize": 6788,
+            "encodedBodySize": 6488
+          },
+          {
+            "path": "/portfolio/elda-bracelet-concept.jpg",
+            "transferSize": 54251,
+            "encodedBodySize": 53951
+          },
+          {
+            "path": "/favicon.svg",
+            "transferSize": 618,
+            "encodedBodySize": 318
+          }
+        ]
+      }
+    },
+    {
+      "run": 3,
+      "metrics": {
+        "lcpMs": 648,
+        "cls": 0,
+        "blockingMs": 0,
+        "fcpMs": 648,
+        "domContentLoadedMs": 501.80000000074506,
+        "loadMs": 864.9000000022352,
+        "longTaskCount": 0
+      },
+      "details": {
+        "lcp": [
+          {
+            "startTime": 648,
+            "duration": 0,
+            "name": "",
+            "element": "H1",
+            "text": "Tejass Kaushik."
+          }
+        ],
+        "shifts": [
+          {
+            "startTime": 670.5,
+            "duration": 0,
+            "value": 0.001188808047369176,
+            "hadRecentInput": true,
+            "name": ""
+          },
+          {
+            "startTime": 698.1000000014901,
+            "duration": 0,
+            "value": 0.0047453477730762614,
+            "hadRecentInput": true,
+            "name": ""
+          }
+        ],
+        "tasks": [],
+        "paints": [
+          {
+            "startTime": 648,
+            "duration": 0,
+            "name": "first-paint"
+          },
+          {
+            "startTime": 648,
+            "duration": 0,
+            "name": "first-contentful-paint"
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:4187/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 864.9000000022352,
+          "navigationId": 2497,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.8000000007450581,
+          "domainLookupStart": 0.8000000007450581,
+          "domainLookupEnd": 0.8000000007450581,
+          "connectStart": 0.8000000007450581,
+          "secureConnectionStart": 0,
+          "connectEnd": 0.8000000007450581,
+          "requestStart": 1.4000000022351742,
+          "responseStart": 151.40000000223517,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 151.40000000223517,
+          "responseEnd": 180.40000000223517,
+          "transferSize": 5172,
+          "encodedBodySize": 4872,
+          "decodedBodySize": 16582,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 352.1000000014901,
+          "domContentLoadedEventStart": 501.69999999925494,
+          "domContentLoadedEventEnd": 501.80000000074506,
+          "domComplete": 864.9000000022352,
+          "loadEventStart": 864.9000000022352,
+          "loadEventEnd": 864.9000000022352,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "low"
+          }
+        },
+        "resources": [
+          {
+            "path": "/fonts/PortfolioSans-400.woff2",
+            "transferSize": 18100,
+            "encodedBodySize": 17800
+          },
+          {
+            "path": "/fonts/PortfolioSans-600.woff2",
+            "transferSize": 18472,
+            "encodedBodySize": 18172
+          },
+          {
+            "path": "/vn-early.js",
+            "transferSize": 862,
+            "encodedBodySize": 562
+          },
+          {
+            "path": "/assets/index-CbBYRmHa.js",
+            "transferSize": 6788,
+            "encodedBodySize": 6488
+          },
+          {
+            "path": "/assets/index-CSOB9xGr.css",
+            "transferSize": 4425,
+            "encodedBodySize": 4125
+          },
+          {
+            "path": "/portfolio/elda-bracelet-concept.jpg",
+            "transferSize": 54251,
+            "encodedBodySize": 53951
+          },
+          {
+            "path": "/favicon.svg",
+            "transferSize": 618,
+            "encodedBodySize": 318
+          }
+        ]
+      }
+    },
+    {
+      "run": 4,
+      "metrics": {
+        "lcpMs": 644,
+        "cls": 0,
+        "blockingMs": 0,
+        "fcpMs": 644,
+        "domContentLoadedMs": 502.19999999925494,
+        "loadMs": 866.2999999970198,
+        "longTaskCount": 0
+      },
+      "details": {
+        "lcp": [
+          {
+            "startTime": 644,
+            "duration": 0,
+            "name": "",
+            "element": "H1",
+            "text": "Tejass Kaushik."
+          }
+        ],
+        "shifts": [
+          {
+            "startTime": 691.1999999992549,
+            "duration": 0,
+            "value": 0.008793646213627796,
+            "hadRecentInput": true,
+            "name": ""
+          }
+        ],
+        "tasks": [],
+        "paints": [
+          {
+            "startTime": 644,
+            "duration": 0,
+            "name": "first-paint"
+          },
+          {
+            "startTime": 644,
+            "duration": 0,
+            "name": "first-contentful-paint"
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:4187/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 866.2999999970198,
+          "navigationId": 1840,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.19999999925494194,
+          "domainLookupStart": 0.19999999925494194,
+          "domainLookupEnd": 0.19999999925494194,
+          "connectStart": 0.19999999925494194,
+          "secureConnectionStart": 0,
+          "connectEnd": 0.19999999925494194,
+          "requestStart": 0.5999999977648258,
+          "responseStart": 150.59999999776483,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 150.59999999776483,
+          "responseEnd": 181.79999999701977,
+          "transferSize": 5172,
+          "encodedBodySize": 4872,
+          "decodedBodySize": 16582,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 363.5999999977648,
+          "domContentLoadedEventStart": 501.3999999985099,
+          "domContentLoadedEventEnd": 502.19999999925494,
+          "domComplete": 866.1999999992549,
+          "loadEventStart": 866.2999999970198,
+          "loadEventEnd": 866.2999999970198,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        },
+        "resources": [
+          {
+            "path": "/fonts/PortfolioSans-400.woff2",
+            "transferSize": 18100,
+            "encodedBodySize": 17800
+          },
+          {
+            "path": "/vn-early.js",
+            "transferSize": 862,
+            "encodedBodySize": 562
+          },
+          {
+            "path": "/fonts/PortfolioSans-600.woff2",
+            "transferSize": 18472,
+            "encodedBodySize": 18172
+          },
+          {
+            "path": "/assets/index-CSOB9xGr.css",
+            "transferSize": 4425,
+            "encodedBodySize": 4125
+          },
+          {
+            "path": "/assets/index-CbBYRmHa.js",
+            "transferSize": 6788,
+            "encodedBodySize": 6488
+          },
+          {
+            "path": "/portfolio/elda-bracelet-concept.jpg",
+            "transferSize": 54251,
+            "encodedBodySize": 53951
+          },
+          {
+            "path": "/favicon.svg",
+            "transferSize": 618,
+            "encodedBodySize": 318
+          }
+        ]
+      }
+    },
+    {
+      "run": 5,
+      "metrics": {
+        "lcpMs": 748,
+        "cls": 0,
+        "blockingMs": 0,
+        "fcpMs": 748,
+        "domContentLoadedMs": 508,
+        "loadMs": 871.3000000007451,
+        "longTaskCount": 0
+      },
+      "details": {
+        "lcp": [
+          {
+            "startTime": 748,
+            "duration": 0,
+            "name": "",
+            "element": "H1",
+            "text": "Tejass Kaushik."
+          }
+        ],
+        "shifts": [
+          {
+            "startTime": 754.4000000022352,
+            "duration": 0,
+            "value": 0.008793646213627796,
+            "hadRecentInput": true,
+            "name": ""
+          }
+        ],
+        "tasks": [],
+        "paints": [
+          {
+            "startTime": 748,
+            "duration": 0,
+            "name": "first-paint"
+          },
+          {
+            "startTime": 748,
+            "duration": 0,
+            "name": "first-contentful-paint"
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:4187/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 871.3000000007451,
+          "navigationId": 5317,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "gzip",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedRouterSource": "",
+          "workerFinalRouterSource": "",
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 0.20000000298023224,
+          "domainLookupStart": 0.20000000298023224,
+          "domainLookupEnd": 0.20000000298023224,
+          "connectStart": 0.20000000298023224,
+          "secureConnectionStart": 0,
+          "connectEnd": 0.20000000298023224,
+          "requestStart": 0.6000000014901161,
+          "responseStart": 150.70000000298023,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 150.70000000298023,
+          "responseEnd": 180.10000000149012,
+          "transferSize": 5172,
+          "encodedBodySize": 4872,
+          "decodedBodySize": 16582,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 357.5,
+          "domContentLoadedEventStart": 508,
+          "domContentLoadedEventEnd": 508,
+          "domComplete": 871.2000000029802,
+          "loadEventStart": 871.3000000007451,
+          "loadEventEnd": 871.3000000007451,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        },
+        "resources": [
+          {
+            "path": "/fonts/PortfolioSans-400.woff2",
+            "transferSize": 18100,
+            "encodedBodySize": 17800
+          },
+          {
+            "path": "/vn-early.js",
+            "transferSize": 862,
+            "encodedBodySize": 562
+          },
+          {
+            "path": "/assets/index-CSOB9xGr.css",
+            "transferSize": 4425,
+            "encodedBodySize": 4125
+          },
+          {
+            "path": "/assets/index-CbBYRmHa.js",
+            "transferSize": 6788,
+            "encodedBodySize": 6488
+          },
+          {
+            "path": "/fonts/PortfolioSans-600.woff2",
+            "transferSize": 18472,
+            "encodedBodySize": 18172
+          },
+          {
+            "path": "/portfolio/elda-bracelet-concept.jpg",
+            "transferSize": 54251,
+            "encodedBodySize": 53951
+          },
+          {
+            "path": "/favicon.svg",
+            "transferSize": 618,
+            "encodedBodySize": 318
+          }
+        ]
+      }
+    }
+  ],
+  "lab": {
+    "lcpMs": {
+      "median": 656,
+      "min": 644,
+      "max": 748,
+      "target": 2000,
+      "pass": true
+    },
+    "cls": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "target": 0.02,
+      "pass": true
+    },
+    "blockingMs": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "target": 100,
+      "pass": true
+    },
+    "fcpMs": {
+      "median": 656,
+      "min": 644,
+      "max": 748,
+      "target": null,
+      "pass": null
+    }
+  },
+  "modules": {
+    "motionIncludingAudio": {
+      "minified": 5999,
+      "gzip": 2759,
+      "motionTarget": 4000,
+      "combinedMotionSoundTarget": 7000,
+      "note": "Audio is synthesized on gesture but its code is in the motion module, not a lazy code chunk. Cannot claim independent lazy sound bytes."
+    }
+  },
+  "productionAnalytics": {
+    "measured": false,
+    "reason": "The hostname guard excludes analytics on localhost. These totals omit the dynamic application analytics chunk and Vercel insights provider script; they are not exact deployed totals."
+  },
+  "allPayloadBudgetsPass": true,
+  "labMedianTargetsPass": true,
+  "priorBaseCompatibility": {
+    "artifact": "performance-base.json",
+    "at": "2026-11-30T22:36:32.544Z",
+    "pass": true,
+    "note": "Separately measured isolated base build, before the final navigation minimum-width CSS change. Not a rerun of the final production CSS build."
+  }
+}

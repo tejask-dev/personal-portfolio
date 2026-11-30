@@ -1,0 +1,24 @@
+@import '../features/open-water/open-water.css';
+@import '../features/open-water/expedition.css';
+
+/* The legacy expedition keeps its own type and reset, loaded only at launch. */
+@font-face {
+  font-family: 'Spectral';
+  src: url('/fonts/Spectral-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+.vn-archive-world { --serif: 'Spectral', Georgia, serif; width: 100%; font-size: 16px; }
+.vn-archive-world :where(a) { text-decoration: none; }
+.vn-archive-world :where(button, input, select) { font: inherit; }
+.vn-archive-world :where(button) { border-radius: 0; }
+.vn-archive-world :where(svg) { max-width: 100%; }
+.archive-session-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 24px auto; max-width: 1240px; padding: 0 24px; color: #171717; font: 400 16px/1.5 'Aspekta VN', Arial, sans-serif; }
+.archive-session-bar button { background: #fff; border: 1px solid #767676; color: inherit; padding: 10px 14px; min-height: 44px; cursor: pointer; }
+.archive-session-bar a { text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
+.archive-session-bar p { flex-basis: 100%; margin: 0; color: #555; }
+.archive-failure { max-width: 64ch; margin: 32px auto; padding: 24px; }
+.vn-archive-world :where(.exp, .exp-dialog, .sd-descent) { line-height: normal; }
+.vn-archive-world .sd-descent { line-height: 1.65; }
+#ocean-root:has(.vn-archive-world) { width: var(--archive-width, 100%); margin-inline: calc((100% - var(--archive-width, 100%)) / 2); }
