@@ -1,87 +1,151 @@
-let activeStop: (() => void) | null = null;
+type EntryAudio = { tick(): void; launch(): void; resolve(): void; transition(): void; stop(): void };
+const silent: EntryAudio = { tick() {}, launch() {}, resolve() {}, transition() {}, stop() {} };
+let active: EntryAudio | null = null;
 
-export function playEntryChime(): () => void {
-  if (activeStop) return activeStop;
+export function createEntryAudio(): EntryAudio {
+  if (active) return active;
   const Audio = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Audio || document.visibilityState !== 'visible') return () => {};
+  if (!Audio || document.visibilityState !== 'visible') return silent;
   let context: AudioContext;
-  try { context = new Audio(); } catch { return () => {}; }
+  try { context = new Audio(); } catch { return silent; }
   const listeners = new AbortController();
-  const voices: AudioScheduledSourceNode[] = [];
-  let gain: GainNode | null = null;
-  let tickGain: GainNode | null = null;
-  let stopped = false;
-  let timer: ReturnType<typeof setTimeout>;
+  const voices = new Map<AudioScheduledSourceNode, AudioNode[]>();
+  let master: GainNode | null = null;
+  let noiseBuffer: AudioBuffer | null = null;
+  let stopped = false, ready = false, queuedLaunch = false;
+  let launched = false, resolved = false, transitioned = false;
+  let lastTick = -Infinity, tickIndex = 0;
+  let resumeTimer: ReturnType<typeof setTimeout>, lifetime: ReturnType<typeof setTimeout>;
+  const playable = () => ready && !stopped && context.state === 'running' && document.visibilityState === 'visible';
 
   function stop() {
     if (stopped) return;
     stopped = true;
-    clearTimeout(timer);
+    clearTimeout(resumeTimer);
+    clearTimeout(lifetime);
     listeners.abort();
     context.onstatechange = null;
-    for (const voice of voices) {
-      voice.onended = null;
-      try { voice.stop(); } catch { /* An ended voice is already silent. */ }
-      voice.disconnect();
+    for (const [source, nodes] of voices) {
+      source.onended = null;
+      try { source.stop(); } catch { /* An ended source is already silent. */ }
+      source.disconnect();
+      for (const node of nodes) node.disconnect();
     }
-    gain?.disconnect();
-    tickGain?.disconnect();
-    const release = () => { if (activeStop === stop) activeStop = null; };
+    voices.clear();
+    master?.disconnect();
+    const release = () => { if (context.state === 'closed' && active === api) active = null; };
     try { void context.close().then(release, release); } catch { release(); }
   }
 
-  activeStop = stop;
+  function startVoice(source: AudioScheduledSourceNode, duration: number, peak: number, attack: number, start: number, filter?: BiquadFilterNode) {
+    const envelope = context.createGain();
+    const nodes: AudioNode[] = filter ? [filter, envelope] : [envelope];
+    voices.set(source, nodes);
+    if (!master) {
+      master = context.createGain();
+      master.gain.value = 0.55;
+      master.connect(context.destination);
+    }
+    envelope.gain.setValueAtTime(0, start);
+    envelope.gain.linearRampToValueAtTime(peak, start + attack);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration - 0.005);
+    envelope.gain.linearRampToValueAtTime(0, start + duration);
+    if (filter) { source.connect(filter); filter.connect(envelope); }
+    else source.connect(envelope);
+    envelope.connect(master);
+    source.onended = () => {
+      voices.delete(source);
+      source.disconnect();
+      for (const node of nodes) node.disconnect();
+    };
+    source.start(start);
+    source.stop(start + duration);
+  }
+
+  function tone(frequency: number, endFrequency: number, duration: number, peak: number, delay = 0) {
+    if (!playable() || voices.size >= 6) return;
+    try {
+      const source = context.createOscillator();
+      const start = context.currentTime + delay;
+      source.type = 'sine';
+      source.frequency.setValueAtTime(frequency, start);
+      source.frequency.exponentialRampToValueAtTime(endFrequency, start + duration);
+      startVoice(source, duration, peak, 0.008, start);
+    } catch { stop(); }
+  }
+
+  function noise(duration: number, peak: number, attack: number, frequency: number, endFrequency: number, q: number) {
+    if (!playable() || voices.size >= 6) return;
+    try {
+      if (!noiseBuffer) {
+        noiseBuffer = context.createBuffer(1, context.sampleRate, context.sampleRate);
+        const samples = noiseBuffer.getChannelData(0);
+        let seed = 17;
+        for (let i = 0; i < samples.length; i++) {
+          seed = (seed * 16807) % 2147483647;
+          samples[i] = seed / 2147483647 * 2 - 1;
+        }
+      }
+      const source = context.createBufferSource();
+      source.buffer = noiseBuffer;
+      const filter = context.createBiquadFilter();
+      const start = context.currentTime;
+      filter.type = 'bandpass';
+      filter.Q.value = q;
+      filter.frequency.setValueAtTime(frequency, start);
+      filter.frequency.exponentialRampToValueAtTime(endFrequency, start + duration);
+      startVoice(source, duration, peak, attack, start, filter);
+    } catch { stop(); }
+  }
+
+  function runLaunch() {
+    tone(190, 70, 0.16, 0.08);
+    noise(0.14, 0.04, 0.008, 1500, 600, 0.8);
+  }
+
+  const api: EntryAudio = {
+    tick() {
+      const now = performance.now();
+      if (!playable() || voices.size >= 6 || now - lastTick < 45) return;
+      lastTick = now;
+      const frequency = [2800, 3600, 4400, 3200][tickIndex++ % 4];
+      noise(0.03, 0.12, 0.002, frequency, frequency, 1.4);
+    },
+    launch() {
+      if (stopped || launched) return;
+      launched = true;
+      if (!ready) queuedLaunch = true;
+      else runLaunch();
+    },
+    resolve() {
+      if (!playable() || resolved) return;
+      resolved = true;
+      [660, 990, 1320].forEach((frequency, index) => tone(frequency, frequency, 0.9, 0.035, index * 0.07));
+    },
+    transition() {
+      if (!playable() || transitioned) return;
+      transitioned = true;
+      noise(0.7, 0.09, 0.14, 300, 3200, 0.8);
+    },
+    stop,
+  };
+  active = api;
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') stop();
   }, { signal: listeners.signal });
   window.addEventListener('pagehide', stop, { signal: listeners.signal });
-  // A stalled browser audio device must not leave a pending context indefinitely.
-  timer = setTimeout(stop, 1800);
+  resumeTimer = setTimeout(stop, 600);
+  // The caller normally stops at the end of typing; this bounds a lost completion callback.
+  lifetime = setTimeout(stop, 12_000);
   try {
     void context.resume().then(() => {
       if (stopped) return;
       if (context.state !== 'running' || document.visibilityState !== 'visible') return stop();
-      try {
-        gain = context.createGain();
-        const start = context.currentTime;
-        gain.gain.setValueAtTime(0, start);
-        gain.gain.linearRampToValueAtTime(0.025, start + 0.06);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.9);
-        gain.gain.linearRampToValueAtTime(0, start + 1.05);
-        gain.connect(context.destination);
-        const noise = context.createBuffer(1, Math.ceil(context.sampleRate * 0.012), context.sampleRate);
-        const samples = noise.getChannelData(0);
-        let seed = 7;
-        for (let i = 0; i < samples.length; i++) {
-          seed = (seed * 16807) % 2147483647;
-          const phase = i / (samples.length - 1);
-          samples[i] = (seed / 2147483647 * 2 - 1) * Math.sin(Math.PI * phase) * Math.exp(-5 * phase);
-        }
-        tickGain = context.createGain();
-        tickGain.gain.value = 0.05;
-        tickGain.connect(context.destination);
-        for (const offset of [0.04, 0.12, 0.2, 0.31, 0.39, 0.49, 0.59, 0.72, 0.83, 0.94]) {
-          const tick = context.createBufferSource();
-          voices.push(tick);
-          tick.buffer = noise;
-          tick.connect(tickGain);
-          tick.start(start + offset);
-          tick.stop(start + offset + noise.duration);
-        }
-        let remaining = 3;
-        for (const frequency of [196, 246.94, 293.66]) {
-          const voice = context.createOscillator();
-          voices.push(voice);
-          voice.type = 'sine';
-          voice.frequency.value = frequency;
-          voice.connect(gain);
-          voice.onended = () => { if (--remaining === 0) stop(); };
-          voice.start(start);
-          voice.stop(start + 1.06);
-        }
-        context.onstatechange = () => { if (context.state !== 'running') stop(); };
-      } catch { stop(); }
+      ready = true;
+      clearTimeout(resumeTimer);
+      context.onstatechange = () => { if (context.state !== 'running') stop(); };
+      if (queuedLaunch) { queuedLaunch = false; runLaunch(); }
     }, stop);
   } catch { stop(); }
-  return stop;
+  return api;
 }

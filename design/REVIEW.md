@@ -141,3 +141,30 @@ archive and audio checks passed. The final opening covers 1440×900, 1280×720,
 1280×600, 390×844, 320×700 and 844×390. Animated text contrast was checked at
 three phases; the conservative minimum was 7.35:1. No live deployment, physical
 device, Safari/Firefox or speaker/headphone listening claim is made.
+
+## 4 December 2026: liquid surface and pixel reveal
+
+The user clarified that the entrance needed Jose's flowing material and actual
+pixel-to-text reveal. Public source research identified the licensed Paper
+Shaders engine; the exact personal-site repository was not found. The new
+surface has no CSS border, radius or box shadow, and changes its silhouette and
+reflections. Return prints authored portfolio facts with original audio cues,
+then the material shrinks and blurs into overlapping glyph reveals.
+
+Native Fable 5.2 reviewed real desktop and phone frames in cmux session
+`1d33b6e7-c7b3-4eeb-be35-09d2b677bacd`. The first review caught completed text
+flashing before the reveal and Run darkening the material. Both were corrected,
+along with the direction of the dissolve easing. In the final independent
+recheck, pixels begin beneath a 75–78% opaque cover, no completed text flashes,
+and Run produces a measurable brighter bloom. Its final scores were material
+4, command/output 5, sound timing 4 (not heard), dissolve 4, page text 5 and
+overall 4 out of 5. These are subjective comparisons, not user-study scores.
+
+The reading page, verified content and existing coast film are preserved.
+Optional sound, ASCII tide and Return wording remain deliberate choices.
+The surface is more graphite-like than the reference, and faint departing
+terminal text overlaps the reading page briefly. No exact pixel-match claim.
+Sources, frozen-build checks and remaining limits:
+[implementation](v-next/entry-fluid-IMPLEMENTATION.md),
+[QA](v-next/entry-fluid-QA.md),
+[native review](v-next/entry-fluid-CLAUDE.md).
