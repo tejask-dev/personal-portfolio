@@ -106,3 +106,38 @@ actual stopped position. Shared navigation/input fixes preserve native document
 scrolling and the vessel's momentum. Existing keyboard, reduced-motion, no-JS,
 asset-failure and touch regressions were retained rather than replaced by static
 screenshots. Detailed commands, results and limits are in the review receipt.
+
+## 4 December 2026: compact coast and water terminal
+
+The owner rejected the oversized white reading design and requested a subtle
+personal page, followed by an explicit Jose-inspired terminal entrance. Updated
+`TASTE.md` governs this pass. The final entrance uses original teal/mist/amber
+light, ASCII water, a typing command, a separate gradient Run button and optional
+original audio. The earlier circular lens study was superseded.
+
+| Round | Type | Rhythm | Density | Restraint | Alignment | Focus | Concrete evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Native reading critique | 3 | 3 | 3 | 4 | 3 | 3 | Oversized labels, quiet coast hidden behind the scrim, wasted decision-panel space and conflicting phone control targets. |
+| Corrected reading page | 4 | 4 | 4 | 4 | 4 | 4 | Serif headings, readable 17/16px prose, visible right-side water, compact six-row work list, aligned footer rule and actual 44px phone hit targets. The proposed extra mobile nav padding was rejected after it covered Contact at 320px. |
+| Native terminal critique | 4 | 2 | 4 | 4 | 4 | 4 | Terminal faded to flat teal before a hard cut; typed links showed empty chips and focus was lost during boot. |
+| Native final terminal recheck | 4 | 4 | 4 | 4 | 4 | 4 | Transparent backdrop, held terminal text, viewport-sized zoom, concurrent introduction typing, no empty chips, and deliberate dialog focus. Captured transition frames show the real page beneath the dissolve. |
+
+Scores are design judgments, not a user-study result. Claude Code's final review
+was run through the visible cmux session with Fable 5.2, xhigh. Codex integrated
+the changes and reviewed the real desktop, 320px phone and short-window images.
+Native notes retain minor tradeoffs: the compact terminal uses 12px monospace on
+phones, Return is an additional skip during boot, and the dissolve briefly layers
+both text surfaces. The keyboard hint remains as requested; touch visitors have
+the separate Run button. Continuous glass movement is deliberate, while reduced
+motion bypasses it. Test clicks use actual measured hit targets rather than
+waiting for an intentionally moving panel to become stationary.
+
+Commands, licensed sources, exact evidence locations and boundaries are in
+[the implementation receipt](v-next/reference-rebuild-IMPLEMENTATION.md),
+[independent QA](v-next/reference-rebuild-QA.md), and
+[native terminal review](v-next/reference-rebuild-ENTRY-REVIEW.md).
+Typecheck/build, canonical/public content, demos, decision motion, optional
+archive and audio checks passed. The final opening covers 1440×900, 1280×720,
+1280×600, 390×844, 320×700 and 844×390. Animated text contrast was checked at
+three phases; the conservative minimum was 7.35:1. No live deployment, physical
+device, Safari/Firefox or speaker/headphone listening claim is made.

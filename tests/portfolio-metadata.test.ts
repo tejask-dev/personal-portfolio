@@ -23,7 +23,7 @@ test("home metadata and structured identity match the current role without an in
   assert.equal(person.address.addressLocality, undefined);
   assert.equal(person.alumniOf, undefined);
   assert.equal(person.affiliation.name, "Western University");
-  for (const font of ["PortfolioSans-600.woff2", "PortfolioSans-400.woff2"]) {
+  for (const font of ["InstrumentSerif-Italic.woff2", "PortfolioSans-400.woff2"]) {
     assert.ok(html.includes(`href="%BASE_URL%fonts/${font}" as="font"`));
     assert.ok(readFileSync(new URL(`../client/public/fonts/${font}`, import.meta.url)).length > 0);
   }

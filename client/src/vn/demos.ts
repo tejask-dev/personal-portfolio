@@ -24,7 +24,7 @@ const privacyStates = [
 ] as const;
 function privacyHtml() {
   return `<section class="vn-demo" data-demo="privacy" aria-label="Privacy boundary illustration"><p class="status">Illustration · synthetic fields · no request is sent</p><h3>Inspect the boundary.</h3>
-    <div class="demo-controls" data-demo-controls hidden aria-label="Choose privacy illustration view">${privacyStates.map(state => button(state.label, `data-privacy-view="${state.id}" aria-pressed="${state.id === "page"}"`)).join("")}</div>
+    <div class="demo-controls" role="group" data-demo-controls hidden aria-label="Choose privacy illustration view">${privacyStates.map(state => button(state.label, `data-privacy-view="${state.id}" aria-pressed="${state.id === "page"}"`)).join("")}</div>
     <div class="demo-grid">${privacyStates.map(state => `<div class="demo-output" data-privacy-panel="${state.id}"><h4>${escape(state.title)}</h4><dl><dt>Task</dt><dd>Review a draft</dd><dt>Protected value</dt><dd>${escape(state.value)}</dd><dt>Control</dt><dd>Continue</dd></dl>${state.id === "payload" ? '<pre aria-label="Simplified outgoing payload">{\n  "task": "Review a draft",\n  "protectedValue": "[value withheld]",\n  "control": "Continue"\n}</pre>' : ""}<p>${escape(state.note)}</p></div>`).join("")}</div><p data-demo-status role="status" aria-live="polite"></p></section>`;
 }
 
@@ -34,7 +34,7 @@ function worksheetHtml(name: Worksheet) {
 }
 function workbenchHtml() {
   return `<section class="vn-demo" data-demo="workbench" aria-label="DocuBridge illustrative walkthrough"><p class="status">Illustrative workbook · invented data · nothing is uploaded</p><h3>A worksheet, all the way through.</h3>
-    <div class="demo-controls" data-demo-controls hidden aria-label="Workbook stages">${docuBridgeStages.map((stage, index) => button(`${String(index + 1).padStart(2, "0")} ${stage.name}`, `data-stage="${index}" aria-pressed="${index === 0}"`)).join("")}</div>
+    <div class="demo-controls" role="group" data-demo-controls hidden aria-label="Workbook stages">${docuBridgeStages.map((stage, index) => button(`${String(index + 1).padStart(2, "0")} ${stage.name}`, `data-stage="${index}" aria-pressed="${index === 0}"`)).join("")}</div>
     <div class="demo-grid"><div>${docuBridgeStages.map((stage, index) => `<section data-stage-panel="${index}"><p class="status">${escape(stage.eyebrow)}</p><h4>${escape(stage.title)}</h4><p>${escape(stage.body)}</p><p><a href="${docuBridgeSource}#${stage.lines}" target="_blank" rel="noreferrer">Inspect this source ↗</a></p><p>${stage.code.map(escape).join(" · ")}</p></section>`).join("")}</div>
     <div class="demo-output"><div class="demo-controls" data-demo-controls hidden><label for="docu-sheet">Invented workbook: sample.xlsx / Worksheet</label><select id="docu-sheet" data-sheet><option>Revenue</option><option>Operations</option></select></div>${worksheetHtml("Revenue")}${worksheetHtml("Operations")}<div data-question-controls hidden>${button(illustrativeWorksheets.Revenue.question, "data-question")}<p data-answer role="status" aria-live="polite"></p></div></div></div>
     <div class="demo-controls" data-demo-controls hidden>${button("Reset walkthrough", "data-reset")}</div><p data-demo-status role="status" aria-live="polite"></p>

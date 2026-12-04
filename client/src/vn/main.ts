@@ -1,6 +1,10 @@
 import './site.css';
+import './entry.css';
+import { initEntry } from './entry';
 import { initMotion } from './motion';
 import { initDemos } from './demos';
+import { initAtmosphere } from './atmosphere';
+import { initSound } from './sound';
 
 const base = import.meta.env.BASE_URL;
 const legacyHashes = new Set(['voyage', 'descent', 'dive-surface', 'dive-connections', 'dive-fieldwork', 'dive-depth', 'dive-link-surface', 'dive-link-connections', 'dive-link-fieldwork', 'dive-link-depth']);
@@ -14,6 +18,9 @@ const legacyArchive = () => {
 if (!legacyArchive()) {
   const variant = new URLSearchParams(location.search).get('motion');
   if (variant && ['static', 'quiet', 'expressive'].includes(variant)) document.body.dataset.motionVariant = variant;
+  initEntry();
+  initAtmosphere();
+  initSound();
   initMotion();
   initDemos();
   const launch = document.querySelector<HTMLButtonElement>('#launch-ocean');

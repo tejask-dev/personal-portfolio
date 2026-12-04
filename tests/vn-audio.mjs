@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const base = process.env.QA_URL || 'http://127.0.0.1:4187';
-const out = path.join(root, 'design/v-next/qa');
+const out = process.env.QA_OUTPUT || path.join(root, 'design/v-next/qa');
 await mkdir(out, {recursive:true});
 const hash = input => createHash('sha256').update(input).digest('hex');
 const sourceHash = hash(await readFile(path.join(root, 'client/src/vn/motion.ts')));
@@ -29,7 +29,7 @@ function wav(floatBytes, sampleRate, channels) {
   return Buffer.concat([header,floatBytes]);
 }
 try {
-  for (const cue of [{name:'opening',kind:'opening',variant:'quiet',duration:0.8,count:2},{name:'decisions-quiet',kind:'decisions',variant:'quiet',duration:1.24,count:3},{name:'decisions-expressive',kind:'decisions',variant:'expressive',duration:2.4,count:3}]) {
+  for (const cue of [{name:'decisions-quiet',kind:'decisions',variant:'quiet',duration:1.24,count:3},{name:'decisions-expressive',kind:'decisions',variant:'expressive',duration:2.4,count:3}]) {
     const context = await browser.newContext({viewport:{width:1440,height:2000},reducedMotion:'no-preference'});
     await context.addInitScript(({duration}) => {
       window.__audioCaptures = [];
@@ -74,14 +74,14 @@ try {
     const page = await context.newPage();
     const motionResponses = [];
     page.on('response', response => { if (new URL(response.url()).pathname === '/src/vn/motion.ts') motionResponses.push(response); });
-    const response = await page.goto(`${base}/?motion=${cue.variant}`);
+    const response = await page.goto(`${base}/case-studies/anticipy?motion=${cue.variant}`);
     const html = await response.text();
     const entries = [...html.matchAll(/<script[^>]+type="module"[^>]+src="([^"]+)"/g)].map(match => match[1]);
     const entry = entries.find(url => url.includes('/src/vn/main.ts')) ?? entries.find(url => url.includes('/assets/'));
     const bundleHash = entry ? hash(await (await context.request.get(new URL(entry, base).href)).body()) : null;
     const group = page.locator(`[data-motion="${cue.kind}"]`);
     await group.locator('[data-play="sound"]').waitFor({state:'visible'});
-    assert.equal(await page.evaluate(() => window.__audioCaptures.length),0,'Automatic opening must not create audio');
+    assert.equal(await page.evaluate(() => window.__audioCaptures.length),0,'Page load must not create audio');
     await group.scrollIntoViewIfNeeded();
     await group.locator('[data-play="sound"]').click();
     await page.waitForFunction(() => window.__audioCaptures.length === 1);
@@ -122,16 +122,17 @@ try {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror',error => errors.push(error.message));
-  await page.goto(`${base}/?motion=quiet`);
-  const opening = page.locator('[data-motion="opening"]');
+  await page.goto(`${base}/case-studies/anticipy?motion=quiet`);
+  const opening = page.locator('[data-motion="decisions"]');
+  await opening.scrollIntoViewIfNeeded();
   await opening.locator('[data-play="silent"]').waitFor({state:'visible'});
   await page.waitForTimeout(850);
-  assert.equal(await page.evaluate(() => window.__audioAudit.contexts),0,'Automatic opening is silent');
+  assert.equal(await page.evaluate(() => window.__audioAudit.contexts),0,'Page load is silent');
   await opening.locator('[data-play="silent"]').click();
   await page.waitForTimeout(850);
   assert.equal(await page.evaluate(() => window.__audioAudit.contexts),0,'Plain replay is silent');
   await opening.locator('[data-play="sound"]').click();
-  await page.waitForFunction(() => window.__audioAudit.starts.length === 2);
+  await page.waitForFunction(() => window.__audioAudit.starts.length === 3);
   assert.equal(await opening.locator('[data-stop]').isEnabled(),true);
   await opening.locator('[data-stop]').click();
   await page.waitForFunction(() => window.__audioAudit.closes === 1);
@@ -139,16 +140,16 @@ try {
   assert.equal(audit.contexts,1);
   assert.equal(audit.resumes,1);
   assert.equal(audit.destinations[0].channels,2,'Offline stereo matches actual browser destination');
-  assert.equal(audit.stops.length,4,'Stop reschedules both actual oscillator stops');
-  for (const stopped of audit.stops.slice(-2)) assert.ok(stopped.time - stopped.at <= 0.021,'Cancellation fades within 20 ms plus tolerance');
+  assert.equal(audit.stops.length,6,'Stop reschedules all three actual oscillator stops');
+  for (const stopped of audit.stops.slice(-3)) assert.ok(stopped.time - stopped.at <= 0.021,'Cancellation fades within 20 ms plus tolerance');
   assert.equal(await opening.locator('[data-stop]').isDisabled(),true);
   await opening.locator('[data-play="silent"]').click();
   await page.waitForTimeout(850);
-  assert.equal(await page.evaluate(() => window.__audioAudit.starts.length),2,'Plain replay after audible run is silent');
+  assert.equal(await page.evaluate(() => window.__audioAudit.starts.length),3,'Plain replay after audible run is silent');
   await page.emulateMedia({reducedMotion:'reduce'});
   await opening.locator('[data-play="sound"]').click();
-  await page.waitForFunction(() => window.__audioAudit.starts.length === 4);
-  assert.equal(await opening.locator('.role-mark').evaluate(element => element.getAnimations().length),0,'Explicit sound works with still reduced-motion drawing');
+  await page.waitForFunction(() => window.__audioAudit.starts.length === 6);
+  assert.equal(await opening.locator('.decision-mark').first().evaluate(element => element.getAnimations().length),0,'Explicit sound works with still reduced-motion drawing');
   await opening.locator('[data-stop]').click();
   await page.waitForFunction(() => window.__audioAudit.closes === 2);
   assert.deepEqual(errors,[],'Real audio lifecycle emits no browser exceptions');

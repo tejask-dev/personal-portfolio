@@ -70,7 +70,7 @@ if (!sourceOnly) {
   report.generated = await scan(generatedFiles, "generated output");
   const home = await readFile(path.join(output, "index.html"), "utf8");
   assert.match(home, /id="current-work"/, "Output must include the V4 flagship, not an older homepage");
-  const sectionOrder = ["work", "current-work", "read-anticipy-feature", "read-stellar-learning", "read-global-health-research", "read-docubridge", "read-soma-ai", "ocean", "about", "contact"].map(id => home.indexOf(`id="${id}"`));
+  const sectionOrder = ["work", "current-work", "read-anticipy-feature", "read-stellar-learning", "read-global-health-research", "read-docubridge", "read-soma-ai", "about", "ocean", "contact"].map(id => home.indexOf(`id="${id}"`));
   assert.ok(sectionOrder.every((position, index) => position >= 0 && (index === 0 || position > sectionOrder[index - 1])), "Generated homepage must preserve Elda-first reading order and keep the archive after the case links");
   assert.doesNotMatch(visibleCopy(home), bannedCopy, "Homepage contains retired editorial copy or an unconfirmed marker");
   const archive = await readFile(path.join(output, "open-water", "index.html"), "utf8");

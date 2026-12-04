@@ -11,7 +11,7 @@ const archivePath = 'open-water';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const report = { at: new Date().toISOString(), url: base.href, browser: browser.version(), filter: process.env.QA_ONLY || null, checks: [], errors: [] };
 const selected = process.env.QA_ONLY ? new RegExp(process.env.QA_ONLY, 'i') : null;
-const output = 'design/v-next/qa';
+const output = process.env.QA_OUTPUT || 'design/v-next/qa';
 await mkdir(output, { recursive: true });
 const checks = async (name, task) => {
   if (selected && !selected.test(name)) return;

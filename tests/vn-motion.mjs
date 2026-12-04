@@ -750,7 +750,7 @@ async function pressPlay(t, height, check) {
     const page = await (await browser.newContext({ viewport: { width: 1280, height } })).newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
-    await page.goto(`${process.env.QA_URL.replace(/\/$/, '')}/?motion=expressive`, { waitUntil: 'networkidle' });
+    await page.goto(`${process.env.QA_URL.replace(/\/$/, '')}/case-studies/anticipy?motion=expressive`, { waitUntil: 'networkidle' });
     const root = page.locator('[data-motion="decisions"]');
     const play = root.locator('[data-play="silent"]');
     // The gate needs the pressed control through the last note inside the viewport: centre that span.

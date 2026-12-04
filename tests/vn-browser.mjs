@@ -41,7 +41,7 @@ try {
     }
     assert.equal(await page.locator('#work article').first().getAttribute('id'), 'current-work');
     const requests = await page.evaluate(() => performance.getEntriesByType('resource').map(r => r.name));
-    assert.equal(requests.some(r => /\.glb|OpenWaterScene|ScubaScene|BufferGeometryUtils|archive-|\.mp4|expedition\.css|Spectral/i.test(r)), false, 'no ocean or old font requests on reading page');
+    assert.equal(requests.some(r => !r.endsWith('/portfolio/coastal-dusk-loop.mp4') && /\.glb|OpenWaterScene|ScubaScene|BufferGeometryUtils|archive-|\.mp4|expedition\.css|Spectral/i.test(r)), false, 'no ocean or old font requests on reading page');
     await page.screenshot({ path: `${output}/home-${width}.png` });
     if (width === 1440 || width === 390) await page.screenshot({ path: `${output}/home-full-${width}.png`, fullPage: true });
     await nav.getByRole('link', { name: 'Work', exact: true }).click();
