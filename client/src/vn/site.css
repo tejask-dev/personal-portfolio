@@ -193,6 +193,9 @@ body.vn {
 .section-heading > span { font: var(--vn-small); font-size: 13px; color: var(--vn-soft); }
 .project-row { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) 44px; column-gap: 16px; align-items: start; padding: 24px 0; border-top: 1px solid var(--vn-rule); }
 .project-number { font: var(--vn-small); font-size: 13px; color: var(--vn-soft); padding-top: 3px; }
+.home-page .work-reveal-pending { opacity: 0; pointer-events: none; }
+.home-page .work-reveal-pending:focus-within { opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce), print { .home-page .work-reveal-pending { opacity: 1 !important; transform: none !important; pointer-events: auto !important; } }
 .project-copy h3 { font-size: 18px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; margin: 0 0 6px; }
 .project-copy p { font-size: 15px; color: #d2dfda; line-height: 1.6; margin: 0 0 6px; }
 .project-copy small { display: block; font-size: 13px; line-height: 1.6; color: var(--vn-soft); }

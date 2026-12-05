@@ -46,7 +46,7 @@ export function initEntry() {
       let index = 0;
       let next = performance.now() + 1000;
       const typeCommand = (time: number) => {
-        if (time >= next) { command.textContent = commandText.slice(0, ++index); next = time + 45 + (index * 37 % 71); }
+        if (time >= next) { command.textContent = commandText.slice(0, ++index); next = time + 70 + (index * 37 % 81); }
         if (index < commandText.length) commandFrame = requestAnimationFrame(typeCommand);
       };
       commandFrame = requestAnimationFrame(typeCommand);
@@ -90,7 +90,7 @@ export function initEntry() {
       const started = performance.now();
       const boot = (time: number) => {
         const age = time - started;
-        const line = Math.min(lines.length - 1, Math.floor(age / 220));
+        const line = Math.min(lines.length - 1, Math.floor(age / 320));
         if (line !== lastLine) {
           log.textContent = lines.slice(0, line + 1).join('\n');
           log.scrollTop = log.scrollHeight;
@@ -98,7 +98,7 @@ export function initEntry() {
           lastLine = line;
           if (line === lines.length - 1) audio?.resolve();
         }
-        if (age < 1920) bootFrame = requestAnimationFrame(boot);
+        if (age < 2600) bootFrame = requestAnimationFrame(boot);
         else {
           audio?.transition();
           dialog.classList.add('is-leaving');

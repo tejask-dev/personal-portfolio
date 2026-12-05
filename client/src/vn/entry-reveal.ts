@@ -27,7 +27,7 @@ export function revealIntroduction(reduced: MediaQueryList, delay = 0) {
       const nodes: Text[] = [];
       while (walker.nextNode()) if (!walker.currentNode.parentElement?.closest('svg')) nodes.push(walker.currentNode as Text);
       const length = nodes.reduce((n, node) => n + node.length, 0);
-      const step = Math.min(8, 1400 / Math.max(1, length));
+      const step = Math.min(16, 2800 / Math.max(1, length));
       let index = 0;
       block.dataset.revealBlock = String(blockIndex);
       for (const node of nodes) {
@@ -41,7 +41,7 @@ export function revealIntroduction(reduced: MediaQueryList, delay = 0) {
             element.className = 'typed-char';
             element.textContent = element.dataset.char = character;
             wrapper.append(element);
-            glyphs.push({ element, at: blockIndex * 240 + index * step + (index * 17 % 41), phase: -1 });
+            glyphs.push({ element, at: blockIndex * 480 + index * step + (index * 17 % 41), phase: -1 });
             index++;
           }
           fragment.append(wrapper);

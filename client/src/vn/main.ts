@@ -5,6 +5,7 @@ import { initMotion } from './motion';
 import { initDemos } from './demos';
 import { initAtmosphere } from './atmosphere';
 import { initSound } from './sound';
+import { initWorkReveal } from './work-reveal';
 
 const base = import.meta.env.BASE_URL;
 const legacyHashes = new Set(['voyage', 'descent', 'dive-surface', 'dive-connections', 'dive-fieldwork', 'dive-depth', 'dive-link-surface', 'dive-link-connections', 'dive-link-fieldwork', 'dive-link-depth']);
@@ -19,6 +20,7 @@ if (!legacyArchive()) {
   const variant = new URLSearchParams(location.search).get('motion');
   if (variant && ['static', 'quiet', 'expressive'].includes(variant)) document.body.dataset.motionVariant = variant;
   initEntry();
+  initWorkReveal();
   initAtmosphere();
   initSound();
   initMotion();

@@ -209,3 +209,65 @@ Evidence lives in each command's output directory (`results.json` and PNGs).
 These are local Chrome browser-emulation checks; no physical-device or new
 Safari/Firefox test was run. Automated contrast checks remain incomplete over
 the scenic image and are not a contrast certification. Nothing was deployed.
+
+## 4 December 2026: slower entrance and work revealed on scroll
+
+The owner requested more time to read the entrance and work entries that arrive
+as visitors scroll. Character cadence is now up to 16ms instead of 8ms, with a
+480ms paragraph stagger instead of 240ms. Terminal output advances every 320ms
+instead of 220ms. The measured Run-to-gate-close interval was 3.77s; the separate
+text sequence took 4.70s from the start of the cover fade. These intervals overlap.
+Skipping, input interruption and silent use remain available.
+
+The work heading and six rows reveal once on viewport entry, after actual
+scrolling, using opacity and a 22px rise over 800ms. Layout space is preserved.
+Native anchors, keyboard focus, reduced motion, no JavaScript and failed observer
+setup keep reading available. No dependency, page copy or route changed.
+
+Independent review identified two concrete issues and both were fixed: invisible
+rows previously accepted pointer input; an extremely tall viewport with no scroll
+range could leave rows hidden. Pointer input now waits for visibility, keyboard
+focus reveals immediately, and non-scrollable documents settle on initialization,
+resize or entrance close. Print and reduced-motion CSS restore pointer access.
+
+Foreground inspected the real entrance and scrolling in the in-app browser,
+plus 1440px and 390px screenshots. Subjective design-loop scores:
+
+| Type | Rhythm | Density | Restraint | Alignment | Focus |
+| --- | --- | --- | --- | --- | --- |
+| 4.5 | 4.5 | 4 | 4.5 | 4.5 | 4.5 |
+
+Type and alignment retain the editorial grid and legible inline social marks.
+Rhythm benefits from the slower lettering and once-only row entrance. The phone
+introduction is still dense but its actions fit without overlap. Restraint and
+focus preserve the same content hierarchy and Elda-first ordering; scrolling is
+native and the visual effect never gates a case study.
+
+Verification:
+
+- Typecheck, production build and `git diff --check` passed.
+- `npm run test:reading` and `npm run test:v4:content` passed: six routes, twelve
+  contribution accounts, metadata, resume, contacts and public-output scan.
+- `QA_URL=http://127.0.0.1:4187 QA_OUTPUT=/tmp/portfolio-paced-entry-qa node tests/vn-entry.mjs`:
+  28 entrance checks, six viewports, keyboard/cancellation, optional audio,
+  no-JS/reduced motion and zero axe violations. HTML hash `f9ae788b255339f73190ddeab772b0677c877700743f54a9bf7a03590b75a9b1`.
+- `QA_URL=http://127.0.0.1:4187 QA_OUTPUT=/tmp/portfolio-paced-coastal-qa node tests/vn-coastal.mjs`:
+  36 checks, all six cases, four viewports, scenery lifecycle and zero axe
+  violations. HTML hash `7c414c34143b42dee94bbd03c9ea0fa67a42208f2a2b36321b2371dcaeaa218e`.
+- Final `QA_URL=http://127.0.0.1:4187 QA_OUTPUT=/tmp/portfolio-work-reveal-qa node tests/vn-work-reveal.mjs`:
+  19 checks including individual/once-only reveals, invisible pointer hit-testing,
+  hash/focus, reduced motion, fallback failures, tall/resize/entrance-close cases.
+  Final HTML hash `c4c3d0b23c75a61024e2d00bab63df6b53cae84055c1cf6238aa4b1a0e15bae4`.
+
+The final guard/print correction was covered by the focused suite; the unchanged
+entrance was not rerun afterward. Evidence JSON and screenshots are in those
+output directories. Browser emulation is not physical-device or thermal evidence.
+BFCache lifecycle was simulated; scenic contrast remains incomplete in axe.
+
+Native Claude Code review in cmux, session
+`f74897dc-da7f-45ea-88a6-e28a8d530c87`, returned a scoped pass after reading the
+final source and desktop/mobile evidence. It verified event ordering for the
+non-scrollable fallback and identified no remaining actionable defect. It did
+not rerun the browser suites or drive a live browser; foreground browser checks
+and the implementer's test receipts are separate evidence. The report is kept
+with the local shared-skill installation receipt, outside the public build.

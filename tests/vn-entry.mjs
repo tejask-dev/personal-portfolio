@@ -312,7 +312,7 @@ try {
   await entered.page.locator('.entry-gate').waitFor({ state: 'detached', timeout: 5000 });
   await entered.page.locator('.intro-typing').waitFor();
   const transitionMs = await entered.page.evaluate(() => window.__entryClosedAt - window.__entryClickedAt);
-  assert.ok(transitionMs >= 1500 && transitionMs < 5000, `Terminal launch transition timing: ${transitionMs}ms`);
+  assert.ok(transitionMs >= 3500 && transitionMs < 5000, `Unhurried terminal launch transition timing: ${transitionMs}ms`);
   const revealDelay = await entered.page.evaluate(() => window.__entryRevealDelay);
   assert.equal(revealDelay.length, 3, 'Leaving start and two delayed preparation states were observed');
   for (const sample of revealDelay) {
@@ -335,6 +335,8 @@ try {
   assert.ok(laterTyping.progressed > firstTyping.progressed && laterTyping.visible < laterTyping.total, 'Character reveal progresses while the full text retains its layout');
   await entered.page.screenshot({ path: `${output}/entry-typing-1440.png` });
   await entered.page.locator('.intro-typing').waitFor({ state: 'detached', timeout: 5200 });
+  const typingMs = await entered.page.evaluate(() => performance.now() - window.__entryLeavingAt);
+  assert.ok(typingMs >= 4000 && typingMs < 6500, `Introduction reveals deliberately without a long lockout: ${typingMs}ms`);
   assert.equal(await entered.page.locator('.entry-text-clone').count(), 0, 'All decorative text copies are removed at completion');
   assert.ok(Date.now() - start - transitionMs < 5500, 'Typing completes within roughly five seconds after entry');
   assert.equal(await entered.page.locator('.intro-copy').evaluate(el => getComputedStyle(el).opacity), '1');
@@ -343,7 +345,7 @@ try {
   await assertAnimationIdle(entered.page, 'Completed entry');
   await entered.page.reload();
   await noGate(entered.page);
-  results.push({ check: 'Enter transition and typing', transitionMs, revealDelay, typingSamples: [firstTyping, laterTyping], passed: 'Original text hidden from leaving start; prepared clones wait through the reveal delay; original DOM preserved; glyph reveal progresses without paragraph or link reflow; decorative clone completes; film starts after entry; no sound by default' });
+  results.push({ check: 'Enter transition and typing', transitionMs, typingMs, revealDelay, typingSamples: [firstTyping, laterTyping], passed: 'Original text hidden from leaving start; prepared clones wait through the reveal delay; original DOM preserved; glyph reveal progresses without paragraph or link reflow; decorative clone completes; film starts after entry; no sound by default' });
   await entered.context.close();
 
   for (const width of [390, 320]) {
