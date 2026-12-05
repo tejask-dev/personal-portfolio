@@ -185,7 +185,7 @@ body.vn {
 .intro-copy a { text-decoration-color: #9aafab80; }
 .intro-copy svg { width: 12px; height: 12px; }
 .vn .intro-copy .case-link { display: inline; min-height: 0; font-weight: 400; }
-.intro-links { display: flex; gap: 28px; margin-top: 18px; font-size: 14px; }
+.intro-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 18px; font-size: 14px; }
 .intro-links a { display: inline-flex; gap: 8px; min-height: 44px; align-items: center; text-decoration: none; }
 .vn-icon { width: 16px; height: 16px; display: inline-block; vertical-align: -.15em; flex: none; }
 .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 18px; }
@@ -405,11 +405,11 @@ body.vn:has(.case-header) { background: radial-gradient(ellipse at 90% 0, #d2b57
 .site-nav a { min-width: 44px; padding-inline: 8px; }
 .site-footer { border-top: 0; background: linear-gradient(var(--vn-rule) 0 0) top center / calc(100% - 2 * var(--vn-pad)) 1px no-repeat; }
 @media (max-width: 599px) { .site-nav { column-gap: 8px; } .site-nav a { padding-inline: 0; } }
-.intro-copy a, .intro-socials a { background: #d8e7df0d; border-radius: 3px; text-decoration-color: #aec5b6a6; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.intro-copy a:hover, .intro-socials a:hover { color: #f4dfb8; background: #dac19314; text-decoration-color: #e3c995; }
-.intro-socials { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin: 14px 0 0; color: var(--vn-soft); font-size: 13px; }
-.intro-socials a { display: inline-flex; align-items: center; min-height: 44px; gap: 4px; }
-.intro-socials svg { width: 12px; height: 12px; }
+.intro-copy a { background: #d8e7df0d; border-radius: 3px; text-decoration-color: #aec5b6a6; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.intro-copy a:hover { color: #f4dfb8; background: #dac19314; text-decoration-color: #e3c995; }
+.social-link { white-space: nowrap; }
+.social-link .social-mark { width: 16px; height: 16px; }
+.social-link > svg:last-child { width: 12px; height: 12px; }
 .project-copy .project-evidence { margin-top: 10px; font-size: 13px; color: #d3d8c8; }
 .social-evidence { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--vn-rule); }
 .social-evidence h3 { font-size: 17px; }

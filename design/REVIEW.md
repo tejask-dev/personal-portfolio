@@ -168,3 +168,44 @@ Sources, frozen-build checks and remaining limits:
 [implementation](v-next/entry-fluid-IMPLEMENTATION.md),
 [QA](v-next/entry-fluid-QA.md),
 [native review](v-next/entry-fluid-CLAUDE.md).
+
+## 4 December 2026: creator paragraph and social icons
+
+Added the owner's aspiring-content-creator story, inline Instagram/LinkedIn
+icons, and a GitHub action. About now uses dated native-dashboard figures rather
+than the previous Metricool intervals. All social contact links share the same
+static, decorative SVG treatment. No new dependency or external embed.
+Source and metric definitions: [native snapshot](v-next/creator-social-20261204.md).
+
+The foreground reviewed the rendered introduction and About through CUA and the
+390px screenshot. An independent reviewer inspected desktop, 390px, 320px and
+short-landscape screenshots, plus the Elda contact section through CUA.
+
+| Type | Rhythm | Density | Restraint | Alignment | Focus |
+| --- | --- | --- | --- | --- | --- |
+| 4.5 | 4 | 4 | 4.5 | 4.5 | 4.5 |
+
+Scores are independent subjective judgments out of five. The fourth paragraph
+fits the existing hierarchy; 16px social marks remain recognizable beside their
+text. On phones GitHub wraps to a second action row with no overlap. The work
+list begins below the initial phone viewport; top navigation and the explicit
+Work action remain accessible. No blocking finding required a second round.
+
+Passed commands:
+
+- `npm run check` and `npm run build` (existing optional ocean chunk-size warning).
+- `npm run test:reading` and `npm run test:v4:content`: six case routes, twelve
+  accounts, metadata/resume, canonical contacts and generated public-output scan.
+- `QA_URL=http://127.0.0.1:4187 QA_OUTPUT=/tmp/portfolio-creator-entry-qa node tests/vn-entry.mjs`:
+  28 checks, including paragraph/link clone geometry and the typing lifecycle,
+  reduced motion, no-JS and six viewport sizes. Zero axe violations.
+- Independent: `QA_URL=http://127.0.0.1:4187 QA_OUTPUT=/tmp/portfolio-creator-independent-qa node tests/vn-coastal.mjs`:
+  36 recorded checks, four viewports, all six cases, anchors, keyboard, overflow,
+  no-JS and scenery lifecycle. Zero axe violations and no runtime errors.
+
+Both browser suites checked HTML SHA-256
+`641932b866fefeb1cab984f8fab861d6cf90d09a0a6341b808f1d56f2b907176`.
+Evidence lives in each command's output directory (`results.json` and PNGs).
+These are local Chrome browser-emulation checks; no physical-device or new
+Safari/Firefox test was run. Automated contrast checks remain incomplete over
+the scenic image and are not a contrast certification. Nothing was deployed.
