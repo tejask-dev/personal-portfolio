@@ -271,3 +271,38 @@ non-scrollable fallback and identified no remaining actionable defect. It did
 not rerun the browser suites or drive a live browser; foreground browser checks
 and the implementer's test receipts are separate evidence. The report is kept
 with the local shared-skill installation receipt, outside the public build.
+
+## 4 December 2026: make Work navigation animate
+
+The owner reported that selected work simply appeared. The prior hash-change
+cleanup deliberately skipped motion for Work and Explore my work, and direct
+`#work` loads bypassed setup. Those three paths now start the same once-only
+viewport reveal as scrolling. Rows rise 36px over 950ms; simultaneous entries
+stagger by 120ms, capped at 360ms. Native scrolling and layout remain unchanged.
+Later projects still wait until they enter the viewport.
+
+The existing pending class keeps invisible/moving rows from intercepting pointer
+input. Keyboard focus immediately completes its row; reduced motion, missing
+JavaScript, observer failures, other deep links and unscrollable pages retain
+immediate reading. Fill is retained until cleanup removes the pending class,
+then the animation is cancelled so no inline transform remains.
+
+Typecheck and production build passed. The focused browser suite passed 22
+checks at 1440px, 390px and 320px, including actual opacity/position samples
+through each navigation path and focus during an active reveal. The Elda row
+moved from 36px/0 opacity to about 22px/0.37 opacity in the sampled 250ms, then
+settled at 0px/1. Evidence: `/tmp/portfolio-work-reveal-v2-qa/results.json` and
+screenshots; tested home SHA-256:
+`430f179713cbb21c648305433d1b81bf4939fb7297394b68e19b71495949596a`.
+
+Inspected desktop/phone screenshots and the local in-app browser. Subjective
+design scores: Type 4.5, Rhythm 4.5, Density 4, Restraint 4.5, Alignment 4.5,
+Focus 4.5. The stagger is visible without changing the reading hierarchy.
+Independent Codex source review found no blocking defect. No physical-device,
+new Safari/Firefox, thermal or full archive regression was run for this bounded
+motion correction.
+
+Native Claude Code in cmux, session `f74897dc-da7f-45ea-88a6-e28a8d530c87`,
+also returned a scoped pass on the final source. It checked the first-visit
+deep-link gate, delayed pointer guard, focus cancellation and final-frame cleanup;
+it did not run browser tests. Its review and the foreground test run are separate.

@@ -16,3 +16,6 @@ accessible beneath decorative, aria-hidden glyph clones. Original synthesized
 sound follows Run, output lines, ready and dissolve; Play sound remains opt-in.
 The existing Higgsfield coast film belongs to the reading background, not the
 interactive entrance. See `v-next/entry-fluid-*.md` for source and local evidence.
+
+Work navigation, including direct `#work` links, reveals visible projects with
+the same staggered rise as scrolling. Other deep links keep immediate reading.

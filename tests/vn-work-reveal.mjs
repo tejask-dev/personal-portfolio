@@ -46,9 +46,9 @@ try {
     assert.deepEqual(await page.evaluate(() => window.__workReveals), {}, 'No reveal starts just because the introduction loads');
     const height = await page.locator('.work-section').evaluate(el => el.offsetHeight);
     await scrollTo(page, '#current-work');
-    await page.waitForFunction(() => !document.querySelector('#current-work').classList.contains('work-reveal-pending'));
+    await page.waitForFunction(() => document.querySelector('#current-work').getAnimations().length > 0);
     await page.screenshot({ path: `${output}/work-entering-${viewport.width}.png` });
-    await page.waitForTimeout(850);
+    await page.waitForFunction(() => !document.querySelector('#current-work').classList.contains('work-reveal-pending'));
     assert.ok(await page.locator('.work-reveal-pending').count() > 0, 'Later projects wait for their own viewport entry');
     for (const id of ['project-anticipy', 'project-stellar-learning', 'project-global-health-research', 'project-docubridge', 'project-soma-ai']) {
       await scrollTo(page, '#' + id);
@@ -113,12 +113,39 @@ try {
     results.push({ check: mode + ' non-scrollable fallback', passed: true });
   }
 
-  const anchor = await fresh();
-  await anchor.page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Work', exact: true }).click();
-  assert.equal(new URL(anchor.page.url()).hash, '#work');
-  assert.ok(await settled(anchor.page), 'Native Work navigation shows the complete work section immediately');
-  await anchor.context.close();
-  results.push({ check: 'Native anchor navigation remains immediate', passed: true });
+  for (const mode of ['Work navigation', 'Explore my work', 'Direct work link']) {
+    const anchor = await fresh({}, undefined, mode === 'Direct work link' ? '/#work' : '/');
+    if (mode === 'Work navigation') await anchor.page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Work', exact: true }).click();
+    if (mode === 'Explore my work') await anchor.page.getByRole('link', { name: /Explore my work/ }).click();
+    assert.equal(new URL(anchor.page.url()).hash, '#work');
+    await anchor.page.waitForFunction(() => document.querySelector('#current-work').getAnimations().length > 0);
+    const sample = () => anchor.page.locator('#current-work').evaluate(el => {
+      const style = getComputedStyle(el);
+      return { opacity: +style.opacity, y: new DOMMatrixReadOnly(style.transform).m42, pointer: style.pointerEvents };
+    });
+    const before = await sample();
+    assert.ok(before.y > 0 && before.opacity < 1, mode + ': the row starts below its final position');
+    assert.equal(before.pointer, 'none', 'A delayed or moving project cannot intercept a pointer');
+    await anchor.page.waitForTimeout(250);
+    const during = await sample();
+    assert.ok(during.y < before.y && during.opacity > before.opacity, mode + ': the row visibly travels and fades in');
+    const headingOpacity = await anchor.page.locator('.work-section > .section-heading').evaluate(el => +getComputedStyle(el).opacity);
+    assert.ok(headingOpacity > during.opacity, 'The heading leads the first project in the entrance sequence');
+    await anchor.page.waitForFunction(() => !document.querySelector('#current-work').classList.contains('work-reveal-pending'));
+    assert.deepEqual(await sample(), { opacity: 1, y: 0, pointer: 'auto' });
+    assert.ok(await anchor.page.locator('.work-reveal-pending').count() > 0, 'Projects below the viewport still wait for scrolling');
+    assert.deepEqual(anchor.errors, []);
+    results.push({ check: mode + ' animates and staggers instead of popping in', before, during, passed: true });
+    await anchor.context.close();
+  }
+
+  const focusedReveal = await fresh({}, undefined, '/#work');
+  await focusedReveal.page.waitForFunction(() => document.querySelector('#current-work').getAnimations().length > 0);
+  await focusedReveal.page.locator('#read-elda-feature').focus();
+  assert.equal(await focusedReveal.page.locator('#current-work').evaluate(el => getComputedStyle(el).opacity), '1');
+  assert.equal(await focusedReveal.page.locator('#current-work').evaluate(el => el.getAnimations().length), 0);
+  await focusedReveal.context.close();
+  results.push({ check: 'Keyboard focus cancels a delayed or active entrance immediately', passed: true });
 
   const preference = await fresh();
   await scrollTo(preference.page, '#current-work');
@@ -148,7 +175,7 @@ try {
       : mode === 'broken-observer' ? () => { window.IntersectionObserver = class { constructor() { throw new Error('Test observer failure'); } }; }
       : mode === 'broken-observe' ? () => { IntersectionObserver.prototype.observe = () => { throw new Error('Test observe failure'); }; }
       : undefined;
-    const { context, page, errors } = await fresh({ reducedMotion: mode === 'reduced' ? 'reduce' : 'no-preference', javaScriptEnabled: mode !== 'no-JS' }, init, mode === 'static' ? '/?motion=static' : mode === 'deep-link' ? '/#work' : '/');
+    const { context, page, errors } = await fresh({ reducedMotion: mode === 'reduced' ? 'reduce' : 'no-preference', javaScriptEnabled: mode !== 'no-JS' }, init, mode === 'static' ? '/?motion=static' : mode === 'deep-link' ? '/#about' : '/');
     if (mode === 'broken-observe') await page.mouse.wheel(0, 50);
     await page.waitForFunction(() => !document.querySelector('.work-reveal-pending'));
     assert.ok(await settled(page), mode + ': full reading content is visible');
