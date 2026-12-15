@@ -15,7 +15,8 @@ export function initSound() {
   try { muted = sessionStorage.getItem(muteKey) === '1'; } catch { /* Use document state. */ }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const quiet = () => reduced.matches || document.body.dataset.motionVariant === 'static';
-  let armed = !!(home && Audio && !muted && !quiet());
+  const journal = document.querySelector('.life');
+  let armed = !!((home || journal) && Audio && !muted && !quiet());
   let output: { context: AudioContext; ready: Promise<void> } | undefined;
   let shore: ReturnType<typeof shoreSound> | undefined;
   let resumeTimeout = 0;
@@ -26,10 +27,13 @@ export function initSound() {
   const voices = new Set<{ oscillator: OscillatorNode; gain: GainNode }>();
 
   function sync() {
-    const on = enabled || armed;
+    // Keep the armed state visible during AudioContext.resume(). In the journal,
+    // a false mute here also announces a spurious interruption to screen readers.
+    const on = enabled || armed || (!!journal && requested);
     toggle!.setAttribute('aria-pressed', String(on));
     toggle!.querySelector('span')!.textContent = on ? 'Sound on' : 'Sound off';
     toggle!.setAttribute('aria-label', `${toggle!.textContent}: interface sound`);
+    if (journal) journal.dispatchEvent(new CustomEvent('life:sound', { detail: on }));
     toggle!.title = armed ? 'Sound starts with your next interaction' :
       requested && !enabled ? 'Enabling interface sound' : 'Toggle sound for the coast, links and buttons';
   }
@@ -131,7 +135,7 @@ export function initSound() {
   // Wait for a click, tap or Return. Merely scrolling a page stays silent.
   function unlock(event: Event) {
     if (!armed || !event.isTrusted || document.querySelector('.entry-gate') ||
-        (event.target as Element)?.closest?.('[data-sound-toggle], [data-replay-entry], [data-play], [data-stop], input, textarea, [contenteditable]')) return;
+        (event.target as Element)?.closest?.('[data-sound-toggle], [data-replay-entry], [data-deck], [data-play], [data-stop], input, textarea, [contenteditable]')) return;
     start();
     arrive();
   }
@@ -186,7 +190,7 @@ export function initSound() {
   function control(target: EventTarget | null) {
     if (!(target instanceof Element)) return null;
     const element = target.closest<HTMLElement>('a[href], button');
-    if (!element || element.closest('.entry-gate, [data-sound-toggle], [data-play], [data-stop], [contenteditable="true"]') || element.matches(':disabled, [aria-disabled="true"]')) return null;
+    if (!element || element.closest('.entry-gate, [data-sound-toggle], [data-deck], [data-play], [data-stop], [contenteditable="true"]') || element.matches(':disabled, [aria-disabled="true"]')) return null;
     return element;
   }
 

@@ -96,6 +96,12 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: outputDirectory,
     emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        index: path.resolve(import.meta.dirname, "client/index.html"),
+        "resume-art": path.resolve(import.meta.dirname, "client/src/vn/resume-art.ts"),
+      },
+    },
   },
   server: {
     fs: {

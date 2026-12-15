@@ -386,3 +386,103 @@ notes with ASCII off, a working mute and silent replay after opting out.
 The entry and interface sound suites also passed. The résumé now declares
 the same navigation transition preference as the site, fixing a Chrome error
 found while checking the production route.
+
+## 15 December 2026 · Off the clock
+
+I kept the professional page as the main route. One ticket under the photo in
+About opens `/life`. Its three chapters turn a globe into a weight plate and
+then a record. On phones each illustration sits between its story and its
+controls. Each chapter has a direct link and an ordinary way back. The six
+case studies and the standalone downloadable résumé are available throughout.
+
+### Editorial scope
+
+- The owner supplied the places, the solo trip for Stan Launchpad and the
+  connection to his earlier work on Anticipy. I interpreted Cali as California
+  and Vancouver as Vancouver, Canada. Broad regions use representative map
+  points. The stamp art illustrates a region without claiming a particular
+  stop or itinerary.
+- `client/src/vn/life/data.ts` holds visited, next and bucket-list entries
+  separately. There are no owner-confirmed future stops yet. Empty lists invite
+  a reader suggestion. A suggestion lives in the current page. Opening an
+  email draft takes a separate click. No location service or external search.
+- Only the dumbbell shoulder press has an owner-supplied rep count. The other
+  rep totals belong to the visitor. Neither a one-rep maximum nor a machine
+  configuration is inferred. The record and little karaoke verse are original
+  features for this site. The player never requests a microphone.
+- Coastlines and lookup data are derived from [Natural Earth’s public domain
+  datasets](https://www.naturalearthdata.com/about/terms-of-use/).
+  `node scripts/build-life-atlas.mjs` checks three input hashes before
+  deriving the local land bitmap and city/country index. The index is fetched
+  only when needed. Check source versions and hashes before refreshing.
+
+### Visual review
+
+I opened viewport captures of the intro, home, work, contact, About, the
+journey and the résumé after fonts, imagery and entrance motion settled.
+The comparison sheets are local at `design/v-next/implementation-qa/life/`
+under `1440x900-sheet.jpg` and `390x844-sheet.jpg`. These scores are my
+visual judgments on those captures.
+
+| Criterion | First pass | Final | What changed or held up |
+| --- | --- | --- | --- |
+| Type | 4 | 4 | The italic headings carry from the opening into the journal. Weights stay in a separate, right-aligned column. |
+| Rhythm | 4 | 4 | The round object stays in the same place as the desktop chapter changes. A phone reader sees each illustration once, in order. |
+| Density | 3 | 4 | At 320 px the rep button fell below the screen. A shorter illustration and tighter gaps now leave the whole button visible after a Gym jump. |
+| Restraint | 4 | 4 | The ticket is confined to About. The printed lighthouse fades back to a painting and waits for another gesture. |
+| Alignment | 4 | 4 | The ticket tucks under the photo. The globe caption and the disc centres align even in the two-column 667 × 375 view. |
+| Focus | 4 | 5 | The greeting and role remain the opening focus. The phone layout puts each chapter’s main action alongside its own count or time. |
+
+A separate short landscape pass found a small, centred disc in a long empty
+row at 667 × 375. The revised layout keeps the illustration alongside its
+controls at 640 px and above in short windows. Small landscape windows give
+the space occupied by the sticky header back to the reader.
+
+### Checks and corrections
+
+Claude Code wrote the initial résumé browser checks. In a later read-only
+pass the native lead exercised the journey in Chrome and the project’s
+design-director reviewed the source. The audit prompted focus restoration
+after Reset, a stable audio label on first play, intentional play in reduced
+motion, better target sizes, printed lyrics and a plain list before JS loads.
+I also cleared stale place matches across lists, handled missing activity
+modules, fixed motion behind static replay and moved stylesheet links into
+the head. The latter fixed a development-only navigation snapshot taken
+before layout was ready. Four repeated 667 × 375 and four 390 × 844 ticket
+transitions then completed in the development build.
+
+From the repository root, run `npm run check`, `npm run build` and
+`npm run preview -- --host 127.0.0.1 --port 4187 --strictPort`. In a second
+shell use `export QA_URL=http://127.0.0.1:4187` and a separate `QA_OUTPUT`
+directory per suite. The following checks were exercised locally.
+
+- `npm run test:life` covers projection and pins, drag, input ownership,
+  all lifts, mute, lyrics, no script, map and module failures, printed and
+  interactive ASCII art, and PDF bytes. The same suite ran under a separate
+  `/personal-portfolio/` build on port 4189.
+- `npm run test:reading`, `npm run test:v4:content`, `npm run test:reading:browser`,
+  `npm run test:reading:audio`, `npm run test:shore` and direct runs of
+  `tests/vn-entry.mjs`, `tests/vn-coastal.mjs` and `tests/vn-work-reveal.mjs`
+  check the reading site and its links back to the archive.
+- `node tests/vn-shore-contrast.mjs` found no sub-target text samples over
+  the painting or the ASCII print on 17 viewport sizes per state. The intro
+  and home checks also passed in all three lighting settings.
+- `QA_RUNS=3 QA_BASE_URL=http://127.0.0.1:4189/personal-portfolio npm run test:reading:performance`
+  passed all ten route payload budgets and the prefix check. Estimated opening
+  bytes were 188,450 for home, 124,966 for the journal and 127,141 for the
+  résumé. The throttled home median was 1,792 ms LCP, 0.0106 CLS and 0 ms
+  measured blocking after first paint. These are cold Chrome simulations on
+  the local preview. They exclude live analytics, physical devices, thermal
+  testing, real screen reader users and field performance.
+
+### Private preview material
+
+With a local preview running, `node scripts/portfolio-teaser.mjs` captures
+the wide cut. Add `--portrait` for the vertical cut or `--proof` for a fast
+draft. Both 30-second films use actual site interactions with edited timing
+and a film-only title card. The audio renders offline from the same original
+instruments as the journal. Chrome and FFmpeg are required. I decoded both
+900-frame H.264 exports and checked their 48 kHz stereo AAC tracks. The
+MP4s, subtitles, contact sheets, review notes and draft social copy are
+outside the public build. No social delivery or site deployment was part
+of this pass.

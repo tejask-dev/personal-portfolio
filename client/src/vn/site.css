@@ -314,6 +314,12 @@ body:has(.home-page) .vn-header, .entry-surround { position: absolute; inset: 0 
 .field-guide li { padding-block: 4px; }
 
 /* ---------- preferences ---------- */
+/* Static replay also freezes the reading page behind the modal, including
+   any hover/focus change on the ticket or the replay trigger itself. */
+.vn[data-motion-variant="static"] :not(:where(#ocean-root, #ocean-root *)) {
+  animation: none !important;
+  transition: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
   :where(.vn) :where(a, button):not(:where(#ocean-root *)) { transition: none; }
 }

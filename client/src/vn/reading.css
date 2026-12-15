@@ -76,6 +76,34 @@
   background: #dacfb19c; transform: rotate(-9deg);
 }
 .about figure:hover { transform: rotate(0deg); }
+.about .life-ticket {
+  position: relative; display: flex; align-items: center; gap: 13px;
+  margin: 24px 3px 0 6px; width: calc(100% - 12px); min-height: 80px; padding: 6px 11px 6px 0;
+  color: #132431; background: #ffcf94; border-radius: 4px; text-decoration: none;
+  font: italic 26px/1.05 var(--vn-display-face); white-space: nowrap;
+  box-shadow: 0 10px 18px #030b1475; transform: rotate(-3deg); transition: transform .4s, background-color .25s;
+}
+.life-ticket .ticket-stub { display: grid; gap: 3px; justify-items: center; padding-inline: 12px; font: 9px/1.4 var(--vn-mono); }
+.ticket-stub svg { width: 24px; height: 24px; }
+.ticket-stub::before {
+  content: ''; position: absolute; left: 58px; inset-block: 0; width: 1px; border-left: 1px dashed #07152375;
+}
+.ticket-stub::after {
+  content: ''; position: absolute; left: 53px; inset-block: -1px; width: 11px;
+  background: radial-gradient(circle at top,var(--vn-paper) 5px, transparent 5.5px), radial-gradient(circle at bottom,var(--vn-paper) 5px, transparent 5.5px);
+}
+.life-ticket small { display: block; font: 400 13px/1.3 'Aspekta VN', Arial, sans-serif; margin-top: 3px; }
+.life-ticket > svg { margin-left: auto; flex: none; }
+.about-keepsake { min-width: 0; container-type: inline-size; }
+@container (max-width: 280px) {
+  .about .life-ticket { font-size: 23px; gap: 9px; padding-right: 9px; width: 100%; margin-inline: 0; }
+  .life-ticket small { font-size: 12px; }
+}
+@container (max-width: 235px) {
+  .about .life-ticket { font-size: 21px; }
+  .life-ticket > svg { display: none; }
+}
+.about .life-ticket:is(:hover,:focus-visible) { transform: rotate(0) translateY(-3px); background: #ffe1b7; }
 .about figure img { width: 100%; }
 .about figcaption { margin-block: 9px 1px; text-align: center; color: #122a37; font: italic 21px/1.3 var(--vn-display-face); }
 .social-evidence { margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--vn-rule); }
@@ -186,7 +214,9 @@ body.vn:has(.case-header) { background: radial-gradient(ellipse at 77% 110px, #2
   .project-row { gap: 20px; padding: 28px 0; }
   .postage { width: 96px; }
   .about { grid-template-columns: 1fr; }
-  .about figure { grid-row: 1; max-width: 230px; width: 64%; margin: 4px auto 24px; }
+  .about-keepsake { grid-row: 1; width: min(246px, 96%); margin: 4px auto 0; }
+  .about figure { width: 94%; margin: 0 auto; }
+  .about .life-ticket { margin-top: 20px; min-height: 72px; }
   .case-cover { gap: 5%; }
   .case-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .case-facts div:last-child { grid-column: 1 / -1; }
@@ -238,11 +268,12 @@ body.vn:has(.case-header) { background: radial-gradient(ellipse at 77% 110px, #2
   .vn :is(.postage, .about figure, .ocean-invite img, .project-open svg, .coast-film) { transition: none; }
   .project-row:is(:focus-within,:hover) .postage { transform: rotate(var(--tilt,-4deg)); }
   .about figure:hover { transform: rotate(4deg); }
+  .about .life-ticket:is(a,:hover,:focus-visible) { transition: none; transform: rotate(-3deg); }
   .ocean-invite:hover img { transform: none; }
 }
 @media print {
   body.vn { --vn-copy: #171717; }
-  .postage, .case-index, .site-footer, .coast-film, .ocean-invite, [data-copy-email] { display: none !important; }
+  .postage, .case-index, .site-footer, .coast-film, .ocean-invite, .life-ticket, [data-copy-email] { display: none !important; }
   .project-row, .case-cover { display: block; break-inside: avoid; }
   .vn .case-layout { display: block; }
   .case-artifact img { max-height: 360px; object-fit: contain; }

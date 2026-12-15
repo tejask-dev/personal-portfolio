@@ -32,6 +32,7 @@
     "test:reading:browser": "node tests/vn-browser.mjs && node --experimental-strip-types tests/vn-demos.mjs && node --experimental-strip-types tests/vn-motion.mjs && node tests/vn-archive.mjs",
     "test:reading:performance": "node tests/vn-performance.mjs",
     "test:reading:audio": "node tests/vn-audio.mjs",
+    "test:life": "node --experimental-strip-types --test tests/vn-journey.test.mjs && node tests/vn-journey.mjs && node tests/vn-resume-art.mjs",
     "update:github": "node scripts/update-github.mjs",
     "test:shore": "node --experimental-strip-types --test tests/vn-activity.test.mjs && node tests/vn-clock.mjs && node tests/vn-shore.mjs && node tests/vn-shore-sound.mjs",
     "build:social": "node --experimental-strip-types scripts/build-social-previews.mjs"

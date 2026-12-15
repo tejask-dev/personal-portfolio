@@ -13,9 +13,28 @@ const out = process.env.QA_OUTPUT || (await mkdtemp(join(tmpdir(), 'vn-contrast-
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const p = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+const sizes = [
+  [1920, 1080],
+  [1440, 900],
+  [1280, 720],
+  [1120, 805],
+  [1061, 830],
+  [1024, 1024],
+  [950, 667],
+  [801, 970],
+  [768, 1024],
+  [600, 850],
+  [520, 840],
+  [430, 932],
+  [390, 844],
+  [360, 714],
+  [320, 568],
+  [844, 390],
+  [568, 320],
+];
 const take = async (stage, w, h, sky) => {
   const selector =
-    stage === 'gate'
+    stage === 'resume' ? 'main > header' : stage === 'gate'
       ? '.entry-surround, .entry-copy,.entry-footnote,.entry-gate .scene-tools'
       : '.vn-header,.opening,.scene-tools';
   const boxes = await p.evaluate((selector) => {
@@ -105,25 +124,7 @@ try {
       await p.locator('[data-sky=' + sky + ']').click();
       await p.locator('[data-sky=' + sky + '][aria-pressed=true]').waitFor();
       await p.mouse.move(2, 2);
-      for (const [w, h] of [
-        [1920, 1080],
-        [1440, 900],
-        [1280, 720],
-        [1120, 805],
-        [1061, 830],
-        [1024, 1024],
-        [950, 667],
-        [801, 970],
-        [768, 1024],
-        [600, 850],
-        [520, 840],
-        [430, 932],
-        [390, 844],
-        [360, 714],
-        [320, 568],
-        [844, 390],
-        [568, 320],
-      ]) {
+      for (const [w, h] of sizes) {
         await p.setViewportSize({ width: w, height: h });
         await p.evaluate(() => {
           window.scrollTo({ top: 0, behavior: 'instant' });
@@ -134,14 +135,31 @@ try {
       }
     }
   }
+  await p.goto(site + '/resume');
+  await p.evaluate(() => document.fonts.ready);
+  const toggle = p.locator('[data-resume-toggle]');
+  await toggle.waitFor();
+  await p.addStyleTag({ content: 'header * { -webkit-text-fill-color:transparent !important; text-shadow:none!important; text-decoration-color:transparent!important; }' });
+  for (const state of ['painting', 'ascii']) {
+    if (state === 'ascii') await toggle.click();
+    await p.mouse.move(2, 2);
+    for (const [w, h] of sizes) {
+      await p.setViewportSize({ width: w, height: h });
+      await p.evaluate(() => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      });
+      await take('resume', w, h, state);
+    }
+  }
   await writeFile(join(out, 'contrast.json'), JSON.stringify(results));
-  for (const stage of ['home', 'gate'])
-    for (const sky of ['dusk', 'dawn', 'night']) {
+  for (const stage of ['home', 'gate', 'resume'])
+    for (const sky of stage === 'resume' ? ['painting', 'ascii'] : ['dusk', 'dawn', 'night']) {
       const screens = results.filter((a) => a.stage === stage && a.sky === sky);
       const samples = screens.flatMap((screen) =>
         screen.samples.map((sample) => ({ ...sample, w: screen.w, h: screen.h }))
       );
-      assert.ok(screens.length === 17 && samples.length > 80, 'Missing screens or samples');
+      assert.ok(screens.length === sizes.length && samples.length > 80, 'Missing screens or samples');
       const failures = samples.filter((s) => s.worst < s.target);
       console.log(stage, sky, samples.length, 'text rectangles,', failures.length, 'below target');
       assert.deepEqual(failures.slice(0, 4), []);

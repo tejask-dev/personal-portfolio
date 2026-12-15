@@ -1,10 +1,11 @@
-/** Author the seven 1200×630 sharing images and touch icon with the portfolio's
+/** Author the 1200×630 sharing images and touch icon with the portfolio's
  * own lettering, shoreline and stamp plates. Requires the local Chrome preview toolchain. */
 import assert from 'node:assert/strict';
 import { readFile, mkdir, copyFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { socialCards } from '../client/src/lib/socialMetadata.ts';
 import { caseStudyContent } from '../client/src/data/caseStudyContent.ts';
+import { stampFor } from '../client/src/vn/life/stamps.ts';
 import { signet, postmark } from '../client/src/vn/shore-art.ts';
 
 const escape = value => value.replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
@@ -18,9 +19,10 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   for (const [slug, card] of Object.entries(socialCards)) {
-    const home = slug === 'home';
+    const home = slug === 'home', journal = slug === 'life';
+    if (process.argv.includes('--life') && !journal) continue;
     const index = caseStudyContent.findIndex(s => s.slug === slug);
-    const plate = home ? null : await data(`portfolio/stamp-${caseStudyContent[index].imageAsset}-plate.avif`, 'image/avif');
+    const plate = home || journal ? null : await data(`portfolio/stamp-${caseStudyContent[index].imageAsset}-plate.avif`, 'image/avif');
     const title = home ? 'Tejass <em>Kaushik.</em>' : escape(card.title).replace(/\n/g, '<br>');
     await page.setContent(`<!doctype html><html lang="en"><meta charset="utf-8"><style>
       @font-face {font-family:Text; src:url("${sans}")}
@@ -50,13 +52,17 @@ try {
         linear-gradient(black 0 0) center / 91% 91% no-repeat}
       .paper img {width:100%;display:block}
       .postmark {position:absolute;top:80%;right:58%;width:78%;color:#ffe3b2;opacity:.82;transform:rotate(-10deg);font-family:Menlo,monospace;filter:drop-shadow(0 1px 3px #03142a)}
+      .stamps span { width:82%; position:absolute; inset:0 10% auto auto; transform:rotate(-12deg) translate(-24%, -21%); }
+      .stamps span + span { transform:rotate(16deg) translate(13%, 23%);filter:drop-shadow(0 7px 9px #06152666) }
+      .stamps svg { display:block }
     </style>
     <main class="${home ? 'home' : 'project'}"><img class="scene" src="${shore}" alt="">
-      <header>${signet}${home ? '' : '<span>Tejass Kaushik</span>'}</header>
+      <header>${signet}${home || journal ? '' : '<span>Tejass Kaushik</span>'}</header>
       <section><small>${escape(card.label)}</small><h1>${title}</h1>
         <p>${escape(card.note)}</p><aside>${card.proof.map(escape).join(' &nbsp;·&nbsp; ')}</aside>
       </section>
       ${plate ? `<figure><span class="paper"><img alt="" src="${plate}"></span>${postmark(index)}</figure>` : ''}
+      ${journal ? `<figure class="stamps"><span class="paper">${stampFor('Goa')}</span><span class="paper">${stampFor('New York City')}</span></figure>` : ''}
       <footer>tejasskaushik.com</footer>
     </main></html>`);
     const fits = await page.evaluate(async () => {
@@ -69,9 +75,11 @@ try {
     assert.ok(fits, `${slug} social artwork overflows`);
     await page.screenshot({ path: asset(`social/${slug}.png`).pathname });
   }
-  await copyFile(asset('social/home.png'), asset('og-image.png'));
-  await page.setViewportSize({width:256, height:256});
-  await page.setContent(`<body style="background:#071523;margin:0"><img width="256" height="256" src="${await data('favicon.svg','image/svg+xml')}">`);
-  await page.screenshot({ path: asset('favicon.png').pathname });
-  console.log('Generated seven 1200 × 630 coastal sharing images and a 256px touch icon.');
+  if (!process.argv.includes('--life')) {
+    await copyFile(asset('social/home.png'), asset('og-image.png'));
+    await page.setViewportSize({width:256, height:256});
+    await page.setContent(`<body style="background:#071523;margin:0"><img width="256" height="256" src="${await data('favicon.svg','image/svg+xml')}">`);
+    await page.screenshot({ path: asset('favicon.png').pathname });
+  }
+  console.log('Generated coastal sharing artwork.');
 } finally { await browser.close(); }

@@ -9,7 +9,8 @@ const intensity = (r: number, g: number, b: number) => (r * 0.25 + g * 0.62 + b 
 type Point = { x: number; y: number };
 type Drop = Point & { strength: number; born: number; dx: number; dy: number };
 
-function makeField(canvas: HTMLCanvasElement, getImage: () => HTMLImageElement, wide = false) {
+export function makeField(canvas: HTMLCanvasElement, getImage: () => HTMLImageElement, wide = false, fine = false) {
+  const alphabet = fine ? ' .:;-~=+!*iltx%&@#' : glyphs;
   let ctx: CanvasRenderingContext2D | null;
   try {
     ctx = canvas.getContext('2d');
@@ -38,7 +39,7 @@ function makeField(canvas: HTMLCanvasElement, getImage: () => HTMLImageElement, 
     if (pixels && original === image && canvas.clientWidth === width && canvas.clientHeight === height) return true;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    const unit = wide ? (width < 720 ? 4.75 : 6.2) : width > 160 ? 4.4 : 3.4;
+    const unit = fine ? (width < 720 ? 4.3 : 5.25) : wide ? (width < 720 ? 4.75 : 6.2) : width > 160 ? 4.4 : 3.4;
     pitch = Math.max(unit, Math.sqrt((width * height) / 45000));
     step = pitch * 1.49;
     cols = Math.ceil(width / pitch);
@@ -86,7 +87,7 @@ function makeField(canvas: HTMLCanvasElement, getImage: () => HTMLImageElement, 
       b = color[i * 4 + 2];
     const luminance = intensity(r, g, b);
     const glyph =
-      glyphs[Math.min(glyphs.length - 1, Math.floor((luminance ** 0.73 + lift * 0.16) * glyphs.length))];
+      alphabet[Math.min(alphabet.length - 1, Math.floor((luminance ** 0.73 + lift * 0.16) * alphabet.length))];
     const boost = 1.13 + lift * 0.26;
     const glint = 9 + lift * 30;
     ctx!.fillStyle = `rgb(${Math.floor(r * boost + glint)} ${Math.floor(g * boost + glint)} ${Math.floor(b * boost + glint)})`;
@@ -209,7 +210,7 @@ function makeField(canvas: HTMLCanvasElement, getImage: () => HTMLImageElement, 
     stop();
     canvas.width = canvas.height = 1;
   }
-  return { splash, stop, reset, drawProof };
+  return { splash, stop, reset, drawProof, ready: setup };
 }
 
 export function initLetterArt(still: () => boolean, paused: () => boolean) {

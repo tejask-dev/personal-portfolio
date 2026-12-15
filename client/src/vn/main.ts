@@ -1,8 +1,3 @@
-import './site.css';
-import './shore.css';
-import './reading.css';
-import './github.css';
-import './entry.css';
 import { initEntry } from './entry';
 import { initMotion } from './motion';
 import { initDemos } from './demos';
@@ -25,6 +20,13 @@ if (!legacyArchive()) {
   const variant = new URLSearchParams(location.search).get('motion');
   if (variant && ['static', 'quiet', 'expressive'].includes(variant)) document.body.dataset.motionVariant = variant;
   const sound = initSound();
+  const journal = document.querySelector<HTMLElement>('.life');
+  if (journal) {
+    void import('./life/init').then(({ openJournal }) => openJournal(journal, sound)).catch(() => {
+      // Travel, lifts, links and all chapters are already in the document.
+      journal.removeAttribute('data-scene');
+    });
+  }
   initEntry(sound);
   initWorkReveal();
   initAtmosphere();

@@ -44,14 +44,32 @@
         .toolbar .download:hover { background: var(--cream); }
 
         main > header {
+          position: relative; isolation: isolate; background: var(--navy);
           padding: 52px var(--edge) 60px; color: var(--cream);
+        }
+        .coast, .coast::after, .coast canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .coast { z-index: -1; overflow: hidden; pointer-events: none; container-type: size; }
+        .coast canvas { mask: linear-gradient(108deg, black 35%, transparent 61%) 0% 0 / 330% 100%; }
+        .coast img {
+          width: max(100%, 177.69cqh); height: auto; position: absolute;
+          top: 46%; left: 80%; transform: translate(-80%, -46%);
+        }
+        .coast::after {
+          content: "";
           background:
             linear-gradient(var(--navy), #07152300 28%),
             linear-gradient(90deg, var(--navy) 30%, #071523b8 50%, #07152300 72%),
-            linear-gradient(#07152300 70%, #071523cc),
-            url("/portfolio/shore-dusk.avif") 80% 46% / cover no-repeat,
-            var(--navy);
+            linear-gradient(#07152300 70%, #071523cc);
         }
+        [data-resume-toggle] {
+          position: absolute; right: max(var(--gutter), 4%); bottom: 14px; min-height: 44px; padding: 0 16px;
+          border-radius: 24px; background: #071523db; color: var(--cream); border: 1px solid #fff8ec54;
+          font: 500 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .045em; cursor: pointer;
+        }
+        [data-resume-toggle] span { font-size: 17px; color: var(--amber); vertical-align: -1px; }
+        [data-resume-toggle]:hover { background: var(--navy); border-color: var(--cream); }
+        [data-resume-toggle][aria-pressed=true] { background: #071523ed; color: var(--amber); border-color: var(--amber); }
+        [data-resume-toggle][aria-pressed=true] span { color: inherit; }
         h1 { margin: 0 0 16px; font: italic 400 clamp(56px, 7.4vw, 84px)/.95 var(--serif); letter-spacing: -.012em; }
         .location { margin: 0 0 14px; color: var(--mist); font-size: 15px; }
         .contact { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
@@ -94,14 +112,14 @@
           .monogram { font-size: 27px; }
           .home-label { padding-left: 10px; }
           .toolbar .download { padding: 0 13px; }
-          main > header {
-            padding-top: 190px; padding-bottom: 36px;
+          main > header { padding-top: 190px; padding-bottom: 36px; }
+          .coast img { width: max(100%, 587px); top: -34px; transform: translateX(-80%); }
+          .coast::after {
             background:
               linear-gradient(var(--navy), #07152300 18%),
-              linear-gradient(#07152300 27%, #071523e6 43%, var(--navy) 55%),
-              url("/portfolio/shore-dusk.avif") 80% 0 / max(100%, 587px) auto no-repeat,
-              var(--navy);
+              linear-gradient(#07152300 27%, #071523e6 43%, var(--navy) 55%);
           }
+          [data-resume-toggle] { bottom: auto; top: 8px; right: var(--edge); }
           h1 { margin-bottom: 10px; font-size: clamp(44px, 13.5vw, 56px); }
           .location { margin-bottom: 6px; }
           .contact { display: block; font-size: 15px; }
@@ -111,9 +129,9 @@
         }
         @media (prefers-contrast: more) {
           :root { --muted: #2a3946; --rule: #07152580; }
-          main > header { background: var(--navy); }
+          .coast, [data-resume-toggle] { display: none; }
         }
-        @media (forced-colors: active) { section + section { border-top: 1px solid CanvasText; } }
+        @media (forced-colors: active) { .coast, [data-resume-toggle] { display: none; } section + section { border-top: 1px solid CanvasText; } }
         @media (prefers-reduced-motion: reduce) { .toolbar .download { transition: none; } }
       }
 
@@ -156,7 +174,7 @@
         .skills dd { margin: 0; }
 
         body { font-size: 10pt; line-height: 1.2; }
-        .toolbar, .skip-link { display: none; }
+        .toolbar, .skip-link, .coast, [data-resume-toggle] { display: none; }
         main { max-width: none; padding: 0; }
         h1 { font-size: 28pt; margin-bottom: 7px; }
         .contact { display: flex; font-size: 10pt; }
@@ -176,9 +194,16 @@
         ul { margin-top: 4px; }
         li + li, .skills div { margin-top: 2px; }
       }
-</style></head><body>
+</style><script type="module" src="/src/vn/resume-art.ts"></script></head><body>
 <a class="skip-link" href="#resume">Skip to resume</a><nav class="toolbar" aria-label="Resume actions"><a class="home" href="/"><span class="monogram" aria-hidden="true">tk<span>.</span></span><span class="home-label">Back to portfolio</span></a><a class="download" href="/Tejass-Kaushik-Resume.pdf" download>Download PDF</a></nav>
-<main id="resume" tabindex="-1"><header><h1>Tejass Kaushik</h1><p class="location">Ontario, Canada</p><ul class="contact" aria-label="Email and website"><li><a href="mailto:tejas.kaushik@outlook.com">tejas.kaushik@outlook.com</a></li><li><a href="https://tejasskaushik.com/" target="_blank" rel="noreferrer">tejasskaushik.com</a></li></ul><ul class="contact" aria-label="GitHub and LinkedIn"><li><a href="https://github.com/tejask-dev" target="_blank" rel="noreferrer">github.com/tejask-dev</a></li><li><a href="https://www.linkedin.com/in/tejasskaushik/" target="_blank" rel="noreferrer">linkedin.com/in/tejasskaushik</a></li></ul></header>
+<main id="resume" tabindex="-1"><header>
+<div class="coast" aria-hidden="true">
+  <img src="/portfolio/shore-dusk.avif" alt="" width="1672" height="941" fetchpriority="high">
+  <canvas data-resume-art></canvas>
+</div>
+<h1>Tejass Kaushik</h1><p class="location">Ontario, Canada</p><ul class="contact" aria-label="Email and website"><li><a href="mailto:tejas.kaushik@outlook.com">tejas.kaushik@outlook.com</a></li><li><a href="https://tejasskaushik.com/" target="_blank" rel="noreferrer">tejasskaushik.com</a></li></ul><ul class="contact" aria-label="GitHub and LinkedIn"><li><a href="https://github.com/tejask-dev" target="_blank" rel="noreferrer">github.com/tejask-dev</a></li><li><a href="https://www.linkedin.com/in/tejasskaushik/" target="_blank" rel="noreferrer">linkedin.com/in/tejasskaushik</a></li></ul>
+<button data-resume-toggle type="button" aria-label="ASCII art" aria-pressed="false" title="Draw the lighthouse with characters" hidden><span aria-hidden="true">✳</span> ASCII</button>
+</header>
 <section aria-labelledby="education-heading"><h2 id="education-heading">Education</h2><article><div class="entry-heading"><h3>Western University</h3><p class="dates">Student</p></div><p class="organization">Computer Science; Ivey Advanced Entry Opportunity (AEO)</p></article></section>
 <section aria-labelledby="experience-heading"><h2 id="experience-heading">Experience</h2><article><div class="entry-heading"><h3><a href="https://www.anticipationlabs.com/" target="_blank" rel="noreferrer">Anticipation Labs</a></h3><p class="dates">Aug. 2026 to present</p></div><p class="organization">COO (current); previously Founding Software Engineer</p><ul><li>Develop software for hardware–software integration, lead discovery and test Elda, a screenless bracelet in development for older adults.</li><li>Visited care homes and spoke with older adults and caregivers to guide product decisions.</li><li>For Anticipy, directed AI-assisted connected-app repairs and private AI workflows; tested phone and wearable prototypes.</li><li>Scoped and tested a consent-page redirect repair for Anticipy, restoring the browser journey to provider sign-in.</li></ul></article><article><div class="entry-heading"><h3><a href="https://stellarlearning.app/" target="_blank" rel="noreferrer">Stellar Learning</a></h3><p class="dates">Aug. 2025 to Jul. 2026</p></div><p class="organization">Chief Technology Officer</p><ul><li>Led technology work at a free exam-prep platform with 40,000+ learners, 80+ courses and 130+ volunteers.</li><li>Changed IB question generation after AP prompts produced off-syllabus questions; shipped IB practice features with the team.</li><li>Improved the AP question and lesson generation pipelines.</li></ul></article><article><div class="entry-heading"><h3><a href="https://github.com/tejask-dev/Docubridge-Intership" target="_blank" rel="noreferrer">DocuBridge</a></h3><p class="dates">Jul. 2025 to Aug. 2025</p></div><p class="organization">Software Engineering Intern</p><ul><li>Built a Python/Flask and React prototype for Excel and CSV exploration, with charts, summaries and natural-language questions.</li><li>Connected worksheet selection to Pandas analysis and Plotly charts.</li></ul></article></section>
 <section aria-labelledby="research-heading"><h2 id="research-heading">Research</h2><article><div class="entry-heading"><h3><a href="https://yourekacanada.org/youreka-journal-2025" target="_blank" rel="noreferrer">Youreka Canada</a></h3><p class="dates">2025</p></div><p class="organization">Co-author and student researcher</p><ul><li>Co-authored a 34-country study of adolescent fertility and pediatric HIV treatment coverage, leading writing and analysis and creating graphs in R.</li><li>Published as the national first-place team study in the 2025 Youreka Canada Journal.</li></ul></article></section>

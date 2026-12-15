@@ -30,14 +30,14 @@ test("home metadata and structured identity match the current role without an in
   assert.match(html, /type="image\/svg\+xml" href="%BASE_URL%favicon\.svg"/);
 });
 
-test("all seven social images have the expected dimensions and alternate text describes their content", () => {
-  assert.equal(Object.keys(socialCards).length, 7);
+test("all eight social images have the expected dimensions and alternate text describes their content", () => {
+  assert.equal(Object.keys(socialCards).length, 8);
   for (const [slug, card] of Object.entries(socialCards)) {
     const png = readFileSync(new URL(`../client/public/social/${slug}.png`, import.meta.url));
     assert.equal(png.toString("hex", 0, 8), "89504e470d0a1a0a");
     assert.equal(png.readUInt32BE(16), 1200);
     assert.equal(png.readUInt32BE(20), 630);
-    const metadata = socialMetadata(slug === "home" ? "/" : `/case-studies/${slug}`);
+    const metadata = socialMetadata(slug === "home" ? "/" : slug === "life" ? "/life" : `/case-studies/${slug}`);
     for (const text of [card.label, card.title.replace(/\n/g, " "), card.note, ...card.proof]) assert.ok(metadata.alt.includes(text));
     assert.equal(metadata.image, `${SITE_URL}/social/${slug}.png`);
     assert.doesNotMatch(metadata.description, /Founding Software Engineer|Interim|Deputy|graduate|Open Water/);

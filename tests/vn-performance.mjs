@@ -16,7 +16,7 @@ const out = process.env.QA_OUTPUT || 'design/v-next/qa';
 const runs = Number(process.env.QA_RUNS || 5);
 assert.ok(Number.isInteger(runs) && runs >= 1 && runs <= 10);
 await mkdir(out, { recursive: true });
-const routes = ['/', '/case-studies/elda', '/case-studies/anticipy', '/case-studies/stellar-learning', '/case-studies/global-health-research', '/case-studies/docubridge', '/case-studies/soma-ai', '/open-water', '/resume'];
+const routes = ['/', '/case-studies/elda', '/case-studies/anticipy', '/case-studies/stellar-learning', '/case-studies/global-health-research', '/case-studies/docubridge', '/case-studies/soma-ai', '/open-water', '/life', '/resume'];
 // Reading-mode budgets remain unchanged; the optional desktop film is measured separately.
 const budgets = { js: 30000, css: 20000, fonts: 70000, images: 60000, html: 12000, total: 200000 };
 const limits = { lcpMs: 2000, cls: 0.02, blockingMs: 100 };
