@@ -1,10 +1,11 @@
 import { createEntryAudio } from './entry-chime';
+import type { initSound } from './sound';
 import { signet } from './shore-art';
 import { revealIntroduction } from './entry-reveal';
 
 const seenKey = 'vn:coastal-entry-seen';
 
-export function initEntry() {
+export function initEntry(sound?: ReturnType<typeof initSound>) {
   const home = document.querySelector('.home-page');
   if (!home || typeof HTMLDialogElement === 'undefined') return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -37,6 +38,7 @@ export function initEntry() {
     gate.className = 'entry-gate';
     gate.setAttribute('aria-label', 'Portfolio introduction');
     gate.tabIndex = -1;
+    const hint = sound ? 'Turn on sound and use headphones for best experience.' : 'Sound is unavailable in this browser.';
     gate.innerHTML = `<div class="entry-surround vn-shell">
       <span class="entry-signature" aria-hidden="true">${signet} <span>Tejass Kaushik</span></span>
       <button class="entry-skip" type="button" aria-label="Skip intro">Skip intro</button>
@@ -50,7 +52,7 @@ export function initEntry() {
             <h2 id="entry-title">tejass@water <span>~ zsh</span></h2>
           </div>
           <div class="terminal-session">
-            <p class="terminal-comment"># best with sound on</p>
+            <p class="terminal-comment"># ${hint}</p>
             <p class="terminal-prompt"><span aria-hidden="true">~ $ </span><span class="terminal-command">npm start @Tejass_Kaushik007</span><span class="terminal-caret" aria-hidden="true"></span></p>
             <pre class="terminal-log" aria-hidden="true"></pre>
             <span class="entry-announcement" role="status"></span>
@@ -63,7 +65,7 @@ export function initEntry() {
           </div>
         </div>
       </div>
-      <p class="entry-footnote"><label><input type="checkbox" data-entry-sound> Play sound</label></p>
+      <p class="entry-footnote"><label><input type="checkbox" data-entry-sound aria-label="Play sound" ${sound ? (sound.preferred ? 'checked' : '') : 'disabled'}><span class="sound-state"></span><span class="sound-tip">${hint}</span></label></p>
     </div>`;
     const ship = [
       '        |~-',
@@ -81,6 +83,11 @@ export function initEntry() {
     if (scenery) gate.prepend(scenery);
     document.body.append(gate);
     const dialog = gate;
+    const switcher = dialog.querySelector<HTMLInputElement>('[data-entry-sound]')!;
+    const updateSwitch = () => {
+      dialog.querySelector('.sound-state')!.textContent = !sound ? 'Sound unavailable' : switcher.checked ? 'Sound on' : 'Sound off';
+    };
+    updateSwitch();
     document.body.dataset.entryState = 'ready';
     document.documentElement.classList.add('entry-open');
     document.dispatchEvent(new Event('portfolio:entry'));
@@ -90,14 +97,19 @@ export function initEntry() {
     let commandFrame = 0;
     let stopTyping: (() => void) | undefined;
     const events = new AbortController();
-    if (!reduced.matches && document.body.dataset.motionVariant !== 'static') {
+    let glass: AbortController | undefined;
+    const drawGlass = () => {
+      if (glass || document.hidden || reduced.matches || document.body.dataset.motionVariant === 'static') return;
+      glass = new AbortController();
+      const { signal } = glass;
       void import('./entry-liquid').then(({ mountEntryLiquid }) => {
-        if (!events.signal.aborted) return mountEntryLiquid(dialog.querySelector<HTMLElement>('.entry-liquid')!, events.signal);
+        if (!signal.aborted) return mountEntryLiquid(dialog.querySelector<HTMLElement>('.entry-liquid')!, signal);
       }).catch(() => { /* The CSS still surface keeps every control usable. */ });
-    }
+    };
+    drawGlass();
     const command = dialog.querySelector<HTMLElement>('.terminal-command')!;
     const commandText = command.textContent!;
-    if (!reduced.matches && document.body.dataset.motionVariant !== 'static') {
+    if (!document.hidden && !reduced.matches && document.body.dataset.motionVariant !== 'static') {
       command.textContent = '';
       let index = 0;
       let next = performance.now() + 1000;
@@ -112,6 +124,7 @@ export function initEntry() {
       cancelAnimationFrame(bootFrame);
       cancelAnimationFrame(commandFrame);
       events.abort();
+      glass?.abort();
       reframe?.cancel();
       const tools = scenery?.querySelector<HTMLElement>('.scene-tools');
       if (tools) tools.inert = false;
@@ -124,6 +137,8 @@ export function initEntry() {
       else previousFocus?.focus({ preventScroll: true });
       if (!typing) stopTyping?.();
       audio?.stop();
+      audio = undefined;
+      if (leaving && switcher.checked) sound?.arrive();
     };
     const leave = (animate: boolean) => {
       if (leaving) { audio?.stop(); done(false); return; }
@@ -131,12 +146,10 @@ export function initEntry() {
       cancelAnimationFrame(commandFrame);
       command.textContent = commandText;
       try { sessionStorage.setItem(seenKey, '1'); } catch { /* A blocked session store never blocks entry. */ }
-      const sound = dialog.querySelector<HTMLInputElement>('[data-entry-sound]')!;
-      if (animate && sound.checked) {
-        audio = createEntryAudio();
+      const output = switcher.checked ? sound?.start() : undefined;
+      if (animate && output && !reduced.matches && document.body.dataset.motionVariant !== 'static') {
+        audio = createEntryAudio(output);
         audio.launch();
-        const toggle = document.querySelector<HTMLButtonElement>('[data-sound-toggle]');
-        if (toggle?.getAttribute('aria-pressed') !== 'true') toggle?.click();
       }
       if (animate && !automatic) window.scrollTo({ top: 0, behavior: 'instant' });
       if (!animate || reduced.matches || document.body.dataset.motionVariant === 'static') { done(false); return; }
@@ -178,30 +191,35 @@ export function initEntry() {
       if (event.key === 'Tab') dialog.classList.add('using-keys');
       if (event.key === 'Enter' && !(event.target as Element).closest('.entry-skip, .scene-tools')) { event.preventDefault(); if (!event.repeat && !leaving) leave(true); }
     });
-    dialog.querySelector<HTMLInputElement>('[data-entry-sound]')!.addEventListener('change', event => {
-      if (!(event.target as HTMLInputElement).checked) {
-        audio?.stop();
-        const toggle = document.querySelector<HTMLButtonElement>('[data-sound-toggle]');
-        if (toggle?.getAttribute('aria-pressed') === 'true') toggle.click();
-      }
+    switcher.addEventListener('change', () => {
+      if (!switcher.checked) audio?.stop();
+      sound?.prefer(switcher.checked);
+      if (leaving && switcher.checked) sound?.start();
+      updateSwitch();
     });
-    dialog.querySelector('.entry-skip')!.addEventListener('click', () => leave(false));
-    dialog.addEventListener('cancel', event => { event.preventDefault(); leave(false); });
-    dialog.addEventListener('wheel', () => leave(false), { once: true, passive: true, signal: events.signal });
-    let start: Touch | undefined;
-    const passive = { passive: true, signal: events.signal };
-    dialog.addEventListener('touchstart', event => {
-      start = event.touches.length === 1 ? event.touches[0] : undefined;
-    }, passive);
-    dialog.addEventListener('touchmove', event => {
-      if (!start || event.touches.length !== 1 || dialog.scrollHeight > dialog.clientHeight + 2) return;
-      const { clientX, clientY } = event.touches[0];
-      const dy = start.clientY - clientY;
-      if (dy > 48 && dy > Math.abs(start.clientX - clientX) * 1.5) leave(false);
-    }, passive);
-    reduced.addEventListener('change', () => leave(false), { signal: events.signal });
-    window.addEventListener('pagehide', () => { audio?.stop(); done(false); }, { once: true, signal: events.signal });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) { audio?.stop(); leave(false); } }, { signal: events.signal });
+    const skip = dialog.querySelector<HTMLButtonElement>('.entry-skip')!;
+    skip.addEventListener('click', () => leave(false));
+    // Give keyboard users a direct route to Skip. Only activation of Skip
+    // or Run can dismiss this opening. Scrolling never chooses a path.
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      dialog.classList.add('using-keys');
+      skip.focus({ preventScroll: true });
+    });
+    const syncAnimation = () => {
+      if (!reduced.matches && !document.hidden) {
+        if (!leaving) drawGlass();
+        return;
+      }
+      if (leaving) { done(false); return; }
+      cancelAnimationFrame(commandFrame);
+      command.textContent = commandText;
+      glass?.abort();
+      glass = undefined;
+    };
+    reduced.addEventListener('change', syncAnimation, { signal: events.signal });
+    window.addEventListener('pagehide', () => done(false), { once: true, signal: events.signal });
+    document.addEventListener('visibilitychange', syncAnimation, { signal: events.signal });
     dialog.showModal();
   };
   if (replay) { replay.hidden = false; replay.addEventListener('click', () => show()); }

@@ -24,10 +24,10 @@ const legacyArchive = () => {
 if (!legacyArchive()) {
   const variant = new URLSearchParams(location.search).get('motion');
   if (variant && ['static', 'quiet', 'expressive'].includes(variant)) document.body.dataset.motionVariant = variant;
-  initEntry();
+  const sound = initSound();
+  initEntry(sound);
   initWorkReveal();
   initAtmosphere();
-  initSound();
   initMotion();
   initDemos();
   initReading();

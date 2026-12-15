@@ -137,7 +137,8 @@ try {
     assert.equal(await page.locator('.entry-enter').evaluate(el => el === document.activeElement), true, 'Enter receives dialog focus');
     assert.deepEqual(requests, [], 'Scenic film is deferred while entry is open');
     assert.equal((await audio(page)).contexts, 0, 'Fresh entry does not start audio');
-    assert.equal(await page.locator('[data-entry-sound]').isChecked(), false);
+    assert.equal(await page.locator('[data-entry-sound]').isChecked(), true);
+    assert.match(await page.locator('.entry-gate').innerText(), /Turn on sound and use headphones for best experience\./);
     const commandSamples = await observeCommand(page);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && document.querySelector('.entry-gate').scrollWidth <= innerWidth + 1), `${width}: no opening overflow`);
     assert.ok(await page.locator('.entry-glass').evaluate(el => {
@@ -164,10 +165,19 @@ try {
       assert.equal(await page.locator('.entry-gate').evaluate(el => el.contains(document.activeElement) || document.activeElement === document.body), true, 'Tab does not reach inert background controls');
     }
     assert.equal(await page.locator('.entry-gate').evaluate(el => el.contains(document.activeElement)), true, 'Tab returns to a dialog control after the browser focus boundary');
+    await page.mouse.wheel(0, 800);
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('PageDown');
+    await page.waitForTimeout(220);
+    await gateReady(page);
+    assert.equal(await page.evaluate(() => scrollY + document.querySelector('.entry-gate').scrollTop), 0);
     await page.keyboard.press('Escape');
+    await gateReady(page);
+    assert.ok(await page.locator('.entry-skip').evaluate(el => document.activeElement === el));
+    assert.equal((await audio(page)).contexts, 0, 'Escape focuses Skip without opening audio');
+    await page.keyboard.press('Enter');
     await noGate(page);
     assert.equal(await page.evaluate(() => sessionStorage.getItem('vn:coastal-entry-seen')), '1');
-    assert.equal((await audio(page)).contexts, 0, 'Escape remains silent');
     await page.reload();
     await noGate(page);
     assert.deepEqual(errors, []);
@@ -219,10 +229,19 @@ try {
     Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
     document.dispatchEvent(new Event('visibilitychange'));
   });
-  await noGate(hidden.page);
+  await gateReady(hidden.page);
   assert.equal(await hidden.page.locator('.entry-liquid canvas').count(), 0);
   await assertAnimationIdle(hidden.page, 'Hidden opening');
-  results.push({ check: 'Synthetic hidden opening cleanup', passed: true });
+  await hidden.page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await gateReady(hidden.page);
+  await hidden.page.locator('.entry-liquid[data-state="running"] canvas').waitFor({timeout: 10000});
+  await hidden.page.locator('.entry-skip').click();
+  await noGate(hidden.page);
+  results.push({ check: 'Hidden opening releases the shader and stays open on return', passed: true });
   await hidden.context.close();
 
   for (const failure of ['blocked WebGL', 'failed mask']) {
@@ -267,6 +286,7 @@ try {
   const entered = await fresh();
   await entered.page.goto(base);
   await gateReady(entered.page);
+  await entered.page.locator('[data-entry-sound]').uncheck();
   await entered.page.evaluate(() => {
     window.__originalIntro = document.querySelector('.intro-copy');
     window.__originalIntroHtml = window.__originalIntro.innerHTML;
@@ -348,7 +368,7 @@ try {
   assert.ok(entered.requests.length > 0, 'Desktop film starts when its contact section comes into view');
   await entered.page.reload();
   await noGate(entered.page);
-  results.push({ check: 'Enter transition and typing', transitionMs, typingMs, revealDelay, typingSamples: [firstTyping, laterTyping], passed: 'Original text hidden from leaving start; prepared clones wait through the reveal delay; original DOM preserved; glyph reveal progresses without paragraph or link reflow; decorative clone completes; film starts after entry; no sound by default' });
+  results.push({ check: 'Enter transition and typing', transitionMs, typingMs, revealDelay, typingSamples: [firstTyping, laterTyping], passed: 'Original text hidden from leaving start; prepared clones wait through the reveal delay; original DOM preserved; glyph reveal progresses without paragraph or link reflow; decorative clone completes; film starts after entry; mute remains silent' });
   await entered.context.close();
 
   for (const width of [390, 320]) {
@@ -368,21 +388,21 @@ try {
     await mobile.context.close();
   }
 
-  for (const action of ['Skip intro', 'checked Skip intro', 'checked Enter', 'keyboard Enter', 'checkbox Enter', 'typing interruption', 'pointer interruption', 'replay']) {
+  for (const action of ['Skip intro', 'muted Skip intro', 'checked Enter', 'keyboard Enter', 'checkbox Enter', 'typing interruption', 'pointer interruption', 'replay']) {
     const { context, page, requests } = await fresh();
     await page.goto(base);
     await gateReady(page);
-    if (action.startsWith('checked')) await page.locator('[data-entry-sound]').check();
+    if (action.startsWith('muted')) await page.locator('[data-entry-sound]').uncheck();
     if (action.includes('Skip') || action === 'replay') {
       await page.locator('.entry-skip').click();
       await noGate(page);
       assert.equal(await page.locator('.intro-typing').count(), 0, 'Skip omits typing');
-      assert.equal((await audio(page)).contexts, 0, 'Skip never starts chime, even when checked');
+      assert.equal((await audio(page)).contexts, action.startsWith('muted') ? 0 : 1, 'Skip respects sound without running the terminal');
       if (action === 'replay') {
         await page.getByRole('button', { name: 'Replay opening', exact: true }).click();
         await gateReady(page);
         assert.ok(await page.locator('.coast-film').evaluateAll(videos => videos.every(video => video.paused)), 'Replay pauses background film');
-        await page.keyboard.press('Escape');
+        await page.locator('.entry-skip').click();
         await noGate(page);
         assert.equal(await page.locator('[data-replay-entry]').evaluate(el => document.activeElement === el), true, 'Replay restores focus');
       }
@@ -428,7 +448,7 @@ try {
       assert.equal(await page.locator('.entry-glass').evaluate(el => getComputedStyle(el).transform), transform, mode + ': explicit replay has no pointer tilt');
       assert.equal(await page.locator('.entry-liquid canvas').count(), 0, mode + ': no active WebGL liquid surface');
       await assertAnimationIdle(page, mode + ' replay');
-      await page.keyboard.press('Escape');
+      await page.locator('.entry-skip').click();
       await noGate(page);
     }
     results.push({ check: mode + ' bypass', passed: true });

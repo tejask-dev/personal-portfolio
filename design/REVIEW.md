@@ -368,3 +368,21 @@ its local overrides, the fallback calendar and the asset pipeline.
 The local review used browser emulation and automated audio measurements.
 Physical phones, listening tests, sustained thermal performance and visitor
 comprehension remain unmeasured.
+
+### Follow-up · deliberate entry, headphones and a clearer wake
+
+The 18% pass was too quiet for Tejass. The settled wave peaks at 36%, with a
+brighter, slightly wider pointer trail. Reviewed desktop and phone frames
+still show the lighthouse through the marks. The headphone suggestion fits
+inside the glass or alongside the sound switch on a short landscape phone.
+The switch stays reachable while the command runs.
+
+The entry, clock and shore suites now verify that wheel, swipe and scrolling
+keys leave the terminal in place. The keyboard shortcut focuses Skip. Touch
+scrolling resumes after activation. The contrast check sampled 2,778 text
+rectangles with no sampled failures. The new shore sound test observed a
+single output across the terminal and reading page, two surf layers, panned
+notes with ASCII off, a working mute and silent replay after opting out.
+The entry and interface sound suites also passed. The résumé now declares
+the same navigation transition preference as the site, fixing a Chrome error
+found while checking the production route.

@@ -2,12 +2,14 @@ type EntryAudio = { tick(): void; launch(): void; resolve(): void; transition():
 const silent: EntryAudio = { tick() {}, launch() {}, resolve() {}, transition() {}, stop() {} };
 let active: EntryAudio | null = null;
 
-export function createEntryAudio(): EntryAudio {
+// Run and the reading page share one gesture and device output. Standalone
+// callers retain ownership of their own short-lived context.
+export function createEntryAudio(shared?: { context: AudioContext; ready: Promise<void> }): EntryAudio {
   if (active) return active;
   const Audio = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Audio || document.visibilityState !== 'visible') return silent;
   let context: AudioContext;
-  try { context = new Audio(); } catch { return silent; }
+  try { context = shared?.context ?? new Audio(); } catch { return silent; }
   const listeners = new AbortController();
   const voices = new Map<AudioScheduledSourceNode, AudioNode[]>();
   let master: GainNode | null = null;
@@ -24,7 +26,7 @@ export function createEntryAudio(): EntryAudio {
     clearTimeout(resumeTimer);
     clearTimeout(lifetime);
     listeners.abort();
-    context.onstatechange = null;
+    if (!shared) context.onstatechange = null;
     for (const [source, nodes] of voices) {
       source.onended = null;
       try { source.stop(); } catch { /* An ended source is already silent. */ }
@@ -33,6 +35,10 @@ export function createEntryAudio(): EntryAudio {
     }
     voices.clear();
     master?.disconnect();
+    if (shared) {
+      if (active === api) active = null;
+      return;
+    }
     const release = () => { if (context.state === 'closed' && active === api) active = null; };
     try { void context.close().then(release, release); } catch { release(); }
   }
@@ -138,12 +144,12 @@ export function createEntryAudio(): EntryAudio {
   // The caller normally stops at the end of typing; this bounds a lost completion callback.
   lifetime = setTimeout(stop, 12_000);
   try {
-    void context.resume().then(() => {
+    void (shared?.ready ?? context.resume()).then(() => {
       if (stopped) return;
       if (context.state !== 'running' || document.visibilityState !== 'visible') return stop();
       ready = true;
       clearTimeout(resumeTimer);
-      context.onstatechange = () => { if (context.state !== 'running') stop(); };
+      if (!shared) context.onstatechange = () => { if (context.state !== 'running') stop(); };
       if (queuedLaunch) { queuedLaunch = false; runLaunch(); }
     }, stop);
   } catch { stop(); }

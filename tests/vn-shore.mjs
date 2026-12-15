@@ -112,7 +112,8 @@ try {
     await p.waitForTimeout(130);
     const a = await field.evaluate(sample);
     assert.ok(a.ink > 500 && a.density < 0.2, 'Hover leaves a bounded wake in an otherwise clear image');
-    assert.ok(a.density < 0.032 && a.meanAlpha < 0.22, 'The lens leaves the underlying artwork visible');
+    assert.ok(a.density > 0.018 && a.density < 0.04 && a.meanAlpha > 0.085 && a.meanAlpha < 0.24,
+      'A visible, feathered wake leaves the surrounding artwork clear: ' + JSON.stringify(a));
     await capture(p, 'cursor');
     await p.waitForTimeout(220);
     const b = await field.evaluate(sample);
@@ -151,15 +152,10 @@ try {
         .getAnimations()
         .some((a) => a.effect.getKeyframes().some((k) => k.clipPath?.includes('circle')))
     );
-    assert.ok(
-      await p.locator('.letters').evaluate((c) =>
-        c
-          .getAnimations()[0]
-          .effect.getKeyframes()
-          .every((k) => Number(k.opacity) <= 0.2)
-      ),
-      'The opening never blanks the landscape with the ASCII wave'
+    const peak = await p.locator('.letters').evaluate((c) =>
+      Math.max(...c.getAnimations()[0].effect.getKeyframes().map((k) => Number(k.opacity)))
     );
+    assert.ok(peak >= 0.30 && peak <= 0.40, 'The wave is distinct while the underlying artwork stays in view');
     await p.locator('.identity-typing').waitFor();
     await p.locator('.entry-gate').waitFor({ state: 'detached' });
     const layout = await p.evaluate(() =>

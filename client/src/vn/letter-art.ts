@@ -88,7 +88,7 @@ function makeField(canvas: HTMLCanvasElement, getImage: () => HTMLImageElement, 
     const glyph =
       glyphs[Math.min(glyphs.length - 1, Math.floor((luminance ** 0.73 + lift * 0.16) * glyphs.length))];
     const boost = 1.13 + lift * 0.26;
-    const glint = 7 + lift * 18;
+    const glint = 9 + lift * 30;
     ctx!.fillStyle = `rgb(${Math.floor(r * boost + glint)} ${Math.floor(g * boost + glint)} ${Math.floor(b * boost + glint)})`;
     ctx!.fillText(glyph, x, y);
   }
@@ -97,7 +97,7 @@ function makeField(canvas: HTMLCanvasElement, getImage: () => HTMLImageElement, 
     ctx!.fillStyle = '#031120';
     ctx!.fillRect(0, 0, width, height);
     // A trace of the original pigment helps night skies hold their colour.
-    ctx!.globalAlpha = 0.5;
+    ctx!.globalAlpha = 0.43;
     const r = original!.getBoundingClientRect();
     const c = canvas.getBoundingClientRect();
     ctx!.drawImage(original!, r.left - c.left, r.top - c.top, r.width, r.height);
@@ -139,14 +139,14 @@ function makeField(canvas: HTMLCanvasElement, getImage: () => HTMLImageElement, 
       }
       const cover = dot.strength * (1 - age ** 1.7);
       // Let the original colour show through each glyph. No opaque disk.
-      ctx.globalAlpha = cover * (proof ? 0.46 : 0.27);
+      ctx.globalAlpha = cover * (proof ? 0.52 : 0.36);
       ctx.fillRect(dot.x - pitch / 2, dot.y - step / 2, pitch + 0.42, step + 0.42);
     }
     for (const [idx, dot] of moving) {
       const age = clamp((time - dot.born) / (wide ? 830 : 740));
       // A small lens follows the pointer. Let its edges dissolve in place.
       const travel = Math.sin(Math.sqrt(age) * Math.PI) * (1 - age);
-      ctx.globalAlpha = dot.strength * (proof ? 0.68 : 0.54) * (1 - age ** 1.5);
+      ctx.globalAlpha = dot.strength * (proof ? 0.77 : 0.75) * (1 - age ** 1.5);
       const x = dot.x + dot.dx * travel,
         y = dot.y + dot.dy * travel;
       left = Math.min(left, dot.x, x);
@@ -164,7 +164,7 @@ function makeField(canvas: HTMLCanvasElement, getImage: () => HTMLImageElement, 
   };
   const splash = (point: Point, amount = 1) => {
     if (!setup()) return;
-    const radius = (wide ? Math.min(width * 0.14, 94) : Math.min(width * 0.46, 98)) * amount;
+    const radius = (wide ? Math.min(width * 0.17, 109) : Math.min(width * 0.52, 108)) * amount;
     const now = performance.now();
     if (now - idle < 14) return;
     idle = now;
@@ -184,7 +184,7 @@ function makeField(canvas: HTMLCanvasElement, getImage: () => HTMLImageElement, 
         const strength = edge * edge * (3 - 2 * edge) * (0.74 + noise * 0.26);
         const last = moving.get(idx);
         if (last && now - last.born < 120 && last.strength > strength * 0.8) continue;
-        const force = (strength * ((wide ? 7 : 4) + noise * 8)) / (distance + 10);
+        const force = (strength * ((wide ? 9 : 5) + noise * 10)) / (distance + 10);
         moving.set(idx, {
           x: px,
           y: py,
@@ -252,7 +252,7 @@ export function initLetterArt(still: () => boolean, paused: () => boolean) {
       launch = canvas.animate(
         [
           { clipPath: `circle(0% at ${origin})`, opacity: 0 },
-          { clipPath: `circle(45% at ${origin})`, opacity: 0.18, offset: 0.48 },
+          { clipPath: `circle(45% at ${origin})`, opacity: 0.36, offset: 0.48 },
           { clipPath: `circle(120% at ${origin})`, opacity: 0 },
         ],
         { duration: 2080, easing: 'ease-in-out', fill: 'both' }
@@ -268,6 +268,7 @@ export function initLetterArt(still: () => boolean, paused: () => boolean) {
     } catch {
       window.addEventListener('resize', refresh);
     }
+    let lastRipple = 0;
     const ripple = (event: PointerEvent) => {
       const tap = event.pointerType === 'touch';
       if (document.body.dataset.entryState === 'leaving' || document.hidden || still() || paused()) return;
@@ -276,7 +277,12 @@ export function initLetterArt(still: () => boolean, paused: () => boolean) {
         return;
       const rect = canvas.getBoundingClientRect();
       if (event.clientY < rect.top || event.clientY > rect.bottom) return;
-      sea.splash({ x: event.clientX - rect.left, y: event.clientY - rect.top }, tap ? 1.12 : 1);
+      const x = event.clientX - rect.left;
+      sea.splash({ x, y: event.clientY - rect.top }, tap ? 1.12 : 1);
+      if (!panel.closest('.entry-gate') && (tap || event.timeStamp - lastRipple > 100)) {
+        lastRipple = event.timeStamp;
+        document.dispatchEvent(new CustomEvent('portfolio:ripple', { detail: { x: x / rect.width, tap } }));
+      }
     };
     // A deliberate tap is a one-off effect. Never take over touch scrolling.
     window.addEventListener('pointermove', ripple, { passive: true });

@@ -1,4 +1,6 @@
-@font-face { font-family: "Aspekta VN"; src: url("/fonts/PortfolioSans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+/* Same opt-in as client/index.html: both documents must agree or Chrome aborts the navigation transition. */
+      @media (scripting: enabled) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+      @font-face { font-family: "Aspekta VN"; src: url("/fonts/PortfolioSans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
       @font-face { font-family: "Aspekta VN"; src: url("/fonts/PortfolioSans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
       @font-face { font-family: "Instrument Serif"; src: url("/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 

@@ -1,3 +1,5 @@
+import { shoreSound } from './shore-sound';
+
 type SoundWindow = Window & { webkitAudioContext?: typeof AudioContext };
 
 export function initSound() {
@@ -7,6 +9,16 @@ export function initSound() {
   toggle.hidden = false;
   const Audio = window.AudioContext ?? (window as SoundWindow).webkitAudioContext;
   let context: AudioContext | null = null;
+  const home = document.querySelector('.home-page');
+  const muteKey = 'vn:shore-muted';
+  let muted = false;
+  try { muted = sessionStorage.getItem(muteKey) === '1'; } catch { /* Use document state. */ }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const quiet = () => reduced.matches || document.body.dataset.motionVariant === 'static';
+  let armed = !!(home && Audio && !muted && !quiet());
+  let output: { context: AudioContext; ready: Promise<void> } | undefined;
+  let shore: ReturnType<typeof shoreSound> | undefined;
+  let resumeTimeout = 0;
   let requested = false;
   let enabled = false;
   let generation = 0;
@@ -14,15 +26,21 @@ export function initSound() {
   const voices = new Set<{ oscillator: OscillatorNode; gain: GainNode }>();
 
   function sync() {
-    toggle!.setAttribute('aria-pressed', String(enabled));
-    toggle!.querySelector('span')!.textContent = enabled ? 'Sound on' : 'Sound off';
+    const on = enabled || armed;
+    toggle!.setAttribute('aria-pressed', String(on));
+    toggle!.querySelector('span')!.textContent = on ? 'Sound on' : 'Sound off';
     toggle!.setAttribute('aria-label', `${toggle!.textContent}: interface sound`);
-    toggle!.title = requested && !enabled ? 'Enabling interface sound' : 'Optional sounds for links and buttons';
+    toggle!.title = armed ? 'Sound starts with your next interaction' :
+      requested && !enabled ? 'Enabling interface sound' : 'Toggle sound for the coast, links and buttons';
   }
 
   function mute() {
     generation++;
-    requested = enabled = false;
+    armed = requested = enabled = false;
+    clearTimeout(resumeTimeout);
+    output = undefined;
+    shore?.stop();
+    shore = undefined;
     const oldContext = context;
     context = null;
     for (const { oscillator, gain } of voices) {
@@ -51,35 +69,95 @@ export function initSound() {
     return;
   }
 
-  toggle.addEventListener('click', () => {
-    if (requested) return mute();
-    if (document.visibilityState !== 'visible') return;
+  function prefer(on: boolean) {
+    muted = !on;
+    try {
+      if (on) sessionStorage.removeItem(muteKey);
+      else sessionStorage.setItem(muteKey, '1');
+    } catch { /* The switch still works with storage disabled. */ }
+    if (muted) mute();
+  }
+
+  function start() {
+    if (requested) return output;
+    if (muted || document.visibilityState !== 'visible') return;
+    armed = false;
     requested = true;
     const attempt = ++generation;
     try {
-      // The context and its resume both originate in this explicit button gesture.
+      // No output device is opened before a real interaction.
       const current = context = new Audio();
       sync();
       current.onstatechange = () => {
         if (context === current && enabled && current.state !== 'running') mute();
       };
-      void current.resume().then(() => {
+      output = { context: current, ready: current.resume() };
+      resumeTimeout = window.setTimeout(() => {
+        if (generation === attempt && !enabled) unavailable();
+      }, 1500);
+      void output.ready.then(() => {
         if (generation !== attempt || context !== current) return;
+        clearTimeout(resumeTimeout);
         if (current.state !== 'running' || document.visibilityState !== 'visible') return unavailable();
         enabled = true;
+        if (home) shore = shoreSound(current);
         sync();
       }, () => {
         if (generation === attempt) unavailable();
       });
+      return output;
     } catch { unavailable(); }
+  }
+
+  // Arrival is a single wave tied to the greeting. An interrupted resume
+  // cannot bring sound back after a mute, replay or page change.
+  function arrive() {
+    const active = output;
+    if (!active || !home || quiet()) return;
+    void active.ready.then(() => {
+      if (active !== output || !enabled || document.hidden || document.querySelector('.entry-gate') || scrollY > 80) return;
+      try { shore?.arrive(); } catch { unavailable(); }
+    }, () => {});
+  }
+
+  toggle.addEventListener('click', () => {
+    if (requested || armed) return prefer(false);
+    prefer(true);
+    start();
+    arrive();
   });
 
-  function cue(click: boolean) {
+  // A direct link or returning visitor may never see the opening dialog.
+  // Wait for a click, tap or Return. Merely scrolling a page stays silent.
+  function unlock(event: Event) {
+    if (!armed || !event.isTrusted || document.querySelector('.entry-gate') ||
+        (event.target as Element)?.closest?.('[data-sound-toggle], [data-replay-entry], [data-play], [data-stop], input, textarea, [contenteditable]')) return;
+    start();
+    arrive();
+  }
+  document.addEventListener('click', unlock, true);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.repeat && !event.metaKey && !event.ctrlKey && !event.altKey) unlock(event);
+  }, true);
+
+  function cue(click: boolean, element: HTMLElement) {
     const current = context;
     const now = performance.now();
     if (!enabled || !current || current.state !== 'running' || document.visibilityState !== 'visible' || voices.size >= 2 || now - lastCue < 110) return;
     lastCue = now;
     try {
+      if (shore && !quiet()) {
+        if (element.dataset.sky) {
+          if (click) shore.light(element.dataset.sky);
+          else lastCue = -Infinity;
+          return;
+        }
+        const row = element.closest<HTMLElement>('.project-row');
+        if (row && !click) {
+          const index = [...document.querySelectorAll('.project-row')].indexOf(row);
+          if (index >= 0) return shore.project(index);
+        }
+      }
       const oscillator = current.createOscillator();
       const gain = current.createGain();
       const voice = { oscillator, gain };
@@ -108,23 +186,31 @@ export function initSound() {
   function control(target: EventTarget | null) {
     if (!(target instanceof Element)) return null;
     const element = target.closest<HTMLElement>('a[href], button');
-    if (!element || element.closest('[data-sound-toggle], [data-play], [data-stop], [contenteditable="true"]') || element.matches(':disabled, [aria-disabled="true"]')) return null;
+    if (!element || element.closest('.entry-gate, [data-sound-toggle], [data-play], [data-stop], [contenteditable="true"]') || element.matches(':disabled, [aria-disabled="true"]')) return null;
     return element;
   }
 
   document.addEventListener('pointerover', event => {
     if (event.pointerType === 'touch') return;
     const element = control(event.target);
-    if (element && !(event.relatedTarget instanceof Node && element.contains(event.relatedTarget))) cue(false);
+    if (element && !(event.relatedTarget instanceof Node && element.contains(event.relatedTarget))) cue(false, element);
   });
   document.addEventListener('focusin', event => {
-    if (control(event.target)?.matches(':focus-visible')) cue(false);
+    const element = control(event.target);
+    if (element?.matches(':focus-visible')) cue(false, element);
   });
   document.addEventListener('click', event => {
-    if (control(event.target)) cue(true);
+    const element = control(event.target);
+    if (element) cue(true, element);
   });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') mute();
   });
   window.addEventListener('pagehide', mute);
+  document.addEventListener('portfolio:ripple', event => {
+    if (!enabled || !shore || quiet() || document.hidden || document.querySelector('.entry-gate')) return;
+    const { x, tap } = (event as CustomEvent<{ x: number; tap: boolean }>).detail;
+    try { shore.ripple(x, tap); } catch { unavailable(); }
+  });
+  return { get preferred() { return !muted; }, prefer, start, arrive };
 }

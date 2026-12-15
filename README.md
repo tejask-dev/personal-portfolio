@@ -22,7 +22,7 @@ Controller and interaction checks live in `tests/`. Run `npm run test:reading` f
 
 ## The shoreline
 
-The first visit opens a skippable terminal. `/?intro=replay` opens it on demand. The light follows the visitor’s device clock. Picking a painting pins it for the tab and **Auto** resumes local time. No location permission is needed. The ASCII button produces a print of the current scene. Keyboard users can always skip the introduction and reach every project.
+The first visit opens a skippable terminal. `/?intro=replay` opens it on demand. The light follows the visitor’s device clock. Picking a painting pins it for the tab and **Auto** resumes local time. No location permission is needed. The ASCII button produces a print of the current scene. Use Run or Return to enter, or choose Skip intro. Scrolling leaves the dialog in place. Escape focuses Skip. Sound starts with the entrance gesture and can be muted for the tab. Move across the water to hear it without turning on ASCII.
 
 The [GitHub section](https://tejasskaushik.com/#github) has a pixel drawing and separate dated activity calendars. The site ships with a public snapshot from [@tejask-dev](https://github.com/tejask-dev). When this section comes into view on the production domain, a same-origin Vercel function checks for a newer calendar. The static snapshot works on other hosts and when GitHub is unavailable. `npm run update:github` refreshes it manually without credentials. Inspect the dated changes before committing. Builds have no GitHub API dependency.
 

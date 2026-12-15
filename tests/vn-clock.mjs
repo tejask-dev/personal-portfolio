@@ -132,7 +132,13 @@ try {
   }
   const tall = await browser.newPage({ viewport: { width: 1440, height: 1400 } });
   await tall.goto(base + '/?intro=replay');
-  await tall.keyboard.press('Escape');
+  await tall.mouse.wheel(0, 1200);
+  await tall.keyboard.press('PageDown');
+  await tall.keyboard.press('End');
+  await tall.waitForTimeout(220);
+  assert.equal(await tall.locator('.entry-gate[open]').count(), 1);
+  assert.equal(await tall.evaluate(() => scrollY + document.querySelector('.entry-gate').scrollTop), 0);
+  await tall.locator('.entry-skip').click();
   await tall.waitForFunction(
     () => !document.querySelector('#current-work').classList.contains('work-reveal-pending'),
     null,
@@ -154,10 +160,18 @@ try {
   ]) {
     await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: y ? [{ x: 182, y }] : [] });
   }
+  await swipe.waitForTimeout(300);
+  assert.equal(await swipe.locator('.entry-gate[open]').count(), 1);
+  assert.equal(await swipe.evaluate(() => scrollY + document.querySelector('.entry-gate').scrollTop), 0);
+  await swipe.locator('.entry-skip').tap();
   await swipe.locator('.entry-gate').waitFor({ state: 'detached', timeout: 3500 });
   assert.equal(await swipe.locator('.intro-typing').count(), 0);
+  for (const [type, y] of [['touchStart', 635], ['touchMove', 475], ['touchMove', 255], ['touchEnd', 0]]) {
+    await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: y ? [{ x: 172, y }] : [] });
+  }
+  await swipe.waitForFunction(() => scrollY > 0, null, { timeout: 2000 });
   await swipe.close();
-  console.log('PASS vertical swipe to skip');
+  console.log('PASS no scroll or accidental swipe dismissal, touch scrolling resumes after Skip');
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();
