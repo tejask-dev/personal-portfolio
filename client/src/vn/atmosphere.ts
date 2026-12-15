@@ -1,35 +1,35 @@
-/** Original coastal illustration. Pointer motion settles; the still artwork is useful without JS. */
+import { initLetterArt } from './letter-art';
+import { setupLight } from './shore-clock';
+
 export function initAtmosphere() {
-  if (!document.querySelector('.home-page') || document.querySelector('.coast-scene')) return;
+  const panel = document.querySelector<HTMLElement>('.scenery');
+  const scene = document.querySelector<HTMLElement>('.coast-scene');
+  const button = document.querySelector<HTMLButtonElement>('.scene-toggle');
+  const filmButton = document.querySelector<HTMLButtonElement>('[data-film-toggle]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const pointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const scene = document.createElement('div');
-  scene.className = 'coast-scene';
-  scene.setAttribute('aria-hidden', 'true');
-  const art = document.createElement('img');
-  art.className = 'coast-art';
-  art.alt = '';
-  art.src = `${import.meta.env.BASE_URL}portfolio/coastal-dusk-poster.jpg`;
-  art.addEventListener('error', () => { art.src = `${import.meta.env.BASE_URL}portfolio/coast-scene.svg`; }, { once: true });
-  scene.append(art);
-  for (const name of ['coast-glow', 'coast-grain']) {
-    const layer = document.createElement('div');
-    layer.className = name;
-    scene.append(layer);
-  }
-  document.body.prepend(scene);
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'scene-toggle';
-  document.body.append(button);
+  const still = () => reduced.matches || document.body.dataset.motionVariant === 'static';
+  let explicitlyPaused = false;
+  let letters: ReturnType<typeof initLetterArt>;
+  if (panel) setupLight(panel, still, () => letters?.refresh());
+  letters = initLetterArt(still, () => explicitlyPaused);
+  if (!panel || !scene || !button) return;
+  panel.querySelector<HTMLElement>('.scene-tools')!.hidden = false;
+  let onscreen = true;
+  let atContact = false;
   const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
   let paused = !pointer.matches || saveData;
   let film: HTMLVideoElement | undefined;
   let filmFailed = false;
+  const filmError = () => {
+    filmFailed = true;
+    film?.remove();
+    if (filmButton) filmButton.hidden = true;
+  };
   let frame = 0;
   let x = 0, y = 0, targetX = 0, targetY = 0;
-  const still = () => reduced.matches || document.body.dataset.motionVariant === 'static';
-  const resting = () => paused || still() || document.hidden || ['ready', 'leaving'].includes(document.body.dataset.entryState || '');
+  const resting = () => paused || still() || document.hidden || !onscreen;
+  const entry = () => ['ready', 'leaving'].includes(document.body.dataset.entryState || '');
   let entrance: Animation | undefined;
   const stop = () => {
     cancelAnimationFrame(frame); frame = 0;
@@ -38,11 +38,20 @@ export function initAtmosphere() {
     scene.style.setProperty('--coast-y', '0px');
   };
   const sync = () => {
-    document.body.dataset.coastState = still() ? 'reduced' : resting() ? 'paused' : 'running';
+    document.body.dataset.coastState = still() ? 'reduced' : paused || document.hidden ? 'paused' : 'running';
+    panel.dataset.motion = resting() ? 'off' : 'on';
+    letters?.sync();
     button.textContent = still() ? 'Still scenery' : paused ? 'Play scenery' : 'Pause scenery';
+    button.title = button.textContent;
+    button.setAttribute('aria-label', button.textContent);
     button.hidden = still();
     button.disabled = still();
-    if (resting()) { stop(); entrance?.cancel(); film?.pause(); }
+    if (resting()) { stop(); entrance?.cancel(); }
+    if (filmButton) {
+      filmButton.hidden = still() || filmFailed;
+      filmButton.textContent = paused ? 'Play film' : 'Pause film';
+    }
+    if (paused || still() || document.hidden || entry() || !atContact) film?.pause();
     else if (!filmFailed) {
       if (!film) {
         film = document.createElement('video');
@@ -50,12 +59,17 @@ export function initAtmosphere() {
         film.muted = true; film.loop = true; film.playsInline = true;
         film.setAttribute('aria-hidden', 'true');
         film.src = `${import.meta.env.BASE_URL}portfolio/coastal-dusk-loop.mp4`;
-        const failed = () => { filmFailed = true; film?.remove(); };
-        film.addEventListener('error', failed, { once: true });
-        film.addEventListener('playing', () => { if (resting()) film?.pause(); else film?.classList.add('is-ready'); });
-        scene.append(film);
+        film.addEventListener('error', filmError, { once: true });
+        film.addEventListener('playing', () => {
+          if (entry() || paused || still() || document.hidden || !atContact) film?.pause();
+          else film?.classList.add('is-ready');
+        });
+        // The original Higgsfield film is the closing shot behind the contact details.
+        document.body.prepend(film);
       }
-      if (film.paused) film.play().then(() => { if (resting()) film?.pause(); }).catch(() => { filmFailed = true; film?.remove(); });
+      if (film.paused) void film.play().catch(error => {
+        if (error.name !== 'AbortError') filmError();
+      });
     }
   };
   const tick = () => {
@@ -72,7 +86,26 @@ export function initAtmosphere() {
     targetY = (event.clientY / innerHeight - .5) * -8;
     if (!frame) frame = requestAnimationFrame(tick);
   };
-  button.addEventListener('click', () => { paused = !paused; sync(); });
+  const playPause = () => { paused = !paused; explicitlyPaused = paused; sync(); };
+  button.addEventListener('click', playPause);
+  filmButton?.addEventListener('click', playPause);
+  let observer: IntersectionObserver | undefined;
+  try {
+    const contact = document.querySelector('.home-page #contact');
+    observer = new IntersectionObserver(entries => {
+      for (const info of entries) {
+        if (info.target === panel) onscreen = info.isIntersecting;
+        if (info.target === contact) atContact = info.isIntersecting;
+      }
+      sync();
+    });
+    observer.observe(panel);
+    if (contact) observer.observe(contact);
+  } catch {
+    // Keep the poster when visibility tracking is unsupported or broken.
+    observer?.disconnect();
+    filmFailed = true;
+  }
   window.addEventListener('pointermove', move, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => {
     targetX = targetY = 0;
@@ -85,7 +118,7 @@ export function initAtmosphere() {
   window.addEventListener('pageshow', sync);
   sync();
   // The resting page is visible even if animation support is unavailable.
-  if (!still() && !document.hidden && typeof Element.prototype.animate === 'function') {
+  if (!entry() && !still() && !document.hidden && typeof Element.prototype.animate === 'function') {
     entrance = document.querySelector('.opening')?.animate([{ opacity: .15, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 600, easing: 'cubic-bezier(.22,1,.36,1)' });
   }
 }

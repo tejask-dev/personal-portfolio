@@ -31,7 +31,9 @@ try {
     await page.evaluate(() => document.fonts.ready);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), width + ' no horizontal overflow');
     assert.equal(await page.locator('h1').count(), 1);
-    assert.equal(await page.locator('.pathway-entry, canvas').count(), 0);
+    assert.equal(await page.locator('.pathway-entry, canvas:not(.letters)').count(), 0);
+    assert.equal(await page.locator('.coast-scene[aria-hidden=true] canvas.letters').count(), 1);
+    assert.equal(await page.locator('.scenery').getAttribute('data-motion'), 'off');
     const nav = page.getByRole('navigation', { name: 'Primary', exact: true });
     for (const name of ['Work', 'About', 'Résumé', 'Contact']) {
       const link = nav.getByRole('link', { name, exact: true });
@@ -96,11 +98,17 @@ try {
   assert.match(await page.locator('#contribution-C12').innerText(), /Product work across apps and hardware/);
   await context.close();
   const failed = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  await failed.route('**/portfolio/elda-bracelet-concept.jpg', route => route.abort());
+  await failed.route('**/portfolio/elda-bracelet-concept.avif', route => route.abort());
+  await failed.route('**/portfolio/stamp-elda-*.avif', route => route.abort());
+  await failed.addInitScript(() => sessionStorage.setItem('vn:coastal-entry-seen', '1'));
   const failPage = await failed.newPage();
   await failPage.goto(base);
   assert.ok(await failPage.locator('#read-elda-feature').isVisible());
-  assert.match(await failPage.locator('#current-work figcaption').innerText(), /Concept image. Product in development/);
+  await failPage.locator('#read-elda-feature').click();
+  await failPage.waitForURL('**/case-studies/elda');
+  await failPage.locator('.case-artifact').scrollIntoViewIfNeeded();
+  await failPage.waitForFunction(() => document.querySelector('.case-artifact img').complete && !document.querySelector('.case-artifact img').naturalWidth);
+  assert.match(await failPage.locator('.case-artifact figcaption').innerText(), /Concept image. Product in development/);
   await failed.close();
   results.push({ checks: 'no-JS all nine routes, native details, no dead controls, failed concept image retains case link/caption' });
 } finally { await browser.close(); }

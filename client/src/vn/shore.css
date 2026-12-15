@@ -1,0 +1,239 @@
+/* The page and welcome dialog share one shoreline so changing the light
+   survives entry, replays, and returning from the archive. */
+.shoreline {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: min(100svh, 850px);
+  padding-block: clamp(112px, 15svh, 152px) clamp(112px, 13svh, 130px);
+}
+.scenery {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(150deg, #0e2c50 20%, #465181 52%, #cd8157 70%, #071523 86%);
+}
+.coast-scene {
+  position: absolute;
+  inset: -8px;
+  overflow: hidden;
+  container-type: size;
+  transform: translate(var(--coast-x, 0px), var(--coast-y, 0px));
+}
+/* Fit by the limiting axis. Effect coordinates always refer to the original artwork. */
+.coast-frame {
+  width: max(100%, 177.69cqh);
+  aspect-ratio: 1672 / 941;
+  position: absolute;
+  left: 80%;
+  top: 47%;
+  transform: translate(-80%, -47%);
+  isolation: isolate;
+}
+.vn .coast-art {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.scenery::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, #05142bc2, transparent max(19%, 126px), transparent 74%, #0715233b 85%, var(--vn-paper)),
+    linear-gradient(90deg, #041326cc, #07192cbf 28%, #05142da6 42%, #04162750 55%, transparent 70%);
+}
+/* Narrow crops use a common overlay. On wide screens, add just enough
+   shadow for the brighter morning painting to keep the navigation legible. */
+@media (min-width: 1201px) {
+  .scenery::before {
+    content: ''; position: absolute; inset: 0; z-index: 1; opacity: 0;
+    background: linear-gradient(#04142b78, transparent 23%), linear-gradient(90deg, #03152757, #051b323f 44%, transparent 69%);
+  }
+  [data-light=dawn] .scenery::before { opacity: 1; }
+}
+.lighthouse { position: absolute; left: 80%; top: 42%; width: 0; height: 0; }
+.lamp, .beacon { position: absolute; pointer-events: none; }
+.beacon {
+  right: 0; top: -6.5cqw; width: 43cqw; height: 13cqw; transform-origin: right;
+  background: linear-gradient(90deg, transparent, #ffe9af12 46%, #ffce8875 85%, #fffadfd4);
+  clip-path: polygon(0 0, 100% 48%, 100% 52%, 0 100%);
+  opacity: .04;
+  transform: rotate(-4deg);
+  filter: blur(2px);
+}
+.lamp {
+  width: 6cqw; aspect-ratio: 1; translate: -50% -50%;
+  background: radial-gradient(circle, #fffceb 2%, #ffdd8bbd 12%, #ffa14360 24%, transparent 64%);
+  mix-blend-mode: screen;
+}
+.glints { position: absolute; inset: 0; opacity: .75; }
+.glints i { position: absolute; height: 1.5px; border-radius: 100%; opacity: 0; background: #ffdea7; box-shadow: 0 0 6px #ffae59; }
+.night-sky i { display: none; opacity: 0; position: absolute; width: 8cqw; height: 1px; top: 9%; left: 81%; background: linear-gradient(90deg,#fff,transparent); rotate: -31deg; }
+.night-sky i:nth-child(2) { top: 20%; left: 65%; animation-delay: -8s; }
+.night-sky i:nth-child(3) { top: 14%; left: 45%; animation-delay: -14s; }
+[data-light=night] .night-sky i { display: block; }
+[data-light=night] .glints i { background: #8efbea; box-shadow: 0 0 6px #6afcdb; }
+[data-light=dawn] .lighthouse { opacity: .28; }
+@media (prefers-reduced-motion: no-preference) {
+  .scenery[data-motion=on]::before, .scenery[data-motion=on] .lighthouse { transition: opacity .75s ease; }
+  .scenery[data-motion=on] .glints i { transition: background-color .78s ease, box-shadow .78s ease; }
+}
+[data-light=dawn] .beacon, .art-failed .coast-frame > :not(img) { display: none; }
+.letters { width: 100%; height: 100%; position: absolute; inset: 0; }
+.scene-tools {
+  position: absolute;
+  right: max(var(--vn-pad), calc((100% - var(--vn-width)) / 2));
+  bottom: 43px;
+  z-index: 2;
+  pointer-events: auto;
+  display: flex; align-items: center; gap: 4px;
+  color: #faf6ea;
+  border-radius: 32px;
+  padding-inline: 10px 3px;
+  background: #061629b5;
+  box-shadow: inset 0 0 0 1px #dce7f01c, 0 4px 28px #06101a1f;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.sky-choices { display: flex; }
+.scene-tools .sky-auto[aria-pressed=true] { background-color: #ffc98814; }
+.vn .scene-tools .sky-auto { gap: 5px; }
+.vn .scene-tools .sky-auto[aria-pressed=true] svg { fill: #ffcc8c20; }
+.vn .scene-tools button {
+  position: relative;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 13px; line-height: 1.2; padding: 0 11px; min-width: 44px; min-height: 46px;
+  border-radius: 24px; border: 0; color: #dfe5ef; background: none;
+}
+.scene-tools .vn-icon { width: 16px; height: 16px; }
+.vn .scene-tools button:is([aria-pressed=true],:hover,:focus-visible) { color: var(--vn-mark); }
+.scene-tools [aria-pressed=true] svg { filter: drop-shadow(0 0 6px #ffb97980); }
+.scene-tools [data-sky][aria-pressed=true]::after {
+  content: ''; position: absolute; height: 1px; bottom: 8px; left: 15%; width: 70%; background: currentColor;
+}
+.vn .scene-tools .letter-toggle { font-family: var(--vn-mono); font-size: 12px; letter-spacing: .035em; }
+.letter-toggle::before, .scene-toggle::before { content: ''; height: 15px; width: 1px; background: #e3eeff35; position: absolute; left: -2px; }
+.vn .scene-tools .scene-toggle { font-size: 0; }
+.scene-toggle::after { content: ''; width: 10px; height: 12px; border-inline: 3px solid; }
+[data-coast-state=paused] .scene-toggle::after { border: 6px solid transparent; border-left: 10px solid; width: 0; height: 0; margin-left: 7px; }
+.sky-status { position: absolute; right: 0; bottom: calc(100% + 7px); font-size: 13px; width: max-content; max-width: 100%; }
+.sky-status:not(:empty) { padding: 3px 9px; background: #061629; border-radius: 6px; }
+
+.opening { position: relative; pointer-events: none; }
+.opening > * { pointer-events: auto; width: fit-content; max-width: 100%; }
+.eyebrow { margin: 0 0 25px; color: #e4e7ed; }
+.eyebrow::before { background: var(--vn-mark); }
+.eyebrow span { color: var(--vn-mark); opacity: .9; }
+/* The pixel dissolve replaces each glyph independently. Keep metrics identical
+   when the animated run resolves to ordinary text. */
+.identity, .intro-copy { font-kerning: none; font-variant-ligatures: none; }
+.identity {
+  white-space: nowrap;
+  font: italic 400 clamp(72px, 7.55vw, 108px)/.99 var(--vn-display-face);
+  letter-spacing: -.042em; margin: 0 0 30px; padding-right: .08em;
+  text-rendering: optimizeLegibility;
+}
+.identity em { color: var(--vn-mark); font-style: inherit; }
+.intro-copy {
+  width: min(536px,44vw); font-size: clamp(16px, 1.21vw, 18px); line-height: 1.55;
+  color: #dde6ef; text-shadow: 0 1px 10px #0513205c;
+}
+.intro-copy p { margin: 0 0 14px; text-wrap: pretty; }
+.intro-copy p:last-child { margin-bottom: 0; }
+.intro-copy p:first-child { font-size: 1.16em; line-height: 1.46; color: var(--vn-ink); margin-bottom: 17px; }
+.intro-copy a {
+  color: #fff4d8; text-underline-offset: .23em; text-decoration-color: #f6d5a87a;
+  transition: color .24s, text-decoration-color .24s;
+}
+.intro-copy a:is(:hover,:focus-visible) { background: none; color: var(--vn-mark); text-decoration-color: currentColor; }
+.intro-copy a > .vn-icon:last-child { width: .78em; height: .78em; vertical-align: 0; }
+.intro-links { display: flex; flex-wrap: wrap; gap: 0 clamp(15px, 2.35vw, 36px); margin-top: 23px; font-size: 15px; }
+.intro-links a { position: relative; text-decoration: none; }
+.intro-links a:first-child { color: var(--vn-mark); }
+.intro-links a:first-child::after { transform: scaleX(1); }
+.intro-links a:hover { background: none; color: var(--vn-mark); }
+.intro-links a svg:last-child { transition: transform .28s; }
+.intro-links a:hover svg:last-child { transform: translate(2px, -2px); }
+.intro-links a:first-child:hover svg { transform: translateY(3px); }
+
+@keyframes sweep {
+  0%,7% { opacity: .04; transform: rotate(-6deg) scaleX(.15); }
+  24% { opacity: .46; transform: rotate(-2deg) scaleX(.95); }
+  39% { opacity: .14; transform: rotate(5deg) scaleX(.18); }
+  50% { opacity: 0; transform: rotate(5deg) scaleX(-.02); }
+  67% { opacity: .44; transform: rotate(1deg) scaleX(-.86); }
+  85% { opacity: .06; transform: rotate(-6deg) scaleX(-.1); }
+  100% { opacity: .04; transform: rotate(-6deg) scaleX(.15); }
+}
+@keyframes rotate-lamp { 0%,26%,47%,100% { opacity: .52; } 36% { opacity: 1; scale: 1.55; } }
+@keyframes scintillate { 0%,68%,100% { opacity: 0; transform: scaleX(.1); } 80% { opacity: .84; transform: scaleX(1.4) translateX(15%); } 96% { opacity: .12; transform: scaleX(.7) translateX(45%); } }
+@keyframes meteor { 0%,89%,100% { opacity: 0; } 90% { opacity: .9; transform: translateX(0); } 98% { opacity: 0; transform: translateX(-19cqw); } }
+@media (prefers-reduced-motion: no-preference) {
+  .scenery[data-motion=on] .beacon { animation: sweep 11s ease-in-out infinite; }
+  .scenery[data-motion=on] .lamp { animation: rotate-lamp 11s ease-in-out infinite; }
+  .scenery[data-motion=on] .glints i { animation-name: scintillate; animation-duration: 3.3s; animation-iteration-count: infinite; }
+  .scenery[data-motion=on] .night-sky i { animation-name: meteor; animation-duration: 21s; animation-iteration-count: infinite; }
+}
+
+@media (min-width: 801px) and (max-width: 1060px) {
+  .intro-copy { width: 50vw; }
+  .scene-tools { bottom: 30px; }
+}
+@media (min-width: 801px) and (max-width: 1200px) {
+  .scenery::after, [data-light=dawn] .scenery::after { background:
+    linear-gradient(#08152fca, transparent max(24%, 140px), transparent 76%, var(--vn-paper)),
+    linear-gradient(90deg, #051529e6 0%, #04152bd1 50%, #051625a0 59%, transparent 76%);
+  }
+}
+@media (max-width: 800px) {
+  .shoreline { display: block; padding-top: min(64vw, 355px); padding-bottom: 62px; }
+  .shoreline .scenery { height: min(94vw, 510px); }
+  .shoreline .coast-frame { left: 100%; transform: translate(-100%, -47%); }
+  .shoreline .scenery::after, [data-light=dawn] .shoreline .scenery::after {
+    background: linear-gradient(180deg, #03152ee0 0%, #03152e95 15%, transparent 36%, transparent 54%, #071523c2 71%, #071523 89%);
+  }
+  .shoreline .scene-tools { right: var(--vn-pad); top: min(57vw,325px); bottom: auto; translate: 0 -100%; }
+  .shoreline .eyebrow { margin-bottom: 15px; }
+  .identity { font-size: clamp(50px, 13.5vw, 74px); margin-bottom: 22px; }
+  .intro-copy { width: min(100%, 590px); font-size: 16px; }
+  .intro-links { font-size: 14px; margin-top: 16px; }
+  .scene-tools { padding: 0 2px; gap: 0; }
+  .vn .scene-tools button { padding-inline: 9px; gap: 4px; min-height: 44px; }
+  .scene-tools .letter-toggle::before, .scene-tools .scene-toggle::before { left: 0; }
+}
+@media (max-width: 599px) {
+  .eyebrow { font-size: 10px; letter-spacing: .09em; gap: 9px; }
+  .eyebrow::before { width: 20px; }
+  .intro-links { gap: 0 18px; }
+  .shoreline .scenery { height: 90vw; }
+  .shoreline { padding-top: 78vw; }
+  .shoreline .scene-tools { top: calc(78vw - 22px); right: auto; left: var(--vn-pad); }
+  .vn .scene-tools button { font-size: 12px; padding-inline: 8px; }
+  .vn .scene-tools .scene-toggle { font-size: 0; }
+}
+@media (max-width: 340px), (max-width: 850px) and (orientation: landscape) {
+  .scene-tools .sky-auto span { display: none; }
+  .vn .scene-tools .sky-auto .vn-icon { width: 17px; height: 17px; }
+}
+@media (max-width: 445px) {
+  .vn .scene-tools .sky-choices .vn-icon { display: none; }
+  .vn .scene-tools button { padding-inline: 5px; }
+  .eyebrow { font-size: 9px; letter-spacing: .08em; }
+  .intro-links { font-size: 13px; gap: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vn .intro-links a, .intro-links a svg, .vn .site-nav a::after, .vn .entry-skip::after, .intro-links a::after { transition: none; }
+}
+@media print {
+  .scenery, .entry-gate { display: none !important; }
+  .shoreline { min-height: auto; padding-block: 20px; }
+  .opening, .intro-copy { width: auto; color: inherit; }
+  .intro-copy, .intro-copy a { text-shadow: none; color: #111; }
+  body:has(.home-page) .vn-header { position: static; }
+  .identity { font-size: 44pt; }
+}

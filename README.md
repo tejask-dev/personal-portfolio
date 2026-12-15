@@ -20,6 +20,21 @@ npm run preview -- --host 127.0.0.1 --port 4173
 
 Controller and interaction checks live in `tests/`. Run `npm run test:reading` for the new content/metadata/resume contract, then `QA_URL=http://127.0.0.1:4173 npm run test:reading:browser` against a built preview. The `vn-*` browser suites supersede React-era replacement/chooser selectors; legacy controller and V4 simulation suites remain relevant. For a production preview, run the relevant browser checks with `QA_URL=http://127.0.0.1:4173`; the package scripts include static routes, touch layouts, accessibility, optional graphics and performance coverage. Cross-engine checks require installed Playwright browsers. Emulation does not establish physical-device performance.
 
+## The shoreline
+
+The first visit opens a skippable terminal. `/?intro=replay` opens it on demand. The light follows the visitor’s device clock. Picking a painting pins it for the tab and **Auto** resumes local time. No location permission is needed. The ASCII button produces a print of the current scene. Keyboard users can always skip the introduction and reach every project.
+
+The [GitHub section](https://tejasskaushik.com/#github) has a pixel drawing and separate dated activity calendars. The site ships with a public snapshot from [@tejask-dev](https://github.com/tejask-dev). When this section comes into view on the production domain, a same-origin Vercel function checks for a newer calendar. The static snapshot works on other hosts and when GitHub is unavailable. `npm run update:github` refreshes it manually without credentials. Inspect the dated changes before committing. Builds have no GitHub API dependency.
+
+For a built preview, run the clock, calendar, interaction and image checks with
+
+```sh
+QA_URL=http://127.0.0.1:4173 npm run test:shore
+QA_URL=http://127.0.0.1:4173 node tests/vn-shore-contrast.mjs
+```
+
+The [art and interaction notes](design/v-next/shore-art.md) describe how the matching skies, stamps, type, motion and contribution counts work.
+
 ## Content and code
 
 `test:reading:performance` measures local payloads and throttled Chromium timings; `test:reading:audio` meters the actual synthesized cues using installed FFmpeg. Both accept `QA_URL` for the built preview. These are lab measurements, not field performance or physical speaker/headphone checks.
@@ -33,12 +48,12 @@ Controller and interaction checks live in `tests/`. Run `npm run test:reading` f
 - `scripts/prerender.ts`: generates the static documents and metadata from the same renderer.
 - `client/src/features/open-water/`: the optional world, navigation, controllers and rendering.
 - `client/src/features/scroll-dive/`: the separate decorative descent.
-- `client/src/vn/site.css`: white/ink/Aspekta reading design. `design/tokens.css` retains the earlier ocean identity.
+- The main styles live in `client/src/vn/site.css` with `shore.css`, `reading.css`, `github.css` and `entry.css`. The archive retains its own ocean identity.
 
 Keep individual contributions distinct from team outcomes, and historical claims distinct from current product behavior. Public artifacts and their provenance live in `client/public/portfolio/`.
 
 ## Credits
 
-Asset notices ship with the site: [V4 art](client/public/assets/open-water-v4/ART-CREDITS.md), [fish-swimming license](client/public/assets/open-water-v4/THIRD-PARTY-SWIMMING.txt), [wildlife](client/public/assets/open-water-v3/WILDLIFE-CREDITS.md), [scroll descent](client/public/assets/open-water-v5/CREDITS.md), and [product imagery](client/public/portfolio/ARTIFACTS.md). Type uses [Aspekta](client/public/licenses/Aspekta-OFL.txt) and [Spectral](client/public/licenses/Spectral-OFL.txt), locally hosted as subset WOFF2 files. The modified Aspekta subset uses the internal family name “Portfolio Sans”; the original copyright and license remain included.
+Asset notices ship with the site: [V4 art](client/public/assets/open-water-v4/ART-CREDITS.md), [fish-swimming license](client/public/assets/open-water-v4/THIRD-PARTY-SWIMMING.txt), [wildlife](client/public/assets/open-water-v3/WILDLIFE-CREDITS.md), [scroll descent](client/public/assets/open-water-v5/CREDITS.md), and [product imagery](client/public/portfolio/ARTIFACTS.md). The greeting and display headings use [Instrument Serif italic](client/public/fonts/InstrumentSerif-OFL.txt). Body and archive text use [Aspekta](client/public/licenses/Aspekta-OFL.txt) and [Spectral](client/public/licenses/Spectral-OFL.txt), locally hosted as subset WOFF2 files. The modified Aspekta subset uses the internal family name “Portfolio Sans”; the original copyright and license remain included.
 
 V4 vessels and named companions are original editable geometry authored with Claude Desktop and integrated by Codex. The historical V3 yacht adapts **motoryacht 35** by **angelo raffaele catalano**, CC BY 4.0. Wildlife adapts **Quaternius Animated Fish**, CC0, with a rebuilt Dakota rig and loop. Fish swimming adapts the MIT-licensed **0s0ka/sea** implementation. The architecture, habitats, octopus, instruments and fallback illustrations were authored for Open Water. Source notices and adaptation details remain beside the assets and in the website credits.

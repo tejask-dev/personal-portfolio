@@ -20,7 +20,13 @@ export function revealIntroduction(reduced: MediaQueryList, delay = 0) {
     clone.removeAttribute('tabindex');
     clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     clone.querySelectorAll('a').forEach(el => { el.tabIndex = -1; links.push(el); });
-    clone.style.top = `${source.offsetTop}px`;
+    // offsetTop rounds to whole pixels. Match even the subpixel baseline so
+    // the last animation frame and the underlying text land in the same place.
+    const box = source.getBoundingClientRect();
+    const parent = source.offsetParent?.getBoundingClientRect();
+    clone.style.top = `${box.top - (parent?.top ?? 0)}px`;
+    clone.style.left = `${box.left - (parent?.left ?? 0)}px`;
+    clone.style.width = `${box.width}px`;
     const blocks = source.matches('.identity') ? [clone] : [...clone.querySelectorAll('p')];
     for (const block of blocks) {
       const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
@@ -61,7 +67,7 @@ export function revealIntroduction(reduced: MediaQueryList, delay = 0) {
     clones.forEach(el => el.remove());
     sources.forEach(el => el.classList.remove('is-typing'));
   };
-  for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'pagehide']) window.addEventListener(event, finish, { once: true, passive: true, signal: events.signal });
+  for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'pagehide', 'resize']) window.addEventListener(event, finish, { once: true, passive: true, signal: events.signal });
   document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); }, { signal: events.signal });
   reduced.addEventListener('change', finish, { signal: events.signal });
   const started = performance.now() + delay;

@@ -306,3 +306,65 @@ Native Claude Code in cmux, session `f74897dc-da7f-45ea-88a6-e28a8d530c87`,
 also returned a scoped pass on the final source. It checked the first-visit
 deep-link gate, delayed pointer guard, focus cancellation and final-frame cleanup;
 it did not run browser tests. Its review and the foreground test run are separate.
+
+## 15 December 2026 · The painted shore
+
+I reviewed the running portfolio in the entrance, home, work and contact states at
+1440×900 and 390×844. I also checked the GitHub block, the portrait, the résumé
+and the six project transitions. These scores express my judgment of those frames.
+
+| Dimension | Score out of 5 | What I saw |
+| --- | --- | --- |
+| Type | 4.5 | The italic greeting lands on one baseline. The body stays in a narrow column as letters resolve. |
+| Rhythm | 4.5 | Each project rises into place once. There is a distinct pause between the last stamp, the signature and About. |
+| Density | 4 | The calendar wraps into two parts on phones. The date and the day controls fit on the same line at 320px. |
+| Restraint | 4.5 | The lighthouse and the portrait remain recognizable under the pointer. The full letter print has a separate control. |
+| Alignment | 4.5 | The navigation and greeting share a margin. The stamps keep the same left edge as the project list closes. |
+| Focus | 4.5 | Elda leads the page and the list. The brightest part of the sky sits to the right of the text or above it on a phone. |
+
+Restraint was the weakest part of the first version. The zoom pulled attention
+away from the greeting and a passing pointer erased part of the picture. I
+shortened the displacement, feathered its edge and brought the departure wave
+down to 18% peak opacity. The second pass kept the scene legible throughout.
+A narrow Night capture also showed the header over a bright patch of aurora.
+A darker strip under the phone navigation corrected that. The GitHub picker
+now leaves more room for a date and two full-size day controls.
+
+Claude Code updated the HTML résumé and its source styles. The print design
+and downloadable PDF are unchanged. Separate native reviews caught a project
+row that could remain hidden on a tall screen, phone contrast and keyboard
+issues, and the need to separate the signature from dated GitHub activity.
+The browser checks below were run independently of that feedback.
+
+### Checks
+
+Use a production build served on localhost. Set `QA_URL` to that origin for
+the browser scripts. The [art notes](v-next/shore-art.md) describe the clock,
+its local overrides, the fallback calendar and the asset pipeline.
+
+- `npm run check`, `npm run build`, `npm run test:reading` and
+  `npm run test:v4:content` passed. A separate build with
+  `--base=/personal-portfolio/` preserved the nested asset and navigation paths.
+- `npm run test:shore` covered the clock boundaries, an identical instant in
+  three time zones, tab overrides, delayed and failed paintings, missing canvas,
+  the GitHub parser, keyboard and touch inspection, focus, and native navigation.
+  The time-zone checks requested one initial painting each.
+- Ran the entry, work-reveal, coastal, browser, demos, motion, audio, entry-audio,
+  sound and archive scripts in `tests/vn-*.mjs`. Chrome exercised the interactive
+  entrance and return paths. Firefox and WebKit exercised navigation, the light
+  selector and résumé. A separate 26-size layout sweep included 320×568,
+  568×320 and 2160×1080. No tested controls overlapped the copy.
+- `node tests/vn-shore-contrast.mjs` sampled 2,751 text rectangles across
+  102 still frames. The lowest sampled normal-text contrast was 5.02 to 1.
+  This check excludes moving film and cannot certify every animation frame.
+- `npm run test:reading:performance` passed the eight route budgets. Five local
+  simulated mobile loads gave a median LCP of 1,816 ms, CLS of 0.0106 and
+  0 ms measured blocking time. The budgeted homepage payload was 187,017
+  bytes. Optional media and later requests are measured separately.
+- `npm test`, `npm run test:v4` and `npm run test:swimming` passed. The archive
+  smoke test exercised WebGL and its fallback. Vite still flags the large
+  optional 3D bundle. Opening the portfolio does not load that bundle.
+
+The local review used browser emulation and automated audio measurements.
+Physical phones, listening tests, sustained thermal performance and visitor
+comprehension remain unmeasured.

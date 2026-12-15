@@ -19,3 +19,9 @@ interactive entrance. See `v-next/entry-fluid-*.md` for source and local evidenc
 
 Work navigation, including direct `#work` links, reveals visible projects with
 the same staggered rise as scrolling. Other deep links keep immediate reading.
+
+## 15 December 2026 · the painted shore
+
+Keep the invitation personal. Tejass, Elda and the work are the first things to read. On wide displays the lighthouse fills the space to the right of a compact column. On phones it sits above the copy. One landmark stays in place across morning light, sunset and aurora. The film closes the page at Contact. Warm paper, an ink-blue ground, Instrument Serif italic and Aspekta connect the work list to its six stamps.
+
+Tejass asked for the scene to follow the visitor’s clock with manual painting choices. He also found the first version of the ASCII zoom too intense. Keep the default interaction small and translucent. The dedicated ASCII control can show all the letters. Use the GitHub pixel signature for play and keep the actual counts in year views. A visitor can reach a complete case, résumé or contact link without waiting for any of these effects.

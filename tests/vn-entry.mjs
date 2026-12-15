@@ -340,9 +340,12 @@ try {
   assert.equal(await entered.page.locator('.entry-text-clone').count(), 0, 'All decorative text copies are removed at completion');
   assert.ok(Date.now() - start - transitionMs < 5500, 'Typing completes within roughly five seconds after entry');
   assert.equal(await entered.page.locator('.intro-copy').evaluate(el => getComputedStyle(el).opacity), '1');
-  assert.ok(entered.requests.length > 0, 'Desktop film starts after entry completes');
+  assert.deepEqual(entered.requests, [], 'The closing shot is still deferred until the contact section');
   await entered.page.screenshot({ path: `${output}/entry-finished-1440.png` });
   await assertAnimationIdle(entered.page, 'Completed entry');
+  await entered.page.locator('#contact').scrollIntoViewIfNeeded();
+  await entered.page.locator('.coast-film.is-ready').waitFor();
+  assert.ok(entered.requests.length > 0, 'Desktop film starts when its contact section comes into view');
   await entered.page.reload();
   await noGate(entered.page);
   results.push({ check: 'Enter transition and typing', transitionMs, typingMs, revealDelay, typingSamples: [firstTyping, laterTyping], passed: 'Original text hidden from leaving start; prepared clones wait through the reveal delay; original DOM preserved; glyph reveal progresses without paragraph or link reflow; decorative clone completes; film starts after entry; no sound by default' });

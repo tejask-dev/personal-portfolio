@@ -29,7 +29,7 @@ export const profile = {
     "I build with AI tools on purpose. I write the spec and acceptance criteria, use Claude Code and Codex for implementation, review the changes, and test the result in a browser, on a phone or on prototype hardware.",
     "I love boats and yachts, so I wanted an ocean in my portfolio.",
   ],
-  contact: "I’m open to software engineering roles, internships and founding-team conversations. Tell me what you’re building.",
+  contact: "I’m open to software engineering roles, internships and conversations about joining a founding team.",
   ocean: "An explorable ocean with a superyacht, a lighthouse, two reefs, two cave systems and Dakota, a dolphin who is convinced she’s a shark. I built it because I love boats. The world needs WebGL and a few megabytes; the portfolio works without it.",
 } as const;
 

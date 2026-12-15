@@ -1,0 +1,95 @@
+/* Same paper grid for an illustrated signature or a year of real activity.
+   The two views never overlap. */
+.github-block {
+  margin-top: clamp(34px, 5vw, 76px); padding: clamp(18px, 3vw, 36px);
+  position: relative; border-radius: 16px;
+  background: linear-gradient(115deg, #0c2534, #102135 56%, #1a2332);
+  box-shadow: inset 0 0 0 1px #cae3ff1f;
+  color: var(--vn-ink);
+}
+.github-header, .github-header h2, .github-header a, .git-modes, .git-footer {
+  display: flex; align-items: center;
+}
+.github-header { gap: 16px; flex-wrap: wrap; }
+.github-header h2 { gap: .48em; font-size: 22px; font-weight: 400; letter-spacing: -.025em; margin: 0; }
+.github-header h2 svg { width: 23px; height: 23px; }
+.github-header a { gap: .3em; min-height: 44px; font-size: 14px; color: var(--vn-soft); text-decoration: none; }
+.github-header a:hover { color: var(--vn-mark); }
+.git-modes { margin-left: auto; gap: 4px 12px; flex-wrap: wrap; }
+.git-modes button {
+  font: 13px var(--vn-mono); line-height: 1.4;
+  background: transparent; padding: 0 4px; min-width: 44px; border: 0; color: var(--vn-soft);
+}
+.git-modes button:is(:hover, [aria-pressed=true]) { color: var(--vn-mark); }
+.git-modes button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 7px; }
+.git-sheet { margin-top: clamp(18px, 2vw, 30px); }
+.github-block [hidden] { display: none; }
+.pixel-name { width: 100%; height: auto; display: block; }
+.pixel-light { opacity: 0; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .vn[data-coast-state="running"] .pixel-light { transition: opacity .48s; }
+  .vn[data-coast-state="running"] .pixel-name:hover .pixel-light { opacity: .36; }
+  .vn[data-coast-state="running"] .pixel-name:hover .wink { animation: wink .65s ease-in-out; }
+}
+@keyframes wink { 0%,30%,82%,100% { opacity: 1; } 40%,70% { opacity: 0; } }
+.activity { padding-top: 24px; }
+.calendar .month {
+  grid-column: var(--week); grid-row: 1; transform: translateY(-23px); pointer-events: none;
+  color: var(--vn-soft); font: 12px/1.1 var(--vn-mono); white-space: nowrap;
+}
+.calendar {
+  --bands: 7; display: grid; position: relative; touch-action: pan-y pinch-zoom;
+  grid-template-columns: repeat(var(--weeks),minmax(0, 1fr));
+  grid-template-rows: repeat(var(--bands),minmax(0, 1fr)); aspect-ratio: var(--weeks) / var(--bands);
+}
+.calendar i { grid-column: var(--week); grid-row: var(--day); cursor: crosshair; }
+.calendar i::before { content: ''; display: block; margin: 10%; width: 80%; height: 80%; background: #31465a; border-radius: 19%; }
+.calendar i[data-level="1"]::before { background: #447d8b; }
+.calendar i[data-level="2"]::before { background: #80c9c2; }
+.calendar i[data-level="3"]::before { background: #ffcf94; }
+.calendar i[data-level="4"]::before { background: #fff6db; box-shadow: 0 0 8px #ffbd7b4a; }
+.calendar i.is-day::before { outline: 2px solid #ffde8d; outline-offset: 1px; }
+.git-footer { margin-top: 22px; gap: 7px 20px; justify-content: space-between; flex-wrap: wrap; color: var(--vn-copy); font: var(--vn-small); }
+.git-picker, .git-scale { display: inline-flex; align-items: center; }
+.git-scale { line-height: 1; gap: 3px; color: var(--vn-soft); font-size: 12px; }
+.git-scale i { height: 10px; width: 10px; border-radius: 2px; background: #31465a; }
+.git-scale i:nth-child(1) { margin-left: 5px; }
+.git-scale i:nth-child(2) { background: #447d8b; }
+.git-scale i:nth-child(3) { background: #80c9c2; }
+.git-scale i:nth-child(4) { background: #ffcf94; }
+.git-scale i:nth-child(5) { background: #fff6db; margin-right: 5px; }
+.git-picker button { display: none; padding: 0; min-width: 44px; color: var(--vn-ink); font-size: 19px; line-height: 1; background: none; border: 1px solid var(--vn-rule); border-radius: 50%; }
+.git-picker button:disabled { opacity: .45; }
+.git-day { min-width: 26ch; text-align: right; color: var(--vn-mark); font: 12px/1.6 var(--vn-mono); }
+#calendar-help { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (pointer: coarse), (max-width: 660px) {
+  .git-picker { width: 100%; gap: 6px; justify-content: space-between; margin-top: 7px; }
+  .git-picker button { display: grid; place-items: center; text-align: center; }
+  .git-day { min-width: 0; text-align: center; }
+}
+@media (max-width: 660px) {
+  .github-header { gap: 4px 14px; }
+  .github-header h2 { font-size: 20px; }
+  .github-header a { font-size: 13px; }
+  .git-modes { width: 100%; gap: 14px; }
+  .git-modes button:first-child { padding-left: 0; }
+  .git-sheet { margin-top: 14px; }
+  .git-footer { display: grid; grid-template-columns: minmax(0, 1fr); font-size: 13px; }
+  .git-scale { margin-block: 4px 0; }
+  .calendar { --bands: 18; grid-template-columns: repeat(27,minmax(0, 1fr)); aspect-ratio: 27 / 18; }
+  .calendar i.second-half { grid-column: calc(var(--week) - 27); grid-row: calc(var(--day) + 11); }
+  .calendar .month { font-size: 11px; transform: translateY(-18px); }
+  .calendar .month.second-half { grid-column: calc(var(--week) - 27); grid-row: 12; }
+}
+@media (max-width: 360px) {
+  .git-day { font-family: inherit; font-size: 13px; }
+}
+@media (forced-colors: active) {
+  .github-block { outline: 1px solid CanvasText; }
+  .pixel-name, .calendar { forced-color-adjust: none; }
+  .calendar i.is-day::before { outline: 2px solid Highlight; }
+}
+@media print {
+  .vn .github-block { background: none; color: #111; padding: 0; break-inside: avoid; box-shadow: none; }
+  .vn .git-modes, .vn .git-sheet, .vn .git-footer { display: none; }
+}

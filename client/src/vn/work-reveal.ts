@@ -48,13 +48,17 @@ export function initWorkReveal() {
       started = true;
       try { pending.forEach(item => observer!.observe(item)); } catch { finish(); }
     };
-    const settleIfUnscrollable = () => {
+    const checkViewport = () => {
       const root = document.documentElement;
-      if (!root.classList.contains('entry-open') && root.scrollHeight <= root.clientHeight + 1) finish();
+      if (root.classList.contains('entry-open')) return;
+      if (root.scrollHeight <= root.clientHeight + 1) { finish(); return; }
+      // On tall screens a whole project can be visible at rest. In that
+      // case reveal just the visible rows, still observing the rest.
+      if (!started && items[1]?.getBoundingClientRect().bottom <= root.clientHeight) start();
     };
     window.addEventListener('scroll', start, { passive: true, signal: events.signal });
-    window.addEventListener('resize', settleIfUnscrollable, { signal: events.signal });
-    document.addEventListener('portfolio:entry', settleIfUnscrollable, { signal: events.signal });
+    window.addEventListener('resize', checkViewport, { signal: events.signal });
+    document.addEventListener('portfolio:entry', checkViewport, { signal: events.signal });
     document.addEventListener('focusin', event => {
       const item = (event.target as HTMLElement).closest<HTMLElement>('.project-row');
       if (item && items.includes(item)) reveal(item, false);
@@ -62,7 +66,7 @@ export function initWorkReveal() {
     window.addEventListener('hashchange', () => location.hash === '#work' ? start() : finish(), { signal: events.signal });
     window.addEventListener('pagehide', finish, { once: true, signal: events.signal });
     reduced.addEventListener('change', finish, { signal: events.signal });
-    settleIfUnscrollable();
+    checkViewport();
     if (scrollY > 0 || location.hash === '#work') start();
   } catch { finish(); }
 }

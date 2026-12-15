@@ -2,6 +2,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
+import { withResumeBase } from "./scripts/resume-base";
 
 const outputDirectory = path.resolve(import.meta.dirname, "docs");
 
@@ -26,7 +27,8 @@ function staticRoutePreview(): Plugin {
         route = local;
         if (["/resume", "/resume/", "/resume.html"].includes(route)) {
           res.setHeader("Content-Type", "text/html; charset=utf-8");
-          res.end(req.method === "HEAD" ? undefined : readFileSync(path.resolve(import.meta.dirname, "client/public/resume.html")));
+          const html = readFileSync(path.resolve(import.meta.dirname, "client/public/resume.html"), "utf8");
+          res.end(req.method === "HEAD" ? undefined : withResumeBase(html, server.config.base));
           return;
         }
         if (route === "/index.html") route = "/";

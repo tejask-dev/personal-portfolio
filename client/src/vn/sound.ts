@@ -15,7 +15,7 @@ export function initSound() {
 
   function sync() {
     toggle!.setAttribute('aria-pressed', String(enabled));
-    toggle!.textContent = enabled ? 'Sound on' : 'Sound off';
+    toggle!.querySelector('span')!.textContent = enabled ? 'Sound on' : 'Sound off';
     toggle!.setAttribute('aria-label', `${toggle!.textContent}: interface sound`);
     toggle!.title = requested && !enabled ? 'Enabling interface sound' : 'Optional sounds for links and buttons';
   }

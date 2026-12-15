@@ -31,3 +31,11 @@ The portfolio's connector, brief, and privacy walkthroughs are original explanat
 - File: `elda-bracelet-concept.jpg`, 712 × 368.
 - Captured from the public product viewer with controls outside the crop and compressed to JPEG. No design or hardware alteration.
 - Used with a visible concept/in-development caption. This image does not establish manufactured hardware or tested functionality.
+
+## Shoreline illustrations · 15 December 2026
+
+The three 1672 × 941 paintings in `shore-dawn.avif`, `shore-dusk.avif` and `shore-night.avif` were made with OpenAI image generation for this portfolio. The location is imaginary. The lighthouse beam, passing lights, ripples, typography and ASCII lens are drawn by the site.
+
+The six `stamp-*-mini.avif` and matching `stamp-*-plate.avif` illustrations were made as a single original sheet using the same tool. A bracelet, paper plane, book, globe, bridge and acacia tree stand for the projects. These are editorial illustrations. The Elda case labels the separate product concept image and describes what is still in development.
+
+`elda-bracelet-concept.avif` and `coastal-dusk-poster.avif` encode the existing public concept capture and the poster of the existing Higgsfield film in a smaller format. The print edges, sailboat cancellation mark and the GitHub pixel signature are original code. The portfolio’s GitHub calendar shows daily contribution counts from the public profile at [github.com/tejask-dev](https://github.com/tejask-dev). The signature is a drawing and has its own view.

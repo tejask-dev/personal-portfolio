@@ -1,10 +1,15 @@
 import './site.css';
+import './shore.css';
+import './reading.css';
+import './github.css';
 import './entry.css';
 import { initEntry } from './entry';
 import { initMotion } from './motion';
 import { initDemos } from './demos';
 import { initAtmosphere } from './atmosphere';
 import { initSound } from './sound';
+import { initContributions } from './github-calendar';
+import { initReading } from './reading';
 import { initWorkReveal } from './work-reveal';
 
 const base = import.meta.env.BASE_URL;
@@ -25,6 +30,8 @@ if (!legacyArchive()) {
   initSound();
   initMotion();
   initDemos();
+  initReading();
+  initContributions();
   const launch = document.querySelector<HTMLButtonElement>('#launch-ocean');
   const stage = document.querySelector<HTMLElement>('#ocean-root');
   const status = document.querySelector<HTMLElement>('#archive-status');

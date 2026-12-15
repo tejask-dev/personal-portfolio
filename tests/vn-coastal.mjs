@@ -57,6 +57,8 @@ async function atmosphere() {
   await page.goto(base);
   await page.locator('.scene-toggle').waitFor();
   assert.equal((await state()).state, 'running');
+  assert.deepEqual(videoRequests, [], 'Film stays deferred above its contact section');
+  await page.locator('#contact').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => { const video = document.querySelector('.coast-film'); return video?.readyState >= 2 && !video.paused; }, null, { polling: 50 });
   assert.ok(await page.locator('.coast-film').evaluate(video => video.muted && video.loop && video.playsInline), 'Desktop film is muted, looping and inline');
   await page.evaluate(() => {
@@ -78,6 +80,12 @@ async function atmosphere() {
   const filmProof = await page.evaluate(() => window.__coastalFilmProof);
   assert.ok(filmProof.frames > 20 && filmProof.duration >= 9 && filmProof.duration <= 11, 'Real browser video frames advance through the ten-second loop');
   results.push({ check: 'Film frame progression', ...filmProof });
+  await page.getByRole('button', {name:'Pause film'}).click();
+  await page.waitForFunction(() => document.querySelector('.coast-film').paused);
+  await page.getByRole('button', {name:'Play film'}).click();
+  await page.waitForFunction(() => !document.querySelector('.coast-film').paused);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForFunction(() => document.querySelector('.coast-film').paused && document.querySelector('.scenery').dataset.motion === 'on', null, { polling: 50 });
   await page.mouse.move(1400, 100);
   await page.waitForFunction(() => parseFloat(document.querySelector('.coast-scene').style.getPropertyValue('--coast-x')) < -5.6, null, { polling: 50 });
   await page.waitForFunction(() => {
@@ -157,11 +165,15 @@ async function atmosphere() {
       assert.equal(await guardedPage.locator('body').getAttribute('data-coast-state'), 'paused', mode + ': starts paused');
       assert.deepEqual(requests, [], mode + ': no automatic video fetch');
       await guardedPage.locator('.scene-toggle').click();
+      assert.deepEqual(requests, [], mode + ': media still waits for contact');
+      await guardedPage.locator('#contact').scrollIntoViewIfNeeded();
       await guardedPage.waitForFunction(() => { const video = document.querySelector('.coast-film'); return video?.readyState >= 2 && !video.paused; }, null, { polling: 50 });
       assert.ok(requests.length > 0, mode + ': explicit Play loads film');
       await guardedPage.locator('.scene-toggle').click();
       assert.equal(await guardedPage.locator('.coast-film').evaluate(video => video.paused), true, mode + ': Pause stops film');
     } else {
+      await guardedPage.locator('#contact').scrollIntoViewIfNeeded();
+      await guardedPage.waitForFunction(() => document.querySelector('[data-film-toggle]').hidden);
       await guardedPage.waitForFunction(() => !document.querySelector('.coast-film'), null, { polling: 50 });
       assert.ok(await guardedPage.locator('h1').isVisible(), mode + ': reading remains visible');
       assert.ok(await guardedPage.locator('.coast-art').isVisible(), mode + ': still-art fallback remains');
@@ -169,7 +181,7 @@ async function atmosphere() {
     await guarded.close();
   }
   results.push({ check: 'Atmosphere lifecycle', passed: 'Bounded pointer motion settles, explicit pause, initial/runtime reduced motion, static query, synthetic hidden/visible transition stop rAF work' });
-  results.push({ check: 'Scenic film lifecycle', passed: 'Muted desktop loop, explicit Play on touch/save-data, no initial reduced/static fetch, pause/hidden/pagehide stop playback, failed fetch/rejected play keep still art' });
+  results.push({ check: 'Scenic film lifecycle', passed: 'Contact-only muted desktop loop, explicit Play on touch/save-data, no initial reduced/static fetch, pause/hidden/pagehide stop playback, failed fetch/rejected play keep still art' });
   console.log('PASS atmosphere lifecycle');
 }
 
