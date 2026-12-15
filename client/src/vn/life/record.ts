@@ -1,5 +1,6 @@
 import type { initSound } from '../sound';
 import { groove, length, sixteenth, steps } from './score';
+import './record.css';
 
 export function record(chapter: HTMLElement, sound: ReturnType<typeof initSound>, still: () => boolean) {
   const audio = document.querySelector<HTMLButtonElement>('[data-sound-toggle]')!;
@@ -9,10 +10,18 @@ export function record(chapter: HTMLElement, sound: ReturnType<typeof initSound>
   const button = control.querySelector<HTMLButtonElement>('[data-groove]')!;
   const silent = control.querySelector<HTMLButtonElement>('[data-silent]')!;
   const clock = control.querySelector('time')!;
-  const status = control.querySelector('.deck-status')!;
+  const status = control.querySelector<HTMLElement>('.deck-status')!;
   const lines = [...control.querySelectorAll('.lyric-sheet span')];
   const disc = chapter.querySelector<HTMLElement>('.vinyl')!;
   const label = disc.querySelector('.record-label span')!;
+  const title = disc.querySelector('.record-label strong')!;
+  const pick = control.querySelector<HTMLElement>('.deck-pick')!;
+  const player = control.querySelector<HTMLDialogElement>('.sing-player')!;
+  const screen = player.querySelector('.sing-screen')!;
+  const launch = control.querySelector<HTMLButtonElement>('[data-sing]')!;
+  const swap = control.querySelector<HTMLButtonElement>('[data-flip-song]')!;
+  const controls = control.querySelector<HTMLElement>('.deck-controls')!;
+  const linesPanel = control.querySelector<HTMLElement>('.deck-lyrics')!;
   let karaoke = false;
   let playing = false;
   let offset = 0;
@@ -88,18 +97,47 @@ export function record(chapter: HTMLElement, sound: ReturnType<typeof initSound>
     timer = window.setInterval(tick, 1000 / 40);
   }
 
-  for (const side of flip) side.addEventListener('click', () => {
-    const isB = side.dataset.choice === 'karaoke';
-    if (karaoke === isB) return;
-    karaoke = isB;
+  // The third-party player exists only on request. Keep the original,
+  // locally synthesized sing-along entirely separate from the recording.
+  function dismiss() {
+    screen.replaceChildren();
+    if (player.open) player.close();
+  }
+  launch.hidden = !player.showModal;
+  launch.addEventListener('click', () => {
+    if (player.open) return;
+    const frame = document.createElement('iframe');
+    frame.title = 'Beauty and a Beat · Justin Bieber ft. Nicki Minaj on Apple Music';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allow = 'encrypted-media';
+    frame.src = 'https://embed.music.apple.com/us/album/beauty-and-a-beat-feat-nicki-minaj/1440804754?i=1440805856';
+    player.showModal();
+    screen.replaceChildren(frame);
+  });
+  player.addEventListener('close', () => { if (!player.open) screen.replaceChildren(); });
+  player.querySelector('[data-end-song]')!.addEventListener('click', dismiss);
+  function choose(sideB: boolean, local = false) {
+    dismiss();
+    karaoke = sideB;
     stop(true);
-    flip.forEach(el => el.setAttribute('aria-pressed', String(el === side)));
+    flip.forEach(el => el.setAttribute('aria-pressed', String((el.dataset.choice === 'karaoke') === karaoke)));
     chapter.classList.toggle('karaoke', karaoke);
     control.querySelector<HTMLElement>('.deck-mix')!.hidden = karaoke;
-    control.querySelector<HTMLElement>('.deck-lyrics')!.hidden = !karaoke;
+    pick.hidden = !karaoke || local;
+    linesPanel.hidden = !local;
+    controls.hidden = status.hidden = !pick.hidden;
+    swap.hidden = !karaoke;
+    swap.textContent = local ? 'Back to Beauty and a Beat' : 'Try the 16-second sing-along';
     label.textContent = karaoke ? 'Side B' : 'Side A';
+    title.textContent = pick.hidden ? 'One more song' : 'Beauty and a Beat';
+    disc.title = pick.hidden ? 'Play or pause the record' : 'Flip to the 16-second sing-along';
     if (!still() && disc.animate) disc.animate([{ transform: 'rotateY(-88deg)' }, { transform: 'rotateY(0deg)' }], { duration: 520, easing: 'ease-out' });
+  }
+  for (const side of flip) side.addEventListener('click', () => {
+    const isB = side.dataset.choice === 'karaoke';
+    if (karaoke !== isB || !linesPanel.hidden) choose(isB);
   });
+  swap.addEventListener('click', () => choose(true, !pick.hidden));
   parts.forEach((part, i) => part.addEventListener('click', () => {
     const on = part.getAttribute('aria-pressed') !== 'true';
     part.setAttribute('aria-pressed', String(on));
@@ -113,10 +151,15 @@ export function record(chapter: HTMLElement, sound: ReturnType<typeof initSound>
     sync();
   });
   button.addEventListener('click', play);
-  disc.addEventListener('click', play);
+  disc.addEventListener('click', () => {
+    if (pick.hidden) return play();
+    choose(true, true);
+  });
   chapter.querySelector<HTMLElement>('.life-static')!.hidden = true;
+  // The decorative label needs the deck's lazy stylesheet before it can be shown.
+  disc.hidden = false;
   control.hidden = false;
   paint();
   sync();
-  return () => { if (playing) stop(); };
+  return () => { dismiss(); if (playing) stop(); };
 }

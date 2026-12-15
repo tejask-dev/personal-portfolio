@@ -1,0 +1,26 @@
+/* This layer only exists between the pass and the first pin. The entire
+   foreground is transparent to taps, focus and scrolling. */
+[data-takeoff] > * { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+body:has(.in-flight) .atlas canvas,
+body:has(.in-flight:not(.landed)) .passport-mark { opacity: 0; }
+.flight-sky {
+  background: radial-gradient(ellipse 58% 73% at 50% 54%, #194458, #0c2639 50%, #071523 94%);
+}
+.flight-sky svg { width: 100%; height: 100%; display: block; }
+[data-takeoff] .flight-type {
+  display: grid; place-items: center; align-content: center; text-align: center;
+  color: var(--vn-ink); height: auto; bottom: auto;
+  font: 400 var(--flight-size)/1.12 var(--vn-display-face);
+  letter-spacing: -.026em; white-space: nowrap;
+}
+.flight-type small {
+  display: flex; align-items: center; gap: 1em; margin: 0 0 .88em;
+  color: var(--vn-mark); font: 400 clamp(10px, 1.45vmin, 14px)/1 var(--vn-mono);
+  letter-spacing: .16em;
+}
+.flight-type small i { height: 1px; width: 5em; background: repeating-linear-gradient(to right,currentColor 0 4px,transparent 4px 8px); }
+.flight-type span { display: inline-block; }
+.flight-type b { color: var(--vn-mark); font-weight: 400; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+  [data-takeoff] { display: none; }
+}

@@ -72,7 +72,7 @@ function overhead(t: number) {
     ${arm}<g transform="translate(600) scale(-1 1)">${arm}</g>
     <path d="M289 332v-9q-10-5-11-23-4-27 19-29 30-3 25 29l-3 16-10 9v7l32 9 7 22-14 34 8 60h-84l7-60-14-34 7-22Z"/>
     <path d="M268 347q7 34 32 31t32-31l-6-8q-15 53-52 1Z" fill="${shadow}"/>
-    <text x="300" y="411" fill="${edge}" text-anchor="middle" font-size="27" font-family="Instrument Serif" font-style="italic">tk.</text>
+    <text x="300" y="411" fill="${edge}" text-anchor="middle" font-size="27" font-family="var(--vn-lettering)">tk.</text>
     <path d="M257 428q-25-9-33 12l12 25 24 11h86l21-29q4-22-19-18l-47 10Z"/>
     <path d="M214 464h172" stroke="${shadow}" stroke-width="12" stroke-linecap="round"/>`;
 }
@@ -105,7 +105,7 @@ function medal(index: number) {
       <rect x="95" y="95" width="410" height="410" fill="url(#gym-light)"/>
       <circle cx="300" cy="325" r="125" fill="#fff5d1" opacity=".32"/>
       <g stroke="${metal}" opacity=".2">${Array.from({ length: 18 }, (_, i) => `<path d="M90 ${331 + i * 10}h420"/>`).join('')}</g>
-      <text x="300" y="210" font-style="italic" font-family="Instrument Serif,serif" font-size="97" letter-spacing="-2.5" text-anchor="middle">${lift.weight}<tspan font-size="39"> lb</tspan></text>
+      <text x="300" y="210" font-family="var(--vn-display-face)" font-size="85" letter-spacing="-2.5" text-anchor="middle">${lift.weight}<tspan font-size="36"> lb</tspan></text>
       <g data-athlete transform="${index === 0 ? 'translate(80 49) scale(.76)' : index === 1 ? 'translate(20 27) scale(.92)' : ''}">${drawings[index](0)}</g>
     </g>
     <circle cx="300" cy="300" r="263" data-effort pathLength="1" transform="rotate(-90 300 300)" fill="none" stroke="${accent}" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
@@ -140,13 +140,12 @@ export function training(chapter: HTMLElement, still: () => boolean) {
   }
   function update() {
     const n = totals[index];
-    const lift = lifts[index];
-    const goal = 'reps' in lift ? lift.reps : 0;
-    const finished = !!goal && n >= goal;
+    const goal = lifts[index].reps;
+    const finished = n >= goal;
     press.textContent = finished ? 'New set' : 'Lift a rep';
     reset.disabled = n === 0;
-    count.textContent = finished ? goal + ' of ' + goal + ' · You matched my set!' : 'Your reps · ' + n + (goal ? ' of ' + goal : '');
-    art.querySelector('[data-effort]')!.setAttribute('stroke-dashoffset', String(1 - (goal ? n / goal : 0)));
+    count.textContent = finished ? goal + ' of ' + goal + ' · You matched my set!' : 'Your reps · ' + n + ' of ' + goal;
+    art.querySelector('[data-effort]')!.setAttribute('stroke-dashoffset', String(1 - n / goal));
   }
   function select(next: number) {
     stop();
@@ -164,8 +163,7 @@ export function training(chapter: HTMLElement, still: () => boolean) {
     update();
   }
   function lift() {
-    const exercise = lifts[index];
-    if ('reps' in exercise && totals[index] >= exercise.reps) return clear();
+    if (totals[index] >= lifts[index].reps) return clear();
     stop();
     totals[index]++;
     update();
@@ -184,6 +182,7 @@ export function training(chapter: HTMLElement, still: () => boolean) {
   press.addEventListener('click', lift);
   reset.addEventListener('click', clear);
   art.addEventListener('click', lift);
+  chapter.querySelector<HTMLElement>('[data-set-prompt]')!.hidden = false;
   chapter.querySelector<HTMLElement>('[data-reps]')!.hidden = false;
   select(index);
   return stop;

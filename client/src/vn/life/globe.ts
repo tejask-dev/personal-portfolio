@@ -1,8 +1,7 @@
 import type { Place, Point } from './data';
-import { camera, clampLat, halftone, RAD, vector, wrap, type Vector } from './geo';
+import { camera, centerOn, clampLat, halftone, sphere, vector, wrap, type Vector } from './geo';
 
-const radius = 244;
-const cx = 300, cy = 282;
+const { radius, cx, cy } = sphere;
 const tau = 2 * Math.PI;
 const colors = ['#355969', '#427281', '#528899', '#6aa3ae', '#83b6b8', '#a8cccc', '#d3ddcb', '#fae4bb', '#ffd097'];
 type Pin = Place & { position: Vector };
@@ -116,7 +115,7 @@ export async function makeGlobe(canvas: HTMLCanvasElement, select: (i: number) =
   let frame = 0;
   let hover: Cursor | undefined;
   let inkTime = 0;
-  let flight: { from: Point; end: Point; start: number; duration: number } | undefined;
+  let flight: { from: Point; end: Point; start: number; duration: number; intro?: HTMLElement } | undefined;
   let drag: (Cursor & { pointer: number; from: Point; moved: boolean }) | undefined;
 
   function nearest(cursor: Cursor) {
@@ -136,7 +135,8 @@ export async function makeGlobe(canvas: HTMLCanvasElement, select: (i: number) =
     frame = 0;
     let swell = 0;
     if (flight) {
-      const t = still() ? 1 : Math.min(1, Math.max(0, (time - flight.start) / flight.duration));
+      const instant = still() || (flight.intro && !flight.intro.isConnected);
+      const t = instant ? 1 : Math.min(1, Math.max(0, (time - flight.start) / flight.duration));
       const f = t * t * (3 - 2 * t);
       center = {
         lon: wrap(flight.from.lon + wrap(flight.end.lon - flight.from.lon) * f),
@@ -204,8 +204,15 @@ export async function makeGlobe(canvas: HTMLCanvasElement, select: (i: number) =
     pins = list.map(item => ({ ...item, position: vector(item) }));
     const place = pins[active];
     if (place) {
-      const end = { lat: clampLat(place.lat - 7), lon: wrap(place.lon - 11) };
-      flight = { from: center, end, start: performance.now(), duration: 590 + 3.6 * Math.abs(wrap(end.lon - center.lon)) };
+      const end = centerOn(place);
+      const intro = document.querySelector<HTMLElement>('[data-takeoff]');
+      if (intro) {
+        // Start over the Pacific. The orbit lands at the exact same settled
+        // camera as an ordinary selection, even if land arrived late.
+        flight = { from: { lon: end.lon - 148, lat: 5 }, end, start: Number(intro.dataset.takeoff), duration: 1960, intro };
+      } else {
+        flight = { from: center, end, start: performance.now(), duration: 590 + 3.6 * Math.abs(wrap(end.lon - center.lon)) };
+      }
     } else flight = undefined;
     animate();
   }

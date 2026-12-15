@@ -12,7 +12,8 @@ const escape = value => value.replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;'
 const asset = name => new URL('../client/public/' + name, import.meta.url);
 const data = async (path, mime) => `data:${mime};base64,${(await readFile(asset(path))).toString('base64')}`;
 const sans = await data('fonts/PortfolioSans-400.woff2', 'font/woff2');
-const serif = await data('fonts/InstrumentSerif-Italic.woff2', 'font/woff2');
+const serif = await data('fonts/GoudyBookletter1911.woff2', 'font/woff2');
+const lettering = await data('fonts/Postmark.woff2', 'font/woff2');
 const shore = await data('portfolio/shore-dusk.avif', 'image/avif');
 await mkdir(asset('social/'), { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -23,10 +24,11 @@ try {
     if (process.argv.includes('--life') && !journal) continue;
     const index = caseStudyContent.findIndex(s => s.slug === slug);
     const plate = home || journal ? null : await data(`portfolio/stamp-${caseStudyContent[index].imageAsset}-plate.avif`, 'image/avif');
-    const title = home ? 'Tejass <em>Kaushik.</em>' : escape(card.title).replace(/\n/g, '<br>');
+    const title = home ? '<em>Tejass</em> Kaushik.' : escape(card.title).replace(/\n/g, '<br>');
     await page.setContent(`<!doctype html><html lang="en"><meta charset="utf-8"><style>
       @font-face {font-family:Text; src:url("${sans}")}
-      @font-face {font-family:Display; font-style:italic; src:url("${serif}")}
+      @font-face {font-family:Display; src:url("${serif}")}
+      @font-face {font-family:Postmark; src:url("${lettering}")}
       * {box-sizing:border-box}
       body {margin:0;color:#fff8ec;font-family:Text,sans-serif;background:#071523}
       main {position:relative;display:flex;align-items:center;isolation:isolate;height:630px;padding:0 72px}
@@ -35,12 +37,13 @@ try {
       .project::after {background:linear-gradient(90deg,#061424 10%,#091b31f7 46%,#0b2747cd 78%,#0b2242c9)}
       header,footer {position:absolute;inset:40px 72px auto;display:flex;gap:22px;align-items:center;font-size:21px}
       footer {top:auto;bottom:44px;color:#dce5ed}
-      .monogram {font:italic 61px/.95 Display;letter-spacing:-.065em}
+      .monogram {font:57px/1 Postmark}
+      em {font:1.04em/1 Postmark;letter-spacing:0}
       .monogram span,em {color:#ffcf94}
       small {display:flex;gap:18px;align-items:center;text-transform:uppercase;font:16px/1.4 Menlo,monospace;letter-spacing:2px;color:#ffdcad}
       small::before {content:'';width:40px;height:1px;background:currentColor}
-      h1 {margin:10px 0 26px;font:italic 128px/1.04 Display;letter-spacing:-.035em}
-      .project h1 {font-size:106px;line-height:.98}
+      h1 {margin:10px 0 42px;font:108px/1.1 Display;letter-spacing:-.035em}
+      .project h1 {margin-bottom:26px;font-size:88px;line-height:1}
       p {margin:0;font-size:32px;letter-spacing:-.02em}
       aside {margin-top:12px;font-size:24px;color:#e0e9f3}
       figure {position:absolute;right:80px;width:306px;aspect-ratio:1;transform:rotate(-5deg);margin:0;filter:drop-shadow(0 18px 28px #030d2294)}

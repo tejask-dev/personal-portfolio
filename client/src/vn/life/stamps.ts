@@ -27,7 +27,24 @@ const cuts = [
     <path d="M0 80h128v10H0Z M16 81V53l13-9 2-19 2 19 15 9v28zm50 0V53l23-18 2-24 2 24 24 18v28z"/>
     <path d="m23 52 31-27L57 5l3 20 29 27-7-1v29H31V51zm-4 7L56 36l37 23Z"/>
     <path fill="none" stroke="var(--paper)" stroke-width="2" d="m25 51 32-25 31 25m-67 9 36-20 36 20M14 76h106M39 73V58m15 15V55m17 18V58"/>`],
+  ['Dominican Republic', 'DOM', '#ffab80', '#114954', `
+    <path d="M0 35Q18 28 35 43T71 47Q82 45 98 54H0Z" opacity=".65"/>
+    <path d="M0 45q25-8 48 5l17 4H0ZM0 55H126V88H0Z"/>
+    <path fill="#76c9be" d="M0 56h126v19Q94 64 55 75T0 79Z"/>
+    <path fill="none" stroke="var(--paper)" stroke-width="1.6" d="M69 57h34m-30 4h21m-17 4h9M12 64h28m4 5h16M0 78q24 2 56-5t70 1M0 83q19 3 54-5"/>
+    <path d="M8 87C7 55 18 27 38 20 22 32 13 55 20 87ZM35 23Q20 20 3 38 11 17 32 19 13 9 6 15 13 2 35 17 27 2 22 0 35 1 39 17 52 0 66 10 57 9 43 20 61 15 67 35 55 23 42 24 54 30 45 46 45 32 37 25L21 37Z"/>
+    <path d="M99 12q3-4 8 2 2-7 11-7-7 2-10 11z"/>`],
 ] as const;
+
+export function pressStamp(stamp: HTMLElement) {
+  if (stamp.hidden || !stamp.animate) return;
+  for (const animation of stamp.getAnimations()) animation.cancel();
+  stamp.animate([
+    { opacity: 0, transform: 'translate(8px, -11px) scale(1.2) rotate(6deg)' },
+    { opacity: 1, transform: 'scale(.96) rotate(12deg)', offset: .68 },
+    { transform: 'scale(1) rotate(12deg)' },
+  ], { duration: 405, easing: 'ease-out' });
+}
 
 export function stampFor(place?: string) {
   const cut = cuts.find(([name]) => name === place);

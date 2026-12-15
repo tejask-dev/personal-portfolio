@@ -23,7 +23,7 @@ test("home metadata and structured identity match the current role without an in
   assert.equal(person.address.addressLocality, undefined);
   assert.equal(person.alumniOf, undefined);
   assert.equal(person.affiliation.name, "Western University");
-  for (const font of ["InstrumentSerif-Italic.woff2", "PortfolioSans-400.woff2"]) {
+  for (const font of ["GoudyBookletter1911.woff2", "Postmark.woff2", "PortfolioSans-400.woff2"]) {
     assert.ok(html.includes(`href="%BASE_URL%fonts/${font}" as="font"`));
     assert.ok(readFileSync(new URL(`../client/public/fonts/${font}`, import.meta.url)).length > 0);
   }
@@ -79,6 +79,8 @@ test("analytics is production-only and gated for paid custom events; redirects c
   const csp = config.headers[0].headers.find((header: { key: string }) => header.key === "Content-Security-Policy").value;
   assert.ok(csp.includes("script-src 'self'"));
   assert.ok(csp.includes("connect-src 'self' blob:"));
+  const frames = csp.split(';').map((rule: string) => rule.trim()).filter((rule: string) => rule.startsWith('frame-src '));
+  assert.deepEqual(frames, ["frame-src 'self' https://embed.music.apple.com/us/album/beauty-and-a-beat-feat-nicki-minaj/1440804754"]);
   assert.doesNotMatch(csp, /vercel-insights\.com|unsafe-eval|https:\/\/\*/);
 });
 

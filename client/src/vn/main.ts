@@ -1,6 +1,6 @@
 import { initEntry } from './entry';
 import { initMotion } from './motion';
-import { initDemos } from './demos';
+import { boardFlight } from './life/boarding';
 import { initAtmosphere } from './atmosphere';
 import { initSound } from './sound';
 import { initContributions } from './github-calendar';
@@ -21,6 +21,7 @@ if (!legacyArchive()) {
   if (variant && ['static', 'quiet', 'expressive'].includes(variant)) document.body.dataset.motionVariant = variant;
   const sound = initSound();
   const journal = document.querySelector<HTMLElement>('.life');
+  boardFlight(journal);
   if (journal) {
     void import('./life/init').then(({ openJournal }) => openJournal(journal, sound)).catch(() => {
       // Travel, lifts, links and all chapters are already in the document.
@@ -31,7 +32,11 @@ if (!legacyArchive()) {
   initWorkReveal();
   initAtmosphere();
   initMotion();
-  initDemos();
+  if (document.querySelector('[data-demo]')) {
+    void import('./demos').then(({ initDemos }) => initDemos()).catch(() => {
+      // The example and its result remain in the document.
+    });
+  }
   initReading();
   initContributions();
   const launch = document.querySelector<HTMLButtonElement>('#launch-ocean');

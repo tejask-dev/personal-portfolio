@@ -10,14 +10,14 @@ assert.match(base || '', /^http:\/\/(localhost|127\.0\.0\.1):\d+(\/[^?#]+)?$/, '
 const out = process.env.QA_OUTPUT || await mkdtemp(join(tmpdir(), 'vn-life-'));
 await mkdir(out, { recursive: true });
 let browser;
-async function run(name, options, check) {
+async function run(name, options, check, permittedPlayer) {
   const ctx = await browser.newContext(options);
   const p = await ctx.newPage();
   const issues = [];
   p.setDefaultTimeout(7500);
   p.on('pageerror', e => issues.push(e.message));
   p.on('request', req => {
-    if (!req.url().startsWith(base + '/') && req.url().startsWith('http')) issues.push(req.url());
+    if (!req.url().startsWith(base + '/') && req.url().startsWith('http') && req.url() !== permittedPlayer) issues.push(req.url());
   });
   try {
     await check(p);
@@ -53,7 +53,7 @@ try {
     await p.keyboard.press('Enter');
     await p.waitForURL(base + '/life');
     await p.locator('.map-ready').waitFor();
-    await p.waitForTimeout(900);
+    await p.locator('[data-takeoff]').waitFor({state:'detached'});
     await access(p, 'Places');
     await shot(p, 'globe');
     const globe = p.locator('[data-globe]');
@@ -77,6 +77,12 @@ try {
     await shot(p, 'bangkok');
     await p.getByRole('button', { name: 'Up next' }).click();
     const search = p.locator('#suggest-city');
+    assert.equal(await search.isVisible(), false);
+    assert.equal(await p.locator('.atlas-caption strong').textContent(), 'Dominican Republic');
+    assert.equal(await p.locator('.passport-mark text').textContent(), 'DOM');
+    await p.waitForTimeout(1300);
+    await shot(p, 'up-next');
+    await p.locator('[data-suggest]').click();
     await search.fill('New Yo');
     await p.locator('.city-results button').first().waitFor();
     assert.equal(await p.locator('.city-results button').count(), 1, 'NYC appears once');
@@ -103,6 +109,8 @@ try {
     await globe.click({ position: { x: Math.round(box.width * .45), y: Math.round(box.height * .38) } });
     assert.doesNotMatch(await search.inputValue(), /43.7° N/);
     await p.getByRole('button', { name: 'Up next' }).click();
+    assert.equal(await p.locator('.atlas-caption strong').textContent(), 'Dominican Republic');
+    await p.locator('[data-suggest]').click();
     assert.equal(await search.inputValue(), 'Japan, Asia');
     await p.getByRole('button', { name: 'Been to' }).click();
     assert.equal(await p.locator('.atlas-caption strong').textContent(), 'Bangkok');
@@ -110,17 +118,18 @@ try {
     assert.doesNotMatch(await p.locator('.journey-pins').innerText(), /Japan/);
     await p.reload();
     await p.getByRole('button', { name: 'Up next' }).click();
+    await p.locator('[data-suggest]').click();
     assert.equal(await search.inputValue(), '');
     await access(p, 'Visitor suggestion');
   });
 
-  await run('Lift selection, joint motion, separate counts, eight shoulder reps, no implied bench max', { viewport: { width: 1440, height: 900 } }, async p => {
+  await run('Lift selection, joint motion, independent sets of two, six and eight reps', { viewport: { width: 1440, height: 900 } }, async p => {
     await p.goto(base + '/life#lifts');
     await p.locator('[data-press]').waitFor();
     await p.waitForTimeout(800);
     const athlete = p.locator('[data-athlete]');
     const rep = p.locator('[data-press]');
-    for (const [i, weight] of ['225', '1,200', '90'].entries()) {
+    for (const [i, weight] of ['255', '1,200', '90'].entries()) {
       await p.locator('[data-lift]').nth(i).click();
       assert.ok((await p.locator('.iron-art').textContent()).includes(weight));
       const before = await athlete.innerHTML();
@@ -134,7 +143,13 @@ try {
     for (let i = 1; i < 8; i++) await p.keyboard.press('Enter');
     assert.match(await p.locator('.lift-count').innerText(), /8 of 8/);
     await p.locator('[data-lift]').first().click();
-    assert.equal(await p.locator('.lift-count').innerText(), 'Your reps · 1');
+    assert.equal(await p.locator('.lift-count').innerText(), 'Your reps · 1 of 2');
+    await rep.click();
+    assert.match(await p.locator('.lift-count').innerText(), /2 of 2/);
+    await p.locator('[data-lift]').nth(1).click();
+    await rep.focus();
+    for (let i = 1; i < 6; i++) await p.keyboard.press('Space');
+    assert.match(await p.locator('.lift-count').innerText(), /6 of 6/);
     await p.locator('[data-lift]').last().click();
     assert.match(await p.locator('.lift-count').innerText(), /8 of 8/);
     await p.locator('[data-reset]').focus();
@@ -173,6 +188,12 @@ try {
     assert.equal(await p.evaluate(() => window.osc), muted);
     await p.locator('[data-choice="karaoke"]').click();
     assert.equal(await p.locator('.playing').count(), 0);
+    assert.equal(await p.locator('iframe').count(), 0);
+    assert.match(await p.locator('.deck-pick').innerText(), /Beauty and a Beat/);
+    await p.locator('.vinyl').evaluate(el => Promise.allSettled(el.getAnimations().map(a => a.finished)));
+    await shot(p, 'favourite');
+    await access(p, 'Karaoke pick');
+    await p.locator('[data-flip-song]').click();
     await p.locator('[data-groove]').click();
     await p.locator('.sung').first().waitFor();
     await p.locator('[data-silent]').click();
@@ -184,6 +205,34 @@ try {
     assert.equal(await p.locator('.playing').count(), 0);
     assert.equal(await p.evaluate(() => window.getMic), false);
   });
+
+  const song = 'https://embed.music.apple.com/us/album/beauty-and-a-beat-feat-nicki-minaj/1440804754?i=1440805856';
+  await run('Opening the preview is opt-in. Escape and Close both discard the player', { viewport: { width: 320, height: 700 }, reducedMotion: 'reduce' }, async p => {
+    let loads = 0;
+    await p.route(song, route => {
+      loads++;
+      return route.fulfill({contentType:'text/html', body:'<title>Test player</title><button>Play</button>'});
+    });
+    await p.goto(base + '/life#music');
+    await p.locator('[data-choice=karaoke]').click();
+    assert.equal(loads, 0);
+    const preview = p.locator('[data-sing]');
+    const full = p.getByRole('link', {name:'Sing karaoke'});
+    assert.equal(await full.getAttribute('href'), 'https://www.youtube.com/watch?v=xO3u3T8ztsA');
+    for (const escape of [true, false]) {
+      await preview.click();
+      const frame = p.locator('dialog iframe');
+      await p.frameLocator('dialog iframe').getByText('Play').waitFor();
+      assert.equal(await frame.getAttribute('src'), song);
+      assert.doesNotMatch(await frame.getAttribute('allow'), /autoplay|microphone|camera/);
+      assert.equal(await p.locator('dialog').evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
+      if (escape) await p.keyboard.press('Escape');
+      else await p.locator('[data-end-song]').click();
+      await frame.waitFor({state:'detached'});
+      assert.equal(await preview.evaluate(el => el === document.activeElement), true);
+    }
+    assert.equal(loads, 2);
+  }, song);
 
   await run('The page works when the atlas assets fail', {}, async p => {
     await p.route('**/life/land.bin', r => r.abort());
@@ -210,6 +259,25 @@ try {
     assert.match(main, /That was three songs ago/);
     assert.doesNotMatch(main, /Play record|Lift a rep|Pin it/);
   });
+
+  await run('A slow record stylesheet keeps the pick readable without stray label text',
+    { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async p => {
+      const pattern = /\/assets\/record-[^/]+\.css$/;
+      let release;
+      const hold = new Promise(resolve => { release = resolve; });
+      await p.route(pattern, async route => { await hold; await route.continue(); });
+      try {
+        await Promise.all([
+          p.waitForRequest(pattern),
+          p.goto(base + '/life#music', { waitUntil: 'domcontentloaded' }),
+          p.locator('.life[data-scene="music"]').waitFor(),
+        ]);
+        assert.ok(await p.getByRole('link', {name: 'Beauty and a Beat'}).isVisible());
+        assert.equal(await p.locator('.record-label').isVisible(), false);
+      } finally { release(); }
+      await p.locator('[data-deck]').waitFor();
+      assert.ok(await p.locator('.record-label').isVisible());
+    });
 
   await run('Unavailable activity chunks preserve their own text and the working map', {}, async p => {
     await p.route(/\/assets\/(?:iron|record)-[^/]+\.js$/, r => r.abort());
@@ -279,6 +347,8 @@ for (const engine of [chromium, webkit, firefox]) {
       await widthOK(p);
       await mark(p, 'music');
       await p.locator('[data-choice=karaoke]').tap();
+      await widthOK(p);
+      await p.locator('[data-flip-song]').tap();
       await p.locator('[data-groove]').tap();
       await p.waitForTimeout(300);
       assert.equal(await p.locator('.vinyl').evaluate(el => el.style.getPropertyValue('--angle')), '');

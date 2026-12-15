@@ -102,6 +102,45 @@ async function choose(p, sky) {
 }
 
 try {
+  for (const blocked of [false, true]) {
+    await check('Selectable greeting and upright headings with ' + (blocked ? 'fallback fonts' : 'local lettering'), async (p) => {
+      if (blocked) await p.route('**/fonts/*.woff2', (route) => route.abort());
+      await p.goto(base + '/#top');
+      await finished(p);
+      assert.equal(await p.getByRole('heading', { level: 1, name: 'Hey, I’m Tejass.', exact: true }).count(), 1);
+      for (const width of [320, 390, 768, 801, 1440]) {
+        await p.setViewportSize({ width, height: 844 });
+        const result = await p.evaluate(async () => {
+          await document.fonts.ready;
+          const greeting = document.querySelector('.opening > .identity');
+          const name = greeting.querySelector('em');
+          const work = document.querySelector('#work-heading');
+          const bounds = name.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(greeting);
+          return {
+            text: range.toString(),
+            heading: getComputedStyle(greeting).fontFamily,
+            name: getComputedStyle(name).fontFamily,
+            styles: [greeting, name, work].map((el) => getComputedStyle(el).fontStyle),
+            loaded: [
+              document.fonts.check('400 50px "Tejass Postmark"', 'Tejass.'),
+              document.fonts.check('400 50px "Goudy Bookletter 1911"', 'Hey'),
+            ],
+            fits: bounds.right <= innerWidth - 5 && bounds.bottom < document.querySelector('.intro-copy').getBoundingClientRect().top + 1
+              && document.documentElement.scrollWidth <= innerWidth + 1,
+          };
+        });
+        assert.equal(result.text, 'Hey, I’m Tejass.');
+        assert.match(result.heading, /Goudy Bookletter 1911/);
+        assert.match(result.name, /Tejass Postmark/);
+        assert.deepEqual(result.styles, ['normal', 'normal', 'normal']);
+        assert.deepEqual(result.loaded, [!blocked, !blocked]);
+        assert.ok(result.fits, 'Greeting overflows at ' + width + 'px');
+      }
+    }, { reducedMotion: 'reduce' });
+  }
+
   await check('ASCII ink, displacement, restoration, sky persistence and a single entrance', async (p) => {
     await p.goto(base + '/?intro=replay');
     await finished(p);
@@ -381,6 +420,27 @@ try {
   ]) {
     const browser = await engine.launch({ headless: true });
     try {
+      await check(
+        name + ' narrow intro keeps paragraph breaks during typing',
+        async (p) => {
+          await p.goto(base + '/?intro=replay');
+          await finished(p);
+          await p.locator('dialog.entry-gate[open]').waitFor();
+          await p.keyboard.press('Enter');
+          await p.locator('.intro-typing').waitFor({ state: 'attached' });
+          const blocks = await p.locator('.intro-copy').evaluateAll((copies) =>
+            copies.map((copy) => [...copy.querySelectorAll('p')].map((paragraph) => ({
+              text: paragraph.textContent,
+              height: Math.round(paragraph.getBoundingClientRect().height),
+            })))
+          );
+          assert.equal(blocks.length, 2);
+          assert.ok(blocks[0].length > 0);
+          assert.deepEqual(blocks[0], blocks[1]);
+        },
+        { viewport: { width: 320, height: 844 } },
+        browser
+      );
       await check(
         name + ' sky selection, static proof, navigation and résumé',
         async (p) => {

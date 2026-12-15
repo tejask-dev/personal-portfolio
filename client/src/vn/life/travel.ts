@@ -1,6 +1,6 @@
 import { profile } from '../../data/profile';
 import { places, type List, type Place, type Point } from './data';
-import { stampFor } from './stamps';
+import { pressStamp, stampFor } from './stamps';
 import { makeGlobe } from './globe';
 
 type City = [string, string, number, number];
@@ -13,6 +13,8 @@ export function travel(chapter: HTMLElement, still: () => boolean) {
   const caption = chapter.querySelector('.atlas-caption')!;
   const stamp = chapter.querySelector<HTMLElement>('.passport-mark')!;
   const status = chapter.querySelector('#place-status')!;
+  const note = chapter.querySelector('[data-travel-note]')!;
+  const story = [...note.childNodes];
   function announce(text: string) {
     if (status.textContent !== text) status.textContent = text;
   }
@@ -23,7 +25,7 @@ export function travel(chapter: HTMLElement, still: () => boolean) {
   const suggest = entry.querySelector<HTMLAnchorElement>('.suggest-trip')!;
   const results = entry.querySelector('.city-results')!;
   const pinButton = entry.querySelector<HTMLButtonElement>('[data-pin]')!;
-  const messages = { next: 'Where should I go next?', bucket: 'What belongs on my travel bucket list?' };
+  const messages = { next: 'Where should I go after that?', bucket: 'What belongs on my travel bucket list?' };
   const last = { visited: 0, next: 0, bucket: 0 };
   // Guest picks are ephemeral and always marked as such. No address, GPS
   // permission, third-party search, analytics payload or account needed.
@@ -39,26 +41,24 @@ export function travel(chapter: HTMLElement, still: () => boolean) {
     caption.querySelector('span')!.textContent = region;
     stamp.innerHTML = stampFor(mark);
     stamp.hidden = !stamp.innerHTML;
-    if (!still() && stamp.animate && !stamp.hidden) stamp.animate([
-      { opacity: 0, transform: 'translate(8px, -11px) scale(1.2) rotate(6deg)' },
-      { opacity: 1, transform: 'scale(.96) rotate(12deg)', offset: .68 },
-      { transform: 'scale(1) rotate(12deg)' },
-    ], { duration: 405, easing: 'ease-out' });
+    if (!still() && !document.querySelector('[data-takeoff]')) pressStamp(stamp);
   }
   function visit(index: number) {
     const selected = places[list][index];
     if (!selected) return;
     last[list] = index;
+    entry.hidden = true;
     [...pins.children].forEach((el, i) => el.setAttribute('aria-pressed', String(i === index)));
     label(selected.name, selected.region, selected.name);
     focus?.(places[list], index, false);
     const announced = document.createElement('span');
     announced.className = 'life-announce';
     announced.textContent = selected.name + ', ' + selected.region + '. ';
-    status.replaceChildren(announced, mapFailed ? 'Map unavailable.' : 'Drag the globe or pick a place.');
+    status.replaceChildren(announced, mapFailed ? 'Map unavailable.' :
+      list === 'visited' ? 'Drag the globe or pick a place.' : 'Drag the globe to look around.');
   }
   function propose(place?: Place) {
-    if (list === 'visited') return;
+    if (list === 'visited' || entry.hidden) return;
     // An earlier list's result must never become an invisible default pin.
     matches = [];
     suggest.hidden = !place;
@@ -68,7 +68,7 @@ export function travel(chapter: HTMLElement, still: () => boolean) {
     results.replaceChildren();
     if (!place) {
       input.value = '';
-      label('Your pick', list === 'next' ? 'A stop for my next trip' : 'A bucket list idea', '');
+      label('Your pick', list === 'next' ? 'An idea for a future trip' : 'A bucket list idea', '');
       status.textContent = mapFailed ? 'The map is unavailable. You can still suggest a city.' : 'Pick a place or tap the globe. This pin stays in your browser.';
       return;
     }
@@ -92,7 +92,7 @@ export function travel(chapter: HTMLElement, still: () => boolean) {
       status.textContent = loading ? 'Opening the map index…' : 'Try coordinates or drop a pin on the globe.';
       return;
     }
-    const candidates: City[] = places.visited.map(p => [p.name, p.region, p.lon, p.lat]);
+    const candidates: City[] = [...places.visited, ...places.next].map(p => [p.name, p.region, p.lon, p.lat]);
     for (const city of cities) {
       if (sortKey(city[0] + ', ' + city[1]).startsWith(query)) candidates.push(city);
     }
@@ -152,27 +152,42 @@ export function travel(chapter: HTMLElement, still: () => boolean) {
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.isComposing && suggest.hidden) { event.preventDefault(); pin(); }
   });
+  function suggestStop() {
+    if (list === 'visited') return;
+    entry.hidden = false;
+    [...pins.children].forEach(el => el.setAttribute('aria-pressed', String(el.hasAttribute('data-suggest'))));
+    entry.querySelector('label')!.textContent = messages[list];
+    void loadCities();
+    propose(guest[list]);
+  }
   function switchList(key: List) {
     list = key;
+    if (list === 'visited') note.replaceChildren(...story);
+    else note.textContent = places[key][0]?.memory ?? 'Where would you send me? Drop a pin and tell me why.';
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.choice === list)));
     const empty = !places[key].length;
     pins.hidden = empty;
-    entry.hidden = !empty;
     pins.replaceChildren();
-    if (key !== 'visited' && empty) {
-      entry.querySelector('label')!.textContent = messages[key];
-      void loadCities();
-      propose(guest[key]);
-    } else {
-      places[list].forEach((item, i) => {
-        const el = document.createElement('button');
-        el.type = 'button';
-        el.textContent = item.name;
-        el.addEventListener('click', () => visit(i));
-        pins.append(el);
+    places[list].forEach((item, i) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.textContent = item.name;
+      el.addEventListener('click', () => visit(i));
+      pins.append(el);
+    });
+    if (empty) return suggestStop();
+    if (key !== 'visited') {
+      const add = document.createElement('button');
+      add.type = 'button';
+      add.dataset.suggest = '';
+      add.textContent = 'Suggest a stop';
+      add.addEventListener('click', () => {
+        suggestStop();
+        input.focus();
       });
-      visit(last[key]);
+      pins.append(add);
     }
+    visit(last[key]);
   }
   buttons.forEach(button => button.addEventListener('click', () => switchList(button.dataset.choice as List)));
   chapter.querySelector<HTMLElement>('.life-static')!.hidden = true;
@@ -185,7 +200,7 @@ export function travel(chapter: HTMLElement, still: () => boolean) {
       chapter.classList.add('map-ready');
       // Only upgrade the drawing. A slow fetch shouldn't replay the stamp,
       // re-announce the stop, or clear a suggestion someone is typing.
-      if (places[list].length) focus(places[list], last[list], false);
+      if (entry.hidden) focus(places[list], last[list], false);
       else if (list !== 'visited') {
         const pin = guest[list];
         focus(pin ? [pin] : [], pin ? 0 : -1, true);
@@ -193,7 +208,7 @@ export function travel(chapter: HTMLElement, still: () => boolean) {
     }, () => {
       mapFailed = true;
       chapter.classList.add('map-offline');
-      if (places[list].length) visit(last[list]);
+      if (entry.hidden) visit(last[list]);
       else status.textContent = 'Map unavailable. Try the city index or coordinates.';
     });
 }

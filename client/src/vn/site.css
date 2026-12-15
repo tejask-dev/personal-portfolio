@@ -17,11 +17,21 @@
   font-display: swap;
 }
 
-@font-face { font-family: 'Instrument Serif'; src: url('/fonts/InstrumentSerif-Italic.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Goudy Bookletter 1911'; src: url('/fonts/GoudyBookletter1911.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Tejass Postmark'; src: url('/fonts/Postmark.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+/* Georgia and Noto Serif are wider than the two lettering faces. Bring
+   the greeting close to its final measure while the local files load. */
+@font-face {
+  font-family: 'Bookletter Fallback';
+  src: local('Georgia'), local('Noto Serif'), local('NotoSerif-Regular');
+  font-weight: 400;
+  size-adjust: 86%;
+}
 
 body.vn {
   --vn-paper: #071523;
-  --vn-display-face: 'Instrument Serif', 'Baskerville', Georgia, serif;
+  --vn-display-face: 'Goudy Bookletter 1911', 'Bookletter Fallback', 'Baskerville', Georgia, serif;
+  --vn-lettering: 'Tejass Postmark', var(--vn-display-face);
   --vn-mono: 'SFMono-Regular', Menlo, Consolas, monospace;
   --vn-width: 1200px;
   --vn-copy: #dce5ed;
@@ -48,7 +58,7 @@ body.vn {
 }
 @media (max-width: 359px) { body.vn { --vn-pad: 20px; } }
 @media (min-width: 600px) {
-  body.vn { --vn-body: 17px; --vn-title: 30px; --vn-display: clamp(62px, 7.3vw, 94px); --vn-role: 24px; --vn-gap: 96px; }
+  body.vn { --vn-body: 17px; --vn-title: 30px; --vn-display: clamp(54px, 6.1vw, 78px); --vn-role: 24px; --vn-gap: 96px; }
 }
 
 
@@ -166,7 +176,7 @@ body:has(.home-page) .vn-header, .entry-surround { position: absolute; inset: 0 
 }
 .vn-header a, .site-footer a, .entry-signature, .site-nav a:hover, .wordmark:hover { background: none; text-decoration: none; }
 .wordmark { min-width: 44px; }
-.monogram { font: italic 44px/.95 var(--vn-display-face); letter-spacing: -.065em; }
+.monogram { font: 400 43px/1 var(--vn-lettering); translate: 0 .13em; }
 .monogram span { color: var(--vn-mark); }
 .site-nav { display: flex; gap: clamp(8px, 2vw, 32px); margin-left: auto; }
 .site-nav a { position: relative; justify-content: center; min-width: 44px; font-size: 15px; color: #f7f3eb; }
@@ -205,7 +215,7 @@ body:has(.home-page) .vn-header, .entry-surround { position: absolute; inset: 0 
   .vn .sound-toggle { margin-right: -9px; }
 }
 @media (max-width: 400px) {
-  .site-nav { gap: 6px; }
+  .site-nav { gap: 11px; }
   .site-nav a { font-size: 13px; }
   .vn-header { gap: 5px; }
   .vn-header .wordmark { margin-right: -6px; }
@@ -213,7 +223,7 @@ body:has(.home-page) .vn-header, .entry-surround { position: absolute; inset: 0 
 }
 @media (max-width: 344px) {
   .vn-header { width: calc(100% - 24px); }
-  .site-nav { gap: 4px; }
+  .site-nav { gap: 8px; }
   .vn .sound-toggle { margin-right: -5px; }
   .vn-header .wordmark { justify-content: center; margin-left: -7px; }
 }

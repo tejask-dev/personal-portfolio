@@ -84,8 +84,8 @@ async function capture() {
   } else if (!portrait && time >= 10 && time < 12.5) {
     zoom += 1.4 * ease((time - 10.94) / 1.1);
     x = 1; y = .187;
-  } else if (!portrait && time >= 12.5 && frameNumber < Math.round(13.9 * fps)) {
-    zoom += .109 * ease((time - 12.5) / 1.45); x = .94; y = .35;
+  } else if (!portrait && time >= 12.5 && time < 14.45) {
+    zoom += .109 * ease((time - 12.5) / 1.4) * (1 - ease((time - 13.9) / .55)); x = .94; y = .35;
   }
   const top = await page.evaluate(() => scrollY);
   const w = width / zoom, h = height / zoom;
@@ -157,15 +157,22 @@ async function picture() {
   await tick(120);
   await pan(ticket - height * (portrait ? .45 : .51), 13.9);
   await tap('.life-ticket');
-  // Keep the real ticket click but cut directly into the new page.
-  await open('/life');
-  await tick(420);
-  await take(14.85);
-  if (portrait) await pan(await topOf('.atlas') - 64, 15.5);
-  else await take(15.5);
-  await tap('.journey-pins button:nth-child(5)');
-  await take(17);
-  await tap('.journey-pins button:nth-child(6)');
+  // Retain the real tab and navigation so both the ticket and the globe
+  // participate in the flight. The input and route are the ones visitors use.
+  await page.waitForURL(base + '/life');
+  // The new navigation resumes the clock. Pin it again so a slower encoder
+  // cannot eat the first few seconds of the next scene.
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 32)));
+  await page.locator('.in-flight canvas').waitFor({state:'attached',timeout:4000});
+  await page.locator('.map-ready').waitFor({state:'attached',timeout:4000});
+  await page.evaluate(() => document.fonts.ready);
+  await take(15.15, 1.04);
+  if (!await page.locator('.in-flight.at-altitude').count()) throw Error('Orbit did not appear');
+  await take(16.6, 1.04);
+  if (await page.locator('[data-takeoff]').count()) throw Error('Flight did not arrive');
+  if (portrait) await pan(await topOf('.atlas') - 76, 16.96);
+  else await take(16.96);
+  await tap('[data-choice="next"]');
   await take(18);
   await pan(await topOf('#lifts') - (portrait ? 76 : 106), 18.78, 1.22);
   await take(19);
@@ -184,8 +191,12 @@ async function picture() {
   await tap('[data-groove]');
   await take(24.8);
   await tap('[data-choice="karaoke"]');
-  if (portrait) await pan(await topOf('#music') - 48, 25.2);
-  else await take(25.2);
+  if (portrait) await pan(await topOf('[data-choice="karaoke"]') - height * .45, 25.2);
+  await take(25.85);
+  // The commercial track stays an opt-in link. Use the site's original
+  // 16-second song and the local score for the sing-along shot.
+  await tap('[data-flip-song]');
+  await take(26.05);
   await tap('[data-groove]');
   await take(27);
   if (await page.locator('.lyric-sheet .sung').count() !== 1) throw Error('Karaoke did not start');
@@ -198,18 +209,19 @@ async function picture() {
       #end-title { position:fixed;inset:0;z-index:99999;overflow:hidden;background:#071626;color:#fff4e3;display:grid;align-content:end;justify-items:start;padding:0 7vw 12vh; }
       #end-title img,#end-title i { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:82% 50%; }
       #end-title i { background:linear-gradient(0deg,#071626 3%,#071626a1 38%,#07162600 72%); }
-      #end-title strong { font:italic 400 min(10vw,17vh)/1.12 'Instrument Serif';letter-spacing:-.045em; }
+      #end-title strong { font:400 min(9vw,15vh)/1.12 var(--vn-display-face);letter-spacing:-.04em; margin-bottom:.24em; }
+      #end-title em { font:400 1.04em/1 var(--vn-lettering);letter-spacing:0;color:var(--vn-mark); }
       #end-title span { font:400 min(2.3vw,4.6vh)/1.4 'Aspekta VN';letter-spacing:-.02em;color:#ffe0ae; }
       #end-title div { position:relative;display:grid;gap:1.9vh; }
       @media (orientation:portrait) {
         #end-title { padding-bottom:17vh; }
         #end-title img { object-position:78% center; }
-        #end-title strong { font-size:15.7vw; }
+        #end-title strong { font-size:12.8vw; }
         #end-title span { font-size:6vw; }
       }
     </style>
     <img src="portfolio/shore-dusk.avif" alt=""><i></i>
-    <div><strong>Tejass Kaushik</strong><span>tejasskaushik.com ↗</span></div>`;
+    <div><strong><em>Tejass</em> Kaushik</strong><span>tejasskaushik.com ↗</span></div>`;
     document.body.append(title);
     await title.querySelector('img').decode();
     await document.fonts.ready;

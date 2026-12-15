@@ -126,22 +126,23 @@
 
 .opening { position: relative; pointer-events: none; }
 .opening > * { pointer-events: auto; width: fit-content; max-width: 100%; }
-.eyebrow { margin: 0 0 25px; color: #e4e7ed; }
+.eyebrow { margin: 0 0 21px; color: #e4e7ed; }
 .eyebrow::before { background: var(--vn-mark); }
 .eyebrow span { color: var(--vn-mark); opacity: .9; }
 /* The pixel dissolve replaces each glyph independently. Keep metrics identical
    when the animated run resolves to ordinary text. */
 .identity, .intro-copy { font-kerning: none; font-variant-ligatures: none; }
 .identity {
-  white-space: nowrap;
-  font: italic 400 clamp(72px, 7.55vw, 108px)/.99 var(--vn-display-face);
-  letter-spacing: -.042em; margin: 0 0 30px; padding-right: .08em;
+  text-wrap: balance;
+  font: 400 clamp(62px, 6.2vw, 94px)/1.1 var(--vn-display-face);
+  letter-spacing: -.026em; margin: 0 0 32px; padding-right: .06em;
   text-rendering: optimizeLegibility;
 }
-.identity em { color: var(--vn-mark); font-style: inherit; }
+.identity .typed-word { white-space: nowrap; }
+.identity em { color: var(--vn-mark); font: 400 1.04em/1 var(--vn-lettering); letter-spacing: 0; }
 .intro-copy {
   width: min(536px,44vw); font-size: clamp(16px, 1.21vw, 18px); line-height: 1.55;
-  color: #dde6ef; text-shadow: 0 1px 10px #0513205c;
+  color: #dde6ef; letter-spacing: .008em; text-shadow: 0 1px 10px #0513205c;
 }
 .intro-copy p { margin: 0 0 14px; text-wrap: pretty; }
 .intro-copy p:last-child { margin-bottom: 0; }
@@ -199,7 +200,7 @@
   }
   .shoreline .scene-tools { right: var(--vn-pad); top: min(57vw,325px); bottom: auto; translate: 0 -100%; }
   .shoreline .eyebrow { margin-bottom: 15px; }
-  .identity { font-size: clamp(50px, 13.5vw, 74px); margin-bottom: 22px; }
+  .identity { font-size: min(14.1vw, 74px); margin-bottom: 23px; }
   .intro-copy { width: min(100%, 590px); font-size: 16px; }
   .intro-links { font-size: 14px; margin-top: 16px; }
   .scene-tools { padding: 0 2px; gap: 0; }

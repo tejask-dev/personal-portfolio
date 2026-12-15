@@ -72,12 +72,16 @@ export async function renderScore() {
     chime(.03 + i * .18, f, .083, 3.6, i % 2 ? left : right);
     chime(2.5 + i * .08, 2 * f, .095, 1.8, bed);
   });
-  [3.55, 7.58, 9.7, 12.15, 13.52, 15.35, 17.82, 22.68, 26.48].forEach(t => swell(t, 1.18, .064, 1450, master));
+  [3.55, 7.58, 9.7, 12.15, 17.82, 22.68, 26.48].forEach(t => swell(t, 1.18, .064, 1450, master));
+  // Follow the two passes. The far side of the planet is briefly quiet.
+  swell(13.88, 1.12, .10, 1680, right);
+  swell(14.94, 1.2, .11, 1080, left);
+  swell(15.49, .87, .07, 1420, right);
   // The eight bars behind the globe and gym come from the actual record.
   const first = track.groove(ctx, bed, false), second = track.groove(ctx, bed, true);
   for (let n = 0; n < track.steps; n++) first.step(n, 4 + n * track.sixteenth);
   for (let n = 0; n < 56; n++) second.step(n, 20 + n * track.sixteenth);
-  [10.95, 13.9, 15.5, 17, 23.55, 24.8, 25.2].forEach((t, i) => {
+  [10.95, 13.9, 16.14, 16.96, 23.55, 24.8, 26.05].forEach((t, i) => {
     const bus = i % 2 ? left : right;
     chime(t, [880, 660, 880, 784, 880, 660, 784][i], .081, .55, bus);
     swell(t, .09, .085, 3100, bus);

@@ -20,13 +20,6 @@ export function revealIntroduction(reduced: MediaQueryList, delay = 0) {
     clone.removeAttribute('tabindex');
     clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     clone.querySelectorAll('a').forEach(el => { el.tabIndex = -1; links.push(el); });
-    // offsetTop rounds to whole pixels. Match even the subpixel baseline so
-    // the last animation frame and the underlying text land in the same place.
-    const box = source.getBoundingClientRect();
-    const parent = source.offsetParent?.getBoundingClientRect();
-    clone.style.top = `${box.top - (parent?.top ?? 0)}px`;
-    clone.style.left = `${box.left - (parent?.left ?? 0)}px`;
-    clone.style.width = `${box.width}px`;
     const blocks = source.matches('.identity') ? [clone] : [...clone.querySelectorAll('p')];
     for (const block of blocks) {
       const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
@@ -47,6 +40,8 @@ export function revealIntroduction(reduced: MediaQueryList, delay = 0) {
             element.className = 'typed-char';
             element.textContent = element.dataset.char = character;
             wrapper.append(element);
+            // WebKit loses the normal break after an en dash across individual glyph spans.
+            if (character === '–') wrapper.append(document.createElement('wbr'));
             glyphs.push({ element, at: blockIndex * 480 + index * step + (index * 17 % 41), phase: -1 });
             index++;
           }
@@ -62,8 +57,26 @@ export function revealIntroduction(reduced: MediaQueryList, delay = 0) {
   }
   let frame = 0;
   const events = new AbortController();
+  // A font arriving during the reveal can change the heading height, moving
+  // the paragraph below it. Measure both sources together, only on reflow.
+  function align() {
+    const parent = sources[0]?.offsetParent?.getBoundingClientRect();
+    const boxes = sources.map(source => source.getBoundingClientRect());
+    clones.forEach((clone, i) => {
+      const box = boxes[i];
+      clone.style.top = `${box.top - (parent?.top ?? 0)}px`;
+      clone.style.left = `${box.left - (parent?.left ?? 0)}px`;
+      // The separate name glyphs need their intrinsic width. A fraction of
+      // a pixel of rounding could otherwise push them to a second line.
+      if (clone.matches('.intro-typing')) clone.style.width = `${box.width}px`;
+    });
+  }
+  align();
+  const sizes = typeof ResizeObserver === 'function' ? new ResizeObserver(align) : null;
+  sources.forEach(source => sizes?.observe(source));
   const finish = () => {
     cancelAnimationFrame(frame); events.abort();
+    sizes?.disconnect();
     clones.forEach(el => el.remove());
     sources.forEach(el => el.classList.remove('is-typing'));
   };

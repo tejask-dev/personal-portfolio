@@ -145,7 +145,12 @@ try {
     page.on('response', response => { if (response.status() >= 400) failures.push(`${response.url()}: ${response.status()}`); });
     await page.goto(prefixedBase + '/', { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
-    const fontsLoaded = await page.evaluate(() => document.fonts.check('400 16px "Aspekta VN"') && document.fonts.check('600 16px "Aspekta VN"'));
+    const fontsLoaded = await page.evaluate(async () => {
+      const faces = ['400 16px "Aspekta VN"', '600 16px "Aspekta VN"', '400 50px "Goudy Bookletter 1911"', '400 50px "Tejass Postmark"'];
+      // check() also accepts a nonexistent family that falls back to the OS.
+      const loaded = await Promise.all(faces.map(font => document.fonts.load(font, 'Tejass.').catch(() => [])));
+      return loaded.every(fonts => fonts.length > 0 && fonts.every(font => font.status === 'loaded'));
+    });
     await context.close();
     report.baseCompatibility = { url: prefixedBase, pages, failures, fontsLoaded, pass: pages.every(page => page.pass) && failures.length === 0 && fontsLoaded };
   }

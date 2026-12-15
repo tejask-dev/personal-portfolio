@@ -403,11 +403,11 @@ case studies and the standalone downloadable résumé are available throughout.
   points. The stamp art illustrates a region without claiming a particular
   stop or itinerary.
 - `client/src/vn/life/data.ts` holds visited, next and bucket-list entries
-  separately. There are no owner-confirmed future stops yet. Empty lists invite
+  separately. The first pass had no confirmed future stops. Empty lists invite
   a reader suggestion. A suggestion lives in the current page. Opening an
   email draft takes a separate click. No location service or external search.
-- Only the dumbbell shoulder press has an owner-supplied rep count. The other
-  rep totals belong to the visitor. Neither a one-rep maximum nor a machine
+- In the first pass only the dumbbell shoulder press had an owner-supplied rep
+  count. The update below covers all three. Neither a one-rep maximum nor a machine
   configuration is inferred. The record and little karaoke verse are original
   features for this site. The player never requests a microphone.
 - Coastlines and lookup data are derived from [Natural Earth’s public domain
@@ -486,3 +486,101 @@ instruments as the journal. Chrome and FFmpeg are required. I decoded both
 MP4s, subtitles, contact sheets, review notes and draft social copy are
 outside the public build. No social delivery or site deployment was part
 of this pass.
+
+## 15 December 2026 · Postmark and the flight from About
+
+The first pass repeated a compressed italic face across the greeting, section
+titles, captions and résumé. On the owner's night screenshot, “Selected work”
+had much the same visual emphasis as the introduction. I compared upright
+faces against the actual paintings and chose Goudy Bookletter 1911. The
+name and the small “tk.” mark use original outlines in
+[`build-postmark.py`](../scripts/build-postmark.py). I drew the letters
+for this site without using a handwriting sample. The greeting remains an HTML
+heading, with selectable text and an aria-hidden copy during the reveal.
+The web résumé and social cards follow the same type direction. The PDF
+and the monospaced terminal command are unchanged.
+
+### Visual review
+
+I compared the first-pass home views in `design/v-next/implementation-qa/life`
+with `takeoff/type-final` and `takeoff/entry-check` in the same local QA folder.
+I opened the 1440 × 900 and 390 × 844 viewport images for the terminal, home,
+work, About and contact. These scores are my judgments of those images.
+
+| Criterion | First pass | Revised | Evidence |
+| --- | --- | --- | --- |
+| Type | 3 | 5 | An upright “Hey, I’m” sets up the gold handwritten name. Upright project and résumé headings leave that gesture to Tejass. |
+| Rhythm | 4 | 4 | The tail of the j clears the first line of copy. The opening still resolves before the first project rises on scroll. |
+| Density | 4 | 4 | The phone introduction keeps the role, links and three actions in view. The work list retains its six stamps. |
+| Restraint | 4 | 5 | The terminal, lighthouse and clock stay in place. Only an intentional ticket activation starts the plane. |
+| Alignment | 4 | 5 | The name stays on the same baseline as the typing resolves. The heading and first line of copy share the left margin. |
+| Focus | 4 | 5 | Elda still leads. The personal journey starts below the portrait in About and never gates the work. |
+
+### Corrections and evidence
+
+- On a 320 px viewport, Georgia could extend 14 px past the right edge if the
+  web fonts failed. Matching fallback metrics and allowing the text to wrap
+  corrected that. Giving the animated title its intrinsic width fixed a second
+  issue where fractional glyph widths could push only the animated name down
+  a line. Local, blocked and deliberately wide fallback runs matched within
+  1.5 CSS px at 320, 390 and 1440 px in Chrome, WebKit and Firefox. The evidence
+  is in `takeoff/font-verified.log`. Rebuilding Postmark produced identical bytes.
+  A separate delayed download test caught the paragraph starting 3.3 px high
+  on a phone and 5.6 px high on desktop after a font swap. Observing the two
+  text blocks during entry brought both offsets to zero. The observer
+  disconnects when the reveal finishes or a visitor interrupts it.
+- At 320 px WebKit kept “hardware–software” together only while typing, which
+  added one line. An optional break after the dash restores the browser's
+  usual wrapping. The original and animated paragraphs matched in height
+  across 62 text widths from 270 to 600 px in Chrome, Firefox and WebKit.
+  The narrow screen is now part of `tests/vn-shore.mjs`.
+- Claude Code in cmux contributed the first browser checks for the ticket and
+  reviewed the implementation. I added checks for delayed code and coastlines,
+  storage failure, changes to motion preferences, legacy canvas APIs and the
+  landing itself. A late script now leaves the visible journal alone. The
+  journal preloads its own coastline. If the map is late the sky fades over
+  180 ms and input still dismisses it immediately. Plain rectangles work on
+  canvases without rounded ones. Claude's follow-up review closed all three
+  findings. I ran the checks independently.
+- The pass leads to the live globe and the first New York stamp. Up next has
+  the Dominican Republic with no itinerary or travel date. Suggestions remain
+  local. The selectable sets are 255 lb × 2 bench, 1,200 lb × 6 leg press and
+  90 lb × 8 dumbbell shoulder press.
+- Side B links to [Beauty and a Beat](https://music.apple.com/us/song/1440805856)
+  and the [karaoke version](https://www.youtube.com/watch?v=xO3u3T8ztsA).
+  The label stays hidden until the deck styles arrive. The Apple player
+  exists only after an explicit request and is removed on dismissal. With
+  the CSP from `vercel.json` applied to the local document, muted Chrome at
+  desktop and phone widths made no external requests before opt-in. Media
+  time advanced past six seconds after Play. The automated suite uses a stub
+  so it can repeat the dismissal checks offline.
+
+### Reproduction
+
+I ran `npm run check`, `npm run build`, `npm run test:reading` and
+`npm run test:v4:content`. The public content scan covered all six cases.
+I used a local production preview at `127.0.0.1:4187` for the browser checks.
+Set `QA_URL` to the preview origin and `QA_OUTPUT` to a local results folder.
+
+- `npm run test:life` passed all 40 checks at the root and again in a separate
+  build using `--base=/personal-portfolio/`. A no-script click timed out
+  once during parallel capture. I checked five fresh no-script visits and
+  made the regression assert the link target, scroll to it and click it.
+  Both full reruns passed.
+- `npm run test:reading:browser`, `npm run test:shore`,
+  `npm run test:reading:audio` and direct runs of `tests/vn-entry.mjs`,
+  `tests/vn-coastal.mjs` and `tests/vn-work-reveal.mjs` covered the opening,
+  navigation, work reveals, cases and archive. The pixel sampler
+  `node tests/vn-shore-contrast.mjs` found no below-target samples over the
+  three paintings, their intro states and both résumé backgrounds.
+- `QA_RUNS=3 QA_BASE_URL=http://127.0.0.1:4189/personal-portfolio npm run test:reading:performance`
+  passed all route budgets and 12 base-path checks. Estimated initial bytes
+  were 183,356 for the home page and 119,798 for the journal in the reading
+  test. Simulated mobile median LCP was 1,808 ms and CLS was 0.0106. These
+  measurements describe local browser runs with throttling. Physical phones,
+  production caching, field performance and screen reader users remain untested.
+- `node scripts/portfolio-teaser.mjs` and the same command with `--portrait`
+  capture the real ticket activation. FFmpeg decoded 900 frames in each
+  30-second H.264 film and measured the original stereo score at −16.1 LUFS.
+  Both cuts, a short flight excerpt, captions and a draft caption remain
+  outside the site build. No deployment or social post was made.

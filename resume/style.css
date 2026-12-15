@@ -2,7 +2,8 @@
       @media (scripting: enabled) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
       @font-face { font-family: "Aspekta VN"; src: url("/fonts/PortfolioSans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
       @font-face { font-family: "Aspekta VN"; src: url("/fonts/PortfolioSans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
-      @font-face { font-family: "Instrument Serif"; src: url("/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+      @font-face { font-family: "Goudy Bookletter 1911"; src: url("/fonts/GoudyBookletter1911.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+      @font-face { font-family: "Tejass Postmark"; src: url("/fonts/Postmark.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
       /* Screen: the portfolio's navy shore above warm paper. */
       @media screen {
@@ -10,7 +11,7 @@
           color-scheme: light;
           --navy: #071523; --paper: #f6f1e7; --ink: #0c1c2a; --muted: #4a5865; --rule: #0715232b;
           --cream: #fff8ec; --mist: #c4d2de; --amber: #ffcf94;
-          --serif: "Instrument Serif", Baskerville, Georgia, serif;
+          --serif: "Goudy Bookletter 1911", Baskerville, Georgia, serif;
           --sans: "Aspekta VN", "Helvetica Neue", Arial, sans-serif;
           --measure: 880px; --gutter: clamp(20px, 5.5vw, 56px);
           --edge: max(var(--gutter), (100% - var(--measure)) / 2);
@@ -32,7 +33,7 @@
         :is(.toolbar, main > header) :focus-visible { outline-color: var(--amber); }
         .toolbar a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
         .home { gap: 13px; }
-        .monogram { font: italic 400 31px/1 var(--serif); letter-spacing: -.06em; padding-right: .08em; }
+        .monogram { font: 400 31px/1 "Tejass Postmark", var(--serif); padding-right: .08em; translate: 0 .13em; }
         .monogram span { color: var(--amber); }
         .home-label { padding-left: 13px; border-left: 1px solid #ffffff33; color: #dce5ed; line-height: 18px; }
         .home:hover .home-label { color: var(--cream); text-decoration: underline 1px; text-underline-offset: .3em; }
@@ -66,7 +67,7 @@
         [data-resume-toggle]:hover { background: var(--navy); border-color: var(--cream); }
         [data-resume-toggle][aria-pressed=true] { background: #071523ed; color: var(--amber); border-color: var(--amber); }
         [data-resume-toggle][aria-pressed=true] span { color: inherit; }
-        h1 { margin: 0 0 16px; font: italic 400 clamp(56px, 7.4vw, 84px)/.95 var(--serif); letter-spacing: -.012em; }
+        h1 { margin: 0 0 16px; font: 400 clamp(42px, 6.5vw, 70px)/1.06 var(--serif); letter-spacing: -.024em; }
         .location { margin: 0 0 14px; color: var(--mist); font-size: 15px; }
         .contact { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
         .contact a { display: inline-flex; align-items: center; min-height: 34px; color: #f2ece2; }
@@ -75,12 +76,12 @@
         main { padding-bottom: 72px; }
         section { display: grid; grid-template-columns: 10rem minmax(0, 1fr); align-items: baseline; gap: 26px 40px; padding: 32px var(--edge) 0; }
         section + section { margin-top: 32px; background: linear-gradient(var(--rule), var(--rule)) center top / calc(100% - 2 * var(--edge)) 1px no-repeat; }
-        h2 { grid-area: 1 / 1; margin: 0; color: var(--navy); font: italic 400 27px/1.1 var(--serif); }
+        h2 { grid-area: 1 / 1; margin: 0; color: var(--navy); font: 400 25px/1.1 var(--serif); letter-spacing: -.02em; }
         section > :not(h2) { grid-column: 2; }
         .entry-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; }
         h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
         .dates { margin: 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-        .organization { margin: 3px 0 0; color: #23394b; font: italic 400 19px/1.3 var(--serif); }
+        .organization { margin: 3px 0 0; color: #23394b; font: 400 19px/1.3 var(--serif); }
         article ul { margin: 10px 0 0; padding-left: 1.1em; max-width: 66ch; }
         article li { padding-left: .2em; }
         article li::marker { color: #07152580; }
@@ -116,7 +117,7 @@
               linear-gradient(#07152300 27%, #071523e6 43%, var(--navy) 55%);
           }
           [data-resume-toggle] { bottom: auto; top: 8px; right: var(--edge); }
-          h1 { margin-bottom: 10px; font-size: clamp(44px, 13.5vw, 56px); }
+          h1 { margin-bottom: 10px; font-size: clamp(37px, 11.6vw, 53px); }
           .location { margin-bottom: 6px; }
           .contact { display: block; font-size: 15px; }
           .contact a { min-height: 44px; }

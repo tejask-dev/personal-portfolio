@@ -13,13 +13,15 @@ export const places: Record<List, Place[]> = {
     { name: 'Goa', region: 'India', lat: 15.32, lon: 74.1 },
     { name: 'Bangkok', region: 'Thailand', lat: 13.75, lon: 100.51 },
   ],
-  next: [],
+  next: [
+    { name: 'Dominican Republic', region: 'Caribbean', lat: 19.1, lon: -70.65, memory: 'I’m heading to the Dominican Republic next.' },
+  ],
   bucket: [],
 };
 
 export const lifts = [
-  { name: 'Bench press', weight: '225', key: 'bench' },
-  { name: 'Leg press', weight: '1,200', key: 'leg' },
+  { name: 'Bench press', weight: '255', key: 'bench', reps: 2 },
+  { name: 'Leg press', weight: '1,200', key: 'leg', reps: 6 },
   { name: 'Dumbbell shoulder press', weight: '90', key: 'shoulder', reps: 8 },
 ] as const;
 

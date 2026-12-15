@@ -1,9 +1,14 @@
+/* Give the plane its own native layer before the first navigation snapshot.
+   Don't cross-fade two sets of reading text while the ink sky comes up. */
+[data-takeoff] { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; view-transition-name: boarding-pass; }
+::view-transition-group(boarding-pass), ::view-transition-new(boarding-pass) { animation: none; }
+body:has([data-takeoff]:not(.at-altitude)) > :not([data-takeoff]) { opacity: 0; }
 /* Three pages from one journal. The round illustration changes in place on
    wide screens and lives between the story and the controls on small ones. */
 .life {
   --rule: #dce8ed2e;
   --accent: var(--vn-mark);
-  --heading: italic 400 clamp(64px, 7.5vw, 106px)/.98 var(--vn-display-face);
+  --heading: 400 clamp(52px, 6.35vw, 86px)/1.06 var(--vn-display-face);
   --life-type: 'Aspekta VN', Arial, sans-serif;
   position: relative;
 }
@@ -34,8 +39,8 @@
 .life .life-copy header { scroll-margin-top: max(94px, 17vh); }
 .life header:focus { outline: none; }
 .life :is(button,a,input) { scroll-margin-block: 104px 50px; }
-.life header :is(h1,h2) { font: var(--heading); letter-spacing: -.035em; margin: 0 0 26px; text-wrap: balance; }
-.life [data-chapter=music] h2 { font-size: clamp(52px,6.55vw,98px); }
+.life header :is(h1,h2) { font: var(--heading); letter-spacing: -.022em; margin: 0 0 26px; text-wrap: balance; }
+.life [data-chapter=music] h2 { font-size: clamp(44px,5.25vw,74px); }
 .life header .section-label { margin-bottom: 22px; }
 .life header p:last-child { font-size: clamp(17px,1.3vw,21px); line-height: 1.55; color: var(--vn-copy); max-width: 42ch; margin: 0; }
 .life header a { text-decoration-color: #ffcc8d88; }
@@ -82,7 +87,7 @@
   position: absolute; top: 91%; width: 100%; text-align: center; pointer-events: none;
   display: grid; justify-items: center; gap: 4px;
 }
-.atlas-caption strong { font: italic 400 clamp(29px,6.6cqw,42px)/1 var(--vn-display-face); letter-spacing: -.01em; }
+.atlas-caption strong { font: 400 clamp(24px,6.1cqw,36px)/1.08 var(--vn-display-face); letter-spacing: -.025em; }
 .atlas-caption span { color: var(--vn-soft); font-size: clamp(13px,2.7cqw,16px); }
 .passport-mark {
   --paper: #fff1d3; position: absolute; bottom: 9%; right: 5%;
@@ -97,6 +102,9 @@
 .passport-mark svg, .iron-art svg { display: block; width: 100%; height: auto; }
 .passport-mark:empty { display: none; }
 .journey-pins { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 10px; column-gap: 12px; }
+.journey-pins:has([data-suggest]) { grid-template-columns: 1.35fr 1fr; }
+.life .journey-pins [data-suggest] { text-decoration: underline; text-underline-offset: 4px; }
+.journey-pins [data-suggest]::before { display: none; }
 .life .journey-pins button, .life .lift-list button { display: flex; align-items: center; gap: 12px; }
 .journey-pins button::before, .lift-list button::before {
   content: ''; width: 7px; height: 7px; flex: none; border: 1px solid var(--vn-edge); border-radius: 50%;
@@ -139,7 +147,7 @@
 .mix-parts button[aria-pressed=true] span { background: var(--accent); outline: 0; box-shadow: 0 0 10px #ffcf9452; }
 .life .deck-lyrics .life-hint { margin-top: 9px; }
 .deck-controls time { font: 12px var(--vn-mono); color: var(--vn-soft); margin-left: auto; }
-.life .lyric-sheet { margin: 0; font: italic 400 clamp(24px,2vw,34px)/1.25 var(--vn-display-face); }
+.life .lyric-sheet { margin: 0; font: 400 clamp(21px,1.8vw,30px)/1.32 var(--vn-display-face); }
 .lyric-sheet span { width: fit-content; display: block; color: var(--vn-soft); }
 .lyric-sheet .sung { color: var(--vn-mark); }
 @supports (background-clip: text) {
@@ -148,43 +156,6 @@
 .life .song-suggestion { text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--vn-edge); margin-top: 10px; }
 .song-suggestion svg { color: var(--accent); }
 .life .deck-status:empty { position: absolute; margin: 0; min-height: 0; }
-.vinyl {
-  position: absolute; width: 85%; height: 85%; left: 7.5%; top: 7.5%;
-  overflow: hidden; border-radius: 50%; box-shadow: 0 32px 28px #03091087, inset 0 0 0 2px #627380, inset 0 0 0 6px #090e16;
-  background: conic-gradient(from 12deg,#0a1119,#445566 11%,#080e14 19%,#192536 24%,#060d16 35%,#26333e 46%,#101923 50%,#3b4d60 60%,#030913 67%,#172537 80%,#0a1119 94%);
-  cursor: pointer;
-}
-.vinyl::before, .vinyl::after {
-  position: absolute; content: ''; inset: 1.7%; border-radius: 50%; pointer-events: none;
-  background: repeating-radial-gradient(circle closest-side,#0b111794 0 .85px, #9aafc226 1.6px, #0d172944 1.9px 2.8px);
-}
-.vinyl::after { inset: 13%; border: 1px solid #96abc150; box-shadow: 0 0 0 1px #101727c9,0 0 0 6cqw #0a111994,0 0 0 6.2cqw #92a6b733; background: none; }
-.record-label {
-  position: absolute; inset: 30%; border-radius: 50%; z-index: 1;
-  text-align: center; color: #101920; box-shadow: 0 0 0 .5cqw #101924,0 0 0 .8cqw #e1cbb333;
-  transform: rotate(var(--angle,0deg)); overflow: hidden; pointer-events: none;
-  background: radial-gradient(circle at 72% 58%,#ffeab6 0 10%,transparent 10.3%),
-    repeating-linear-gradient(174deg,transparent 0 59%,#b2463b 59% 60%,#f5784e 60% 64%),
-    linear-gradient(18deg,#f25135,#ffaf64 54%,#ffd896);
-}
-.karaoke .record-label { filter: hue-rotate(137deg); }
-.record-label span, .record-label small { position: absolute; width: 100%; left: 0; text-transform: uppercase; font: 600 1.55cqw/1 var(--vn-mono); letter-spacing: .15em; }
-.record-label span { top: 10%; }
-.record-label small { bottom: 11%; }
-.record-label b { position: absolute; inset: 15% 0 auto; font: italic 400 8cqw/1 var(--vn-display-face); letter-spacing: -.08em; }
-.record-label i { position: absolute; inset: 47%; border-radius: 50%; background: #fff1cd; box-shadow: 0 0 0 .55cqw #102033; }
-.record-label strong { position: absolute; left: 0; top: 63%; width: 100%; font: italic 400 4cqw/1 var(--vn-display-face); }
-.tonearm {
-  position: absolute; width: 11%; aspect-ratio: 1; top: 6%; right: 5%; border-radius: 50%; transform-origin: center;
-  background: radial-gradient(circle,#0b1826 13%,#778891 15%,#e0d3b3 31%,#41474c 36%,#111e2c 63%,#61707c 66%,#172434 68%);
-  box-shadow: 0 8px 15px #0008; transform: rotate(-3deg); transition: transform .7s cubic-bezier(.23,.74,.38,1);
-  pointer-events: none;
-}
-.tonearm i { position: absolute; width: 13%; top: 47%; left: 45%; height: 336%; transform-origin: top; transform: rotate(-6deg);
-  background: linear-gradient(to right,#847d6e,#f6ecd9 40%,#6c757d 69%,#1a3039); border-radius: 1cqw; box-shadow: 6px 3px 6px #010915a3; }
-.tonearm i::after { content: ''; position: absolute; width: 320%; height: 22%; left: -117%; bottom: -12%; border-radius: .6cqw;
-  background: linear-gradient(90deg,#8c6445,#ffcb8c 36%,#957760 78%,#c78d69 85%); transform: rotate(24deg); box-shadow: 0 .4cqw .5cqw #0008; }
-.playing .tonearm { transform: rotate(28deg); }
 .life :is(.life-visual,.life-action) [hidden] { display: none !important; }
 .life .art-offline .life-visual { display: none !important; }
 .life:not([data-scene]) .life-visual, .map-offline canvas, .map-offline .life-round::before { display: none; }
@@ -214,7 +185,7 @@
   .life[data-scene] .in-view .life-visual { visibility: visible; opacity: 1; pointer-events: auto; transform: none; transition-delay: 0s; }
 }
 @media (max-width: 900px), (max-height: 624px) {
-  .life header :is(h1,h2) { font-size: clamp(52px, 7vw, 70px); }
+  .life header :is(h1,h2) { font-size: clamp(46px, 5.95vw, 60px); }
   .life-copy { padding-block: 54px; }
   .life-chapter { gap: 3%; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); }
   .life .life-options button, .life .journey-pins button, .life .lift-list button { font-size: 14px; }
@@ -235,7 +206,7 @@
   .life .life-copy header { scroll-margin-top: 76px; }
   .life-action { width: 100%; max-width: none; margin-top: 12px; }
   .life header .section-label { margin-bottom: 13px; }
-  .life header :is(h1,h2), .life [data-chapter=music] h2 { margin-bottom: 15px; font-size: clamp(46px,12vw,65px); }
+  .life header :is(h1,h2), .life [data-chapter=music] h2 { margin-bottom: 15px; font-size: clamp(38px,11vw,58px); }
   .life header p:last-child { font-size: 16px; }
   .life .life-options button { font-size: 15px; }
   .life .journey-pins button, .life .lift-list button { font-size: 16px; }

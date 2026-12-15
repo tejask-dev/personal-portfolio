@@ -104,7 +104,11 @@ async function typingSnapshot(page) {
       layout: ['p', 'a'].flatMap(selector => {
         const originals = [...source.querySelectorAll(selector)];
         return [...clone.querySelectorAll(selector)].map((el, index) => ({ selector, original: rect(originals[index]), clone: rect(el) }));
-      }),
+      }).concat(['.identity', '.identity em'].map(selector => ({
+        selector,
+        original: rect(document.querySelector(selector)),
+        clone: rect(document.querySelector(selector.replace('.identity', '.identity-typing'))),
+      }))),
     };
   });
   assert.ok(snapshot.total > 0, 'Typing exposes independently observable character glyphs');
@@ -371,20 +375,48 @@ try {
   results.push({ check: 'Enter transition and typing', transitionMs, typingMs, revealDelay, typingSamples: [firstTyping, laterTyping], passed: 'Original text hidden from leaving start; prepared clones wait through the reveal delay; original DOM preserved; glyph reveal progresses without paragraph or link reflow; decorative clone completes; film starts after entry; mute remains silent' });
   await entered.context.close();
 
-  for (const width of [390, 320]) {
+  // Start while only system fonts are available. The text after a late swap
+  // must settle onto the same baseline as the still-animating copy.
+  const lateFonts = await fresh();
+  let releaseFonts;
+  const holdFonts = new Promise(resolve => { releaseFonts = resolve; });
+  await lateFonts.page.route('**/fonts/*.woff2', async route => { await holdFonts; await route.continue(); });
+  try {
+    await lateFonts.page.goto(base, { waitUntil: 'domcontentloaded' });
+    await lateFonts.page.locator('.entry-gate[open]').waitFor();
+    await lateFonts.page.keyboard.press('Enter');
+    await lateFonts.page.locator('.intro-typing').waitFor();
+    assert.equal(await lateFonts.page.evaluate(() => document.fonts.status), 'loading');
+    await typingSnapshot(lateFonts.page);
+    releaseFonts();
+    await lateFonts.page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
+    await typingSnapshot(lateFonts.page);
+    assert.deepEqual(lateFonts.errors, []);
+    results.push({ check: 'Late web fonts preserve the greeting and paragraph baselines', passed: true });
+  } finally {
+    releaseFonts();
+    await lateFonts.context.close();
+  }
+
+  for (const [width, blocked] of [[390, false], [320, false], [320, true]]) {
+    const label = blocked ? width + '-fallback' : String(width);
     const mobile = await fresh({ viewport: { width, height: 844 } });
+    if (blocked) await mobile.page.route('**/fonts/*.woff2', route => route.abort());
     await mobile.page.goto(base);
     await gateReady(mobile.page);
     await clickRun(mobile.page);
     await mobile.page.locator('.entry-gate').waitFor({ state: 'detached', timeout: 5000 });
     await mobile.page.locator('.intro-typing').waitFor();
     const sample = await typingSnapshot(mobile.page);
-    await mobile.page.screenshot({ path: `${output}/entry-dither-${width}.png` });
+    await mobile.page.screenshot({ path: `${output}/entry-dither-${label}.png` });
     await mobile.page.locator('.intro-typing').waitFor({ state: 'detached', timeout: 5200 });
     assert.equal(await mobile.page.locator('.entry-text-clone').count(), 0);
     assert.equal(await mobile.page.locator('.intro-copy').evaluate(el => getComputedStyle(el).opacity), '1');
-    await mobile.page.screenshot({ path: `${output}/entry-finished-${width}.png` });
-    results.push({ check: `${width} text reveal geometry and settlement`, sample, passed: true });
+    await mobile.page.screenshot({ path: `${output}/entry-finished-${label}.png` });
+    results.push({ check: `${label} text reveal geometry and settlement`, sample, passed: true });
     await mobile.context.close();
   }
 

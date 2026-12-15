@@ -4,6 +4,9 @@ export const RAD = Math.PI / 180;
 export const wrap = (angle: number) => ((angle + 180) % 360 + 360) % 360 - 180;
 export const clampLat = (value: number) => Math.max(-86, Math.min(86, value));
 export type Vector = { x: number; y: number; z: number };
+// The landing animation and pin hit targets use the same projection.
+export const sphere = { cx: 300, cy: 282, radius: 244, size: 600 };
+export const centerOn = (p: Point) => ({ lat: clampLat(p.lat - 7), lon: wrap(p.lon - 11) });
 export function vector({ lat, lon }: Point): Vector {
   const cos = Math.cos(lat * RAD);
   return { x: cos * Math.sin(lon * RAD), y: Math.sin(lat * RAD), z: cos * Math.cos(lon * RAD) };

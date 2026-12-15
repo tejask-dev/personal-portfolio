@@ -1,8 +1,9 @@
 import { profile } from '../../data/profile.ts';
 import { icon } from '../icons.ts';
 import { lifts, lyrics, places } from './data.ts';
+import { airplane } from './plane.ts';
 
-const flight = '<svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path d="M27 4c3-1 3 1 2 3l-7.2 8.1 3 12.3-1.8 1.8-6.1-9.9-6.5 5.2.6 4-1.2 1.2-3.2-4.3-4.3-3.2L3.5 21l4 .6 5.2-6.5-9.9-6.2 1.8-1.8 12.3 3L25 4.6z"/></svg>';
+const flight = `<svg aria-hidden="true" viewBox="-54 -54 108 108" fill="currentColor"><path transform="rotate(-45)" d="${airplane}"/></svg>`;
 
 export function invitation(base: string) {
   return `<a class="life-ticket" href="${base}life">
@@ -24,6 +25,7 @@ const graphic = (name: string, inner: string) =>
 // upgrades its own set of controls, leaving the other chapters independent.
 export function life(base: string) {
   const trip = places.visited[0];
+  const singAlong = 'https://www.youtube.com/watch?v=xO3u3T8ztsA';
   const verse = `<p class="lyric-sheet">${lyrics.map(line => `<span>${line}</span>`).join(' ')}</p>`;
   return `<main class="vn-shell life" id="main" data-scene="places">
     <nav class="life-nav" aria-label="Get to know me">
@@ -35,12 +37,13 @@ export function life(base: string) {
         <div class="life-copy">
           <header id="places" tabindex="-1"><p class="section-label">01 &nbsp; / &nbsp; My travel log</p>
             <h1 id="places-heading">Off the clock.</h1>
-            <p>${trip.memory!.replace('Anticipy', `<a href="${base}case-studies/anticipy">Anticipy</a>`)}</p>
+            <p data-travel-note>${trip.memory!.replace('Anticipy', `<a href="${base}case-studies/anticipy">Anticipy</a>`)}</p>
           </header>
           <div class="life-action">
             <div class="life-static">
               <p>Some of the places I’ve been</p>
               <p>${places.visited.map(p => p.name).join(' · ')}</p>
+              ${places.next.length ? `<p>Up next · ${places.next.map(p => p.name).join(' · ')}</p>` : ''}
               <a href="mailto:${profile.email}?subject=Travel%20suggestion">Tell me where to go next</a>
             </div>
             <div data-atlas hidden>
@@ -68,11 +71,11 @@ export function life(base: string) {
         <div class="life-copy">
           <header id="lifts" tabindex="-1"><p class="section-label">02 &nbsp; / &nbsp; Training log</p>
             <h2 id="lifts-heading">In the gym.</h2>
-            <p>I did eight reps at 90 lb on the shoulder press. Pick a lift and try a set.</p>
+            <p>I bench ${lifts[0].weight} lb for ${lifts[0].reps} reps. <span data-set-prompt hidden>Pick a lift and tap once per rep to match my set.</span></p>
           </header>
           <div class="life-action">
             <ul class="lift-list">${lifts.map(lift =>
-              `<li><span>${lift.name}</span> <strong>${lift.weight} lb${'reps' in lift ? ' × ' + lift.reps : ''}</strong></li>`).join('')}</ul>
+              `<li><span>${lift.name}</span> <strong>${lift.weight} lb × ${lift.reps}</strong></li>`).join('')}</ul>
             <div data-reps hidden>
               <div class="lift-play">
                 <button type="button" class="life-primary" data-press>Lift</button>
@@ -92,13 +95,25 @@ export function life(base: string) {
             <p>I love going out dancing. And I’m always down for karaoke.</p>
           </header>
           <div class="life-action">
-            <div class="life-static">${verse}</div>
+            <div class="life-static">
+              <p>My karaoke pick is <a href="${singAlong}">Beauty and a Beat</a> by Justin Bieber ft. Nicki Minaj.</p>
+              <p>My 16-second sing-along</p>${verse}
+            </div>
             <div data-deck hidden>
               ${options('Choose a side', [['dance', 'A · Dance floor'], ['karaoke', 'B · Karaoke']])}
               <div class="deck-mix">
                 <p>Make it yours. Bring the parts in and out.</p>
                 <div role="group" class="mix-parts" aria-label="Mix the track">${['Drums', 'Bass', 'Keys'].map((part, i) =>
                   `<button type="button" data-track="${i}" aria-pressed="true"><span></span>${part}</button>`).join('')}</div>
+              </div>
+              <div class="deck-pick" hidden>
+                <p>My karaoke pick</p>
+                <h3>Beauty and a Beat</h3>
+                <a href="https://www.youtube.com/watch?v=Ys7-6_t7OEQ" target="_blank" rel="noopener">Justin Bieber ft. Nicki Minaj ${icon('arrow-up-right')}</a>
+                <div class="pick-actions">
+                  <button type="button" class="life-primary" data-sing aria-haspopup="dialog">Apple Music preview</button>
+                  <a href="${singAlong}" target="_blank" rel="noopener">Sing karaoke ${icon('arrow-up-right')}</a>
+                </div>
               </div>
               <div class="deck-lyrics" hidden>
                 ${verse}
@@ -110,12 +125,24 @@ export function life(base: string) {
                 <time>0:00</time>
               </div>
               <p class="deck-status life-hint" role="status"></p>
+              <button type="button" class="life-link" data-flip-song hidden>Try the 16-second sing-along</button>
+              <dialog class="sing-player" aria-labelledby="sing-title">
+                <div>
+                  <h3 id="sing-title">Beauty and a Beat</h3>
+                  <button type="button" class="life-link" data-end-song autofocus>Close</button>
+                </div>
+                <div class="sing-screen"></div>
+                <div>
+                  <span>Original recording</span>
+                  <a href="https://music.apple.com/us/song/1440805856" target="_blank" rel="noopener">Open in Apple Music ${icon('arrow-up-right')}</a>
+                </div>
+              </dialog>
             </div>
             <a class="song-suggestion" href="mailto:${profile.email}?subject=My%20karaoke%20song">What’s your go-to karaoke song? ${icon('arrow-up-right')}</a>
           </div>
           <a class="life-continue" href="${base}#about"><span aria-hidden="true">←</span> Back to the portfolio</a>
         </div>
-        ${graphic('groove', `<div class="vinyl"><div class="record-label">
+        ${graphic('groove', `<div class="vinyl" hidden><div class="record-label">
           <span>Side A</span><b>tk.</b><i></i><strong>One more song</strong><small>Ontario · 007</small>
         </div></div><div class="tonearm"><i></i></div>`)}
       </section>

@@ -1,0 +1,78 @@
+/* Loaded with the deck, well below the travel chapter. */
+.vinyl {
+  position: absolute; width: 85%; height: 85%; left: 7.5%; top: 7.5%;
+  overflow: hidden; border-radius: 50%; box-shadow: 0 32px 28px #03091087, inset 0 0 0 2px #627380, inset 0 0 0 6px #090e16;
+  background: conic-gradient(from 12deg,#0a1119,#445566 11%,#080e14 19%,#192536 24%,#060d16 35%,#26333e 46%,#101923 50%,#3b4d60 60%,#030913 67%,#172537 80%,#0a1119 94%);
+  cursor: pointer;
+}
+.vinyl::before, .vinyl::after {
+  position: absolute; content: ''; inset: 1.7%; border-radius: 50%; pointer-events: none;
+  background: repeating-radial-gradient(circle closest-side,#0b111794 0 .85px, #9aafc226 1.6px, #0d172944 1.9px 2.8px);
+}
+.vinyl::after { inset: 13%; border: 1px solid #96abc150; box-shadow: 0 0 0 1px #101727c9,0 0 0 6cqw #0a111994,0 0 0 6.2cqw #92a6b733; background: none; }
+.record-label {
+  position: absolute; inset: 30%; border-radius: 50%; z-index: 1;
+  text-align: center; color: #101920; box-shadow: 0 0 0 .5cqw #101924,0 0 0 .8cqw #e1cbb333;
+  transform: rotate(var(--angle,0deg)); overflow: hidden; pointer-events: none;
+  background: radial-gradient(circle at 72% 58%,#ffeab6 0 10%,transparent 10.3%),
+    repeating-linear-gradient(174deg,transparent 0 59%,#b2463b 59% 60%,#f5784e 60% 64%),
+    linear-gradient(18deg,#f25135,#ffaf64 54%,#ffd896);
+}
+.karaoke .record-label { filter: hue-rotate(137deg); }
+.record-label span, .record-label small { position: absolute; width: 100%; left: 0; text-transform: uppercase; font: 600 1.55cqw/1 var(--vn-mono); letter-spacing: .15em; }
+.record-label span { top: 10%; }
+.record-label small { bottom: 11%; }
+.record-label b { position: absolute; inset: 15% 0 auto; font: 400 8cqw/1 var(--vn-lettering); }
+.record-label i { position: absolute; inset: 47%; border-radius: 50%; background: #fff1cd; box-shadow: 0 0 0 .55cqw #102033; }
+.record-label strong { position: absolute; left: 0; top: 63%; width: 100%; font: 400 3.5cqw/1 var(--vn-display-face); letter-spacing: -.02em; }
+.tonearm {
+  position: absolute; width: 11%; aspect-ratio: 1; top: 6%; right: 5%; border-radius: 50%; transform-origin: center;
+  background: radial-gradient(circle,#0b1826 13%,#778891 15%,#e0d3b3 31%,#41474c 36%,#111e2c 63%,#61707c 66%,#172434 68%);
+  box-shadow: 0 8px 15px #0008; transform: rotate(-3deg); transition: transform .7s cubic-bezier(.23,.74,.38,1);
+  pointer-events: none;
+}
+.tonearm i { position: absolute; width: 13%; top: 47%; left: 45%; height: 336%; transform-origin: top; transform: rotate(-6deg);
+  background: linear-gradient(to right,#847d6e,#f6ecd9 40%,#6c757d 69%,#1a3039); border-radius: 1cqw; box-shadow: 6px 3px 6px #010915a3; }
+.tonearm i::after { content: ''; position: absolute; width: 320%; height: 22%; left: -117%; bottom: -12%; border-radius: .6cqw;
+  background: linear-gradient(90deg,#8c6445,#ffcb8c 36%,#957760 78%,#c78d69 85%); transform: rotate(24deg); box-shadow: 0 .4cqw .5cqw #0008; }
+.playing .tonearm { transform: rotate(28deg); }
+
+.deck-pick { margin-top: 24px; }
+.deck-pick p { margin: 0 0 7px; font: 11px/1.4 var(--vn-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--vn-mark); }
+.life :is(.deck-pick,.sing-player) h3 { margin: 0; font: 400 clamp(30px,2.75vw,42px)/1.1 var(--vn-display-face); letter-spacing: -.03em; }
+.life :is(.deck-pick,.sing-player) a { display: inline-flex; gap: 5px; align-items: center; min-height: 44px; font-size: 15px; color: var(--vn-copy); text-decoration-color: var(--vn-edge); }
+.life :is(.deck-pick,.sing-player) a:hover { color: var(--vn-mark); }
+.life :is(.deck-pick,.sing-player) .vn-icon { width: 15px; color: var(--vn-mark); }
+.pick-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 11px; }
+.life .pick-actions a { font-size: 14px; }
+.life [data-flip-song] { margin-top: 10px; color: var(--vn-soft); }
+.life [data-flip-song]:hover { color: var(--vn-mark); }
+.karaoke .record-label strong { font-size: 3.05cqw; }
+.sing-player {
+  position: fixed; inset: 0; width: min(94vw, 540px); height: fit-content;
+  max-width: none; max-height: 96dvh; margin: auto; padding: 0 clamp(12px, 2vw, 24px);
+  background: var(--vn-paper); color: var(--vn-ink);
+  border: 1px solid var(--vn-edge); border-radius: 8px;
+}
+.sing-player::backdrop { background: #030c16df; }
+.sing-player > div { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 54px; }
+.life .sing-player h3 { font-size: clamp(24px,3vw,34px); }
+.life .sing-player button { color: var(--vn-mark); }
+.sing-player iframe { display: block; border: 0; width: 100%; height: 175px; color-scheme: dark; background: #030c16; border-radius: 10px; }
+.sing-player > div:last-child { color: var(--vn-soft); font-size: 14px; }
+html:has(.sing-player[open]) { overflow: hidden; }
+@media (max-width: 419px) {
+  .deck-pick { margin-top: 16px; }
+  .pick-actions { column-gap: 12px; }
+  .life .pick-actions a { font-size: 13px; }
+  .life .pick-actions button { padding-inline: 12px; }
+  .life .sing-player :is(a, span) { font-size: 12px; }
+  .sing-player .vn-icon { display: none; }
+}
+@media (max-height: 390px) {
+  .sing-player > div { min-height: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not([data-motion-variant=static]) .sing-player[open] { animation: sing-open .3s cubic-bezier(.16,1,.3,1); }
+  @keyframes sing-open { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+}
